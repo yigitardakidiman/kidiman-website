@@ -187,12 +187,12 @@ export default function SpotifyNowPlaying({ compact = false }) {
               <FaSpotify className="text-xl" />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-semibold text-textMain tracking-wide uppercase flex items-center gap-2">
+              <h2 className="text-xs sm:text-sm font-semibold text-textMain tracking-wide uppercase flex items-center gap-2">
                 {isPlaying ? t('spotify.nowPlaying') : t('spotify.recentlyPlayed')}
                 {isPlaying && (
                   <span className="inline-flex rounded-full h-2 w-2 bg-[#1DB954]"></span>
                 )}
-              </h4>
+              </h2>
             </div>
           </div>
 
