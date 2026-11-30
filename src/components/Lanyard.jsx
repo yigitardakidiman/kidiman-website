@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 import './Lanyard.css';
+
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const CARD_SIZES = {
   portrait: [1.6, 2.25],
@@ -1031,28 +1033,30 @@ const Lanyard = ({
   const settingsRef = useRef(null);
   const applyRef = useRef(null);
 
-  settingsRef.current = {
-    frontImage,
-    backImage,
-    imageFit: imageFit === 'contain' ? 'contain' : 'cover',
-    cardColor,
-    orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
-    finish,
-    cornerRadius,
-    size,
-    anchor,
-    strapLength,
-    strapImage,
-    strapColor,
-    strapWidth,
-    metal,
-    gravity,
-    damping,
-    elasticity,
-    breeze,
-    interactive,
-    intro
-  };
+  useIsomorphicLayoutEffect(() => {
+    settingsRef.current = {
+      frontImage,
+      backImage,
+      imageFit: imageFit === 'contain' ? 'contain' : 'cover',
+      cardColor,
+      orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
+      finish,
+      cornerRadius,
+      size,
+      anchor,
+      strapLength,
+      strapImage,
+      strapColor,
+      strapWidth,
+      metal,
+      gravity,
+      damping,
+      elasticity,
+      breeze,
+      interactive,
+      intro
+    };
+  });
 
   useEffect(() => {
     applyRef.current?.();
