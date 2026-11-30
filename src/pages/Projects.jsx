@@ -80,7 +80,7 @@ export default function Projects() {
       color: '#52525b',
       items: [
         {
-          image: '/img/folder-bare-metal.jpg',
+          image: '/img/folder-bare-metal.webp',
           title: 'Bare-Metal C & STM32',
         },
         {
@@ -88,7 +88,7 @@ export default function Projects() {
           title: 'Embedded Systems Lab',
         },
         {
-          image: '/img/folder-freertos-fpga.jpg',
+          image: '/img/folder-freertos-fpga.webp',
           title: 'FreeRTOS & FPGA',
         },
       ],
@@ -126,15 +126,15 @@ export default function Projects() {
       color: '#52525b',
       items: [
         {
-          image: '/img/folder-ceng215.jpg',
+          image: '/img/folder-ceng215.webp',
           title: 'CENG 215 Codes',
         },
         {
-          image: '/img/folder-embedded-101.jpg',
+          image: '/img/folder-embedded-101.webp',
           title: 'Embedded 101',
         },
         {
-          image: '/img/folder-protocols.jpg',
+          image: '/img/folder-protocols.webp',
           title: '08. Haberleşme',
         },
       ],

@@ -169,7 +169,7 @@ export default function Links() {
           <div className="relative mb-4">
             <div className="absolute -inset-1.5 rounded-full bg-gradient-to-br from-blue-400 via-brand to-indigo-700 opacity-75 blur-sm" />
             <img
-              src="/img/resim1.png"
+              src="/img/resim1.webp"
               alt="Yiğit Arda Kıdıman"
               className="relative h-24 w-24 rounded-full border-2 border-[#11131a] object-cover object-[center_35%] shadow-2xl sm:h-28 sm:w-28"
               width="112"

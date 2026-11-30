@@ -42,7 +42,12 @@ function GalleryImage({ item, index, onClick, altFallback }) {
         willChange: 'opacity, transform',
       }}
     >
-      <div className="w-full relative overflow-hidden bg-secondary/40 aspect-auto min-h-[160px]">
+      <div
+        className="w-full relative overflow-hidden bg-secondary/40"
+        style={{
+          aspectRatio: item.width && item.height ? `${item.width} / ${item.height}` : undefined,
+        }}
+      >
         {/* Shimmer skeleton placeholder while loading */}
         {!isLoaded && isVisible && (
           <div className="absolute inset-0 bg-gradient-to-r from-white/[0.03] via-white/[0.08] to-white/[0.03] animate-pulse" />
@@ -50,12 +55,16 @@ function GalleryImage({ item, index, onClick, altFallback }) {
 
         <img
           src={isPriority || isVisible ? item.src : undefined}
+          srcSet={isPriority || isVisible ? item.srcSet : undefined}
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          width={item.width}
+          height={item.height}
           alt={item.caption || item.title || altFallback}
           loading={isPriority ? "eager" : "lazy"}
           fetchPriority={isPriority ? "high" : "auto"}
           decoding="async"
           onLoad={() => setIsLoaded(true)}
-          className="w-full h-auto object-cover rounded-xl md:rounded-2xl transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover rounded-xl md:rounded-2xl transition-transform duration-500 group-hover:scale-105"
           onError={(e) => {
             setIsLoaded(true);
             e.target.onerror = null;

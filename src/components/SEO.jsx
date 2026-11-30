@@ -105,7 +105,7 @@ export default function SEO({
       'name': 'Yiğit Arda Kıdıman',
       'alternateName': ['yigitardakidiman', 'Kıdıman', 'Arda Kıdıman'],
       'url': SITE_URL,
-      'image': `${SITE_URL}/img/resim1.png`,
+      'image': `${SITE_URL}/img/resim1.webp`,
       'jobTitle': 'Software Developer',
       'worksFor': {
         '@type': 'Organization',
