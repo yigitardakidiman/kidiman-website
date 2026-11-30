@@ -221,6 +221,21 @@ const resources = {
       "footer": {
         "rights": "All rights reserved."
       },
+      "a11y": {
+        "homeLogo": "Yiğit Arda Kıdıman — Home",
+        "mainNav": "Main navigation",
+        "openCommandPalette": "Open command palette",
+        "commandPaletteShortcut": "Command Palette (Ctrl + K)",
+        "commandPalette": "Command Palette",
+        "openMenu": "Open navigation menu",
+        "closeMenu": "Close navigation menu",
+        "switchLanguage": "Switch site language to Turkish",
+        "lightboxDialog": "Image viewer",
+        "closeLightbox": "Close image viewer",
+        "prevImage": "Previous photo",
+        "nextImage": "Next photo",
+        "scrollToTop": "Scroll to top"
+      },
       "spotify": {
         "nowPlaying": "Listening on Spotify",
         "recentlyPlayed": "Recently Played on Spotify",
@@ -504,6 +519,21 @@ const resources = {
       },
       "footer": {
         "rights": "Tüm hakları saklıdır."
+      },
+      "a11y": {
+        "homeLogo": "Yiğit Arda Kıdıman — Ana Sayfa",
+        "mainNav": "Ana gezinme menüsü",
+        "openCommandPalette": "Komut paletini aç",
+        "commandPaletteShortcut": "Komut Paleti (Ctrl + K)",
+        "commandPalette": "Komut Paleti",
+        "openMenu": "Gezinme menüsünü aç",
+        "closeMenu": "Gezinme menüsünü kapat",
+        "switchLanguage": "Site dilini İngilizce yap",
+        "lightboxDialog": "Fotoğraf görüntüleyici",
+        "closeLightbox": "Fotoğraf görüntüleyiciyi kapat",
+        "prevImage": "Önceki fotoğraf",
+        "nextImage": "Sonraki fotoğraf",
+        "scrollToTop": "Sayfanın başına dön"
       },
       "spotify": {
         "nowPlaying": "Spotify'da Çalıyor",

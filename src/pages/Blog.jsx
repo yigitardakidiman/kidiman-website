@@ -409,8 +409,8 @@ export default function Blog() {
                     <button
                       type="button"
                       onClick={closePost}
-                      className="p-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-textMuted hover:text-white transition-colors cursor-pointer shrink-0"
-                      aria-label="Close Article"
+                      className="p-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-textMuted hover:text-white transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                      aria-label={t('blog.closeModal')}
                     >
                       <X size={18} />
                     </button>

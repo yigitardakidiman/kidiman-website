@@ -10,23 +10,73 @@ const LOCAL_GALLERY_FALLBACK = '/img/gallery-placeholder.svg';
 export default function LightboxModal({ isOpen, onClose, images, currentIndex, onPrev, onNext }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith('en') ? 'en' : 'tr';
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const previousFocusRef = useRef(null);
   const touchStartXRef = useRef(null);
   const touchStartYRef = useRef(null);
 
+  // Save trigger element on open, focus close button, and restore focus on close
   useEffect(() => {
-    if (!isOpen || !images || images.length === 0) return;
+    if (!isOpen) return undefined;
+
+    previousFocusRef.current = document.activeElement;
+    const focusTimer = setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 20);
+
+    return () => {
+      clearTimeout(focusTimer);
+      const prevEl = previousFocusRef.current;
+      if (prevEl && typeof prevEl.focus === 'function') {
+        prevEl.focus();
+      }
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || !images || images.length === 0) return undefined;
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowLeft') onPrev();
-      if (e.key === 'ArrowRight') onNext();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        onPrev();
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        onNext();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    // Lock background scroll when open
     document.body.style.overflow = 'hidden';
 
-    // Preload next and previous images in background for instant navigation
     const nextIdx = (currentIndex + 1) % images.length;
     const prevIdx = (currentIndex - 1 + images.length) % images.length;
 
@@ -45,16 +95,16 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
     };
   }, [isOpen, onClose, onPrev, onNext, currentIndex, images]);
 
-  if (!isOpen || !images || images.length === 0) return null;
-
-  const currentImage = images[currentIndex] || images[0];
-  const captionText =
-    resolveLocalizedField(currentImage.caption, lang) ||
-    resolveLocalizedField(currentImage.title, lang);
-  const altText =
-    resolveLocalizedField(currentImage.alt, lang) ||
-    captionText ||
-    t('gallery.photoAlt', { index: currentIndex + 1 });
+  const currentImage = images?.[currentIndex] || images?.[0];
+  const captionText = currentImage
+    ? resolveLocalizedField(currentImage.caption, lang) ||
+      resolveLocalizedField(currentImage.title, lang)
+    : '';
+  const altText = currentImage
+    ? resolveLocalizedField(currentImage.alt, lang) ||
+      captionText ||
+      t('gallery.photoAlt', { index: currentIndex + 1 })
+    : '';
 
   const handleTouchStart = (e) => {
     const touch = e.touches?.[0];
@@ -70,7 +120,6 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
     const deltaX = touch.clientX - touchStartXRef.current;
     const deltaY = touch.clientY - touchStartYRef.current;
 
-    // Trigger horizontal swipe only if horizontal movement dominates vertical movement
     if (Math.abs(deltaX) > SWIPE_THRESHOLD_PX && Math.abs(deltaX) > Math.abs(deltaY)) {
       if (deltaX < 0) {
         onNext();
@@ -85,8 +134,12 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
 
   return (
     <AnimatePresence>
-      {isOpen && (
+      {isOpen && images && images.length > 0 && currentImage && (
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('a11y.lightboxDialog')}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -98,14 +151,19 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
         >
           {/* Top Controls Bar */}
           <div className="absolute top-4 left-0 right-0 px-6 flex items-center justify-between z-20 pointer-events-none">
-            <div className="text-white/70 text-sm font-medium tracking-wide bg-black/40 px-3 py-1.5 rounded-full backdrop-blur-md border border-white/10 pointer-events-auto">
+            <div
+              aria-live="polite"
+              className="text-white/70 text-sm font-medium tracking-wide bg-black/40 px-3 py-1.5 rounded-full backdrop-blur-md border border-white/10 pointer-events-auto"
+            >
               {currentIndex + 1} / {images.length}
             </div>
 
             <button
+              ref={closeButtonRef}
+              type="button"
               onClick={onClose}
-              className="p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all backdrop-blur-md border border-white/10 cursor-pointer pointer-events-auto focus:outline-none"
-              aria-label="Close lightbox"
+              className="p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-all backdrop-blur-md border border-white/10 cursor-pointer pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              aria-label={t('a11y.closeLightbox')}
             >
               <X size={22} />
             </button>
@@ -114,12 +172,13 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
           {/* Previous Button */}
           {images.length > 1 && (
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onPrev();
               }}
-              className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/50 hover:bg-white/20 text-white transition-all backdrop-blur-md border border-white/10 cursor-pointer focus:outline-none"
-              aria-label="Previous image"
+              className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/50 hover:bg-white/20 text-white transition-all backdrop-blur-md border border-white/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              aria-label={t('a11y.prevImage')}
             >
               <ChevronLeft size={28} />
             </button>
@@ -131,7 +190,7 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
             className="relative max-w-4xl max-h-[78vh] w-auto h-auto flex flex-col items-center justify-center select-none"
             onClick={(e) => e.stopPropagation()}
           >
@@ -145,7 +204,7 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
               }}
             />
             {captionText && (
-              <p className="mt-3 text-sm text-white/80 font-medium text-center px-4 py-1.5 rounded-full bg-black/50 border border-white/10 backdrop-blur-md">
+              <p className="mt-3 text-sm text-white/85 font-medium text-center px-4 py-1.5 rounded-full bg-black/50 border border-white/10 backdrop-blur-md">
                 {captionText}
               </p>
             )}
@@ -154,12 +213,13 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
           {/* Next Button */}
           {images.length > 1 && (
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onNext();
               }}
-              className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/50 hover:bg-white/20 text-white transition-all backdrop-blur-md border border-white/10 cursor-pointer focus:outline-none"
-              aria-label="Next image"
+              className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/50 hover:bg-white/20 text-white transition-all backdrop-blur-md border border-white/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              aria-label={t('a11y.nextImage')}
             >
               <ChevronRight size={28} />
             </button>

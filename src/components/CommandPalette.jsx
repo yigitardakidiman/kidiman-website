@@ -370,7 +370,7 @@ export default function CommandPalette() {
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label="Command Palette"
+            aria-label={t('a11y.commandPalette')}
           >
             {/* Search Input Header */}
             <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
@@ -379,6 +379,7 @@ export default function CommandPalette() {
                 ref={inputRef}
                 type="text"
                 value={query}
+                aria-label={t('commandPalette.placeholder')}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   setActiveIndex(0);
@@ -389,7 +390,8 @@ export default function CommandPalette() {
               <button
                 type="button"
                 onClick={closePalette}
-                className="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono text-textMuted uppercase cursor-pointer"
+                aria-label={t('commandPalette.footer.close')}
+                className="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono text-textMuted uppercase cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 ESC
               </button>

@@ -11,15 +11,24 @@ const badgeColors = {
   green: 'bg-green-500/90 text-white',
 };
 
-export default function ProjectCard({ title, description, tags, link, github, comingSoon, image, badge, badgeColor = 'teal', isOpenSource }) {
+export default function ProjectCard({
+  title,
+  description,
+  tags,
+  link,
+  github,
+  comingSoon,
+  image,
+  badge,
+  badgeColor = 'teal',
+  isOpenSource,
+}) {
   const { t } = useTranslation();
 
   const colorClass = badgeColors[badgeColor] || badgeColors.teal;
 
   return (
-    <div
-      className="group relative flex flex-col h-full rounded-2xl bg-[#1a1a1f] border border-white/[0.06] overflow-hidden transition-all duration-300 hover:border-white/[0.12] hover:shadow-[0_8px_40px_rgba(37,99,235,0.08)] hover:-translate-y-1"
-    >
+    <article className="group relative flex flex-col h-full rounded-2xl bg-[#1a1a1f] border border-white/[0.06] overflow-hidden transition-all duration-300 hover:border-white/[0.14] hover:shadow-[0_8px_40px_rgba(37,99,235,0.08)] hover:-translate-y-1">
       {/* Image Preview */}
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#111114]">
         {image ? (
@@ -33,11 +42,11 @@ export default function ProjectCard({ title, description, tags, link, github, co
             className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-textMuted/30">
+          <div className="w-full h-full flex items-center justify-center text-textMuted/30" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
-              <circle cx="9" cy="9" r="2"/>
-              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
             </svg>
           </div>
         )}
@@ -48,78 +57,72 @@ export default function ProjectCard({ title, description, tags, link, github, co
             {badge}
           </span>
         )}
-
-        {/* Hover overlay with links */}
-        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-          {github && (
-            <a
-              href={github}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-lg text-white text-sm font-medium hover:bg-white/20 transition-colors"
-            >
-              <FaGithub size={16} /> GitHub
-            </a>
-          )}
-          {link && (
-            <a
-              href={link}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 px-4 py-2 bg-brand/80 backdrop-blur-sm rounded-lg text-white text-sm font-medium hover:bg-brand transition-colors"
-            >
-              <ExternalLink size={16} /> {t('projects.liveDemo')}
-            </a>
-          )}
-        </div>
       </div>
 
       {/* Card Content */}
-      <div className="flex flex-col flex-grow p-4 space-y-2">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-bold text-textMain leading-tight">{title}</h3>
-          <div className="flex gap-1.5 flex-shrink-0 mt-0.5">
-            {github && (
-              <a href={github} target="_blank" rel="noreferrer" className="text-textMuted hover:text-brand transition-colors" aria-label={`${title} GitHub`}>
-                <FaGithub size={16} />
-              </a>
-            )}
-            {link && (
-              <a href={link} target="_blank" rel="noreferrer" className="text-textMuted hover:text-brand transition-colors" aria-label={`${title} Live Demo`}>
-                <ExternalLink size={16} />
-              </a>
-            )}
-          </div>
+      <div className="flex flex-col flex-grow p-4 sm:p-5 space-y-3">
+        <div className="space-y-1.5">
+          <h3 className="text-base font-bold text-textMain leading-snug">{title}</h3>
+          <p className="text-sm text-textMuted leading-relaxed line-clamp-2">
+            {description}
+          </p>
         </div>
-
-        <p className="text-sm text-textMuted leading-relaxed line-clamp-2">
-          {description}
-        </p>
 
         {/* Tags */}
         {((tags && tags.length > 0) || isOpenSource || comingSoon) && (
-          <div className="flex flex-wrap gap-1.5 pt-1 mt-auto">
+          <div className="flex flex-wrap gap-1.5 pt-0.5 mt-auto">
             {isOpenSource && (
               <span className="px-2 py-0.5 bg-teal-500/10 text-teal-400 border border-teal-500/20 text-[11px] font-medium rounded-md">
                 {t('projects.badges.openSource')}
               </span>
             )}
-            {tags && tags.map((tag, index) => (
-              <span
-                key={index}
-                className="px-2 py-0.5 bg-white/[0.05] text-[11px] font-medium text-textMuted rounded-md"
-              >
-                {tag}
-              </span>
-            ))}
+            {tags &&
+              tags.map((tag, index) => (
+                <span
+                  key={index}
+                  className="px-2 py-0.5 bg-white/[0.05] text-[11px] font-medium text-textMuted rounded-md"
+                >
+                  {tag}
+                </span>
+              ))}
             {comingSoon && (
               <span className="px-2 py-0.5 bg-brand/10 text-brand text-[11px] font-semibold rounded-md">
-                {t('projects.comingSoon') || "Coming Soon"}
+                {t('projects.comingSoon') || 'Coming Soon'}
               </span>
             )}
           </div>
         )}
+
+        {/* Always-accessible action bar (works on touch devices, keyboard, and desktop) */}
+        {(github || link) && (
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.06]">
+            {github && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title} — GitHub`}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 hover:border-white/25 text-xs font-semibold text-textMain transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <FaGithub size={14} />
+                <span>GitHub</span>
+              </a>
+            )}
+            {link && (
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title} — ${t('projects.liveDemo')}`}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand/15 hover:bg-brand border border-brand/35 hover:border-brand text-xs font-semibold text-blue-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <ExternalLink size={14} />
+                <span>{t('projects.liveDemo')}</span>
+              </a>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 }

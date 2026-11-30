@@ -37,10 +37,12 @@ function GalleryImage({ item, index, onClick, altFallback, lang }) {
   }, []);
 
   return (
-    <div
+    <button
+      type="button"
       ref={ref}
       onClick={onClick}
-      className="break-inside-avoid relative group rounded-xl md:rounded-2xl overflow-hidden bg-[#16161a] border border-white/[0.08] hover:border-brand/40 shadow-md hover:shadow-[0_6px_24px_rgba(37,99,235,0.15)] transition-all duration-300 cursor-pointer"
+      aria-label={altText}
+      className="w-full block text-left break-inside-avoid relative group rounded-xl md:rounded-2xl overflow-hidden bg-[#16161a] border border-white/[0.08] hover:border-brand/40 shadow-md hover:shadow-[0_6px_24px_rgba(37,99,235,0.15)] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       style={{
         opacity: isVisible && isLoaded ? 1 : 0,
         transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
@@ -90,7 +92,7 @@ function GalleryImage({ item, index, onClick, altFallback, lang }) {
           )}
         </div>
       </div>
-    </div>
+    </button>
   );
 }
 

@@ -4,7 +4,7 @@ import { Globe } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 export default function LanguageToggle() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -33,11 +33,12 @@ export default function LanguageToggle() {
 
   return (
     <motion.button
+      type="button"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       onClick={toggleLanguage}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-brand/40 text-textMain transition-all uppercase font-mono font-medium text-[12px] cursor-pointer"
-      aria-label="Toggle Language"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-brand/40 text-textMain transition-all uppercase font-mono font-medium text-[12px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      aria-label={t('a11y.switchLanguage')}
     >
       <Globe size={14} className="text-brand shrink-0" />
       <span>{newLang}</span>

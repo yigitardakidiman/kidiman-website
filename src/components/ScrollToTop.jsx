@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 
 export default function ScrollToTop() {
+  const { t } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
   const location = useLocation();
   const lenis = useLenis();
@@ -44,12 +46,13 @@ export default function ScrollToTop() {
     <AnimatePresence>
       {isVisible && (
         <motion.button
+          type="button"
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.5 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-brand text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:bg-brandHover hover:shadow-[0_0_30px_rgba(37,99,235,0.7)] transition-all duration-300 focus:outline-none cursor-pointer"
-          aria-label="Scroll to top"
+          className="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-brand text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:bg-brandHover hover:shadow-[0_0_30px_rgba(37,99,235,0.7)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+          aria-label={t('a11y.scrollToTop')}
         >
           <ArrowUp size={20} />
         </motion.button>

@@ -206,7 +206,8 @@ export default function Projects() {
               <button
                 type="button"
                 onClick={() => handleFolderToggle(folder.id)}
-                className="mt-2 flex flex-col items-center max-w-[260px] cursor-pointer focus:outline-none group/btn"
+                aria-expanded={isOpen}
+                className="mt-2 flex flex-col items-center max-w-[260px] cursor-pointer rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand group/btn"
               >
                 <div className="flex items-center gap-2">
                   <Icon

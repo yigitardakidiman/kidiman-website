@@ -41,8 +41,8 @@ export default function Navbar() {
           <div className="flex items-center">
             <Link
               to={`/${lang}`}
-              className="py-1 text-textMain hover:text-brand transition-colors group"
-              aria-label="Home"
+              className="py-1 text-textMain hover:text-brand transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-md"
+              aria-label={t('a11y.homeLogo')}
             >
               <span className="font-black text-xl tracking-tight text-white group-hover:text-brand transition-colors">
                 YK.
@@ -53,7 +53,7 @@ export default function Navbar() {
           {/* 2. CENTER: SEGMENTED SLIDING PILL NAVIGATION (Desktop) */}
           <nav
             className="hidden md:flex items-center gap-0.5 bg-white/[0.03] p-1 rounded-full border border-white/5 shadow-inner"
-            aria-label="Main Navigation"
+            aria-label={t('a11y.mainNav')}
           >
             {links.map((link) => {
               const isActive = checkIsActive(link.path);
@@ -83,9 +83,9 @@ export default function Navbar() {
             <button
               type="button"
               onClick={triggerCommandPalette}
-              className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-brand/40 text-[12px] text-zinc-400 hover:text-white transition-all cursor-pointer font-medium"
-              aria-label="Open Command Palette"
-              title="Command Palette (Ctrl + K)"
+              className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-brand/40 text-[12px] text-zinc-400 hover:text-white transition-all cursor-pointer font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              aria-label={t('a11y.openCommandPalette')}
+              title={t('a11y.commandPaletteShortcut')}
             >
               <Search size={13} className="text-brand" />
               <kbd className="font-mono text-[10.5px] bg-black/40 px-1.5 py-0.5 rounded border border-white/10 text-zinc-400">
@@ -100,8 +100,8 @@ export default function Navbar() {
             <button
               type="button"
               onClick={triggerCommandPalette}
-              className="p-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-              aria-label="Open Command Palette"
+              className="p-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              aria-label={t('a11y.openCommandPalette')}
             >
               <Search size={16} />
             </button>
@@ -109,8 +109,10 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-              aria-label="Toggle navigation menu"
+              className="p-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              aria-label={isOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation-drawer"
             >
               {isOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -121,7 +123,9 @@ export default function Navbar() {
       {/* MOBILE DROPDOWN DRAWER */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <motion.nav
+            id="mobile-navigation-drawer"
+            aria-label={t('a11y.mainNav')}
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -150,7 +154,7 @@ export default function Navbar() {
                 );
               })}
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>
