@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { FaGithub, FaInstagram, FaLinkedin, FaSpotify } from 'react-icons/fa';
 import SEO from '../components/SEO';
+import { SOCIAL_URLS } from '../data/socials';
 
 const featuredLinks = [
   {
@@ -29,25 +30,25 @@ const featuredLinks = [
   },
   {
     title: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/yigitardakidiman/',
+    href: SOCIAL_URLS.linkedin,
     icon: FaLinkedin,
     external: true
   },
   {
     title: 'GitHub',
-    href: 'https://github.com/yigitardakidiman',
+    href: SOCIAL_URLS.github,
     icon: FaGithub,
     external: true
   },
   {
     title: 'Spotify',
-    href: 'https://open.spotify.com',
+    href: SOCIAL_URLS.spotify,
     icon: FaSpotify,
     external: true
   },
   {
     title: 'E-posta',
-    href: 'mailto:yigitardakidiman@gmail.com',
+    href: SOCIAL_URLS.email,
     icon: Mail,
     external: false
   }
@@ -56,22 +57,22 @@ const featuredLinks = [
 const socialLinks = [
   {
     label: 'Instagram',
-    href: 'https://www.instagram.com/codewithkidiman/',
+    href: SOCIAL_URLS.instagram,
     icon: FaInstagram
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/yigitardakidiman',
+    href: SOCIAL_URLS.github,
     icon: FaGithub
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/yigitardakidiman/',
+    href: SOCIAL_URLS.linkedin,
     icon: FaLinkedin
   },
   {
     label: 'E-posta',
-    href: 'mailto:yigitardakidiman@gmail.com',
+    href: SOCIAL_URLS.email,
     icon: Mail
   }
 ];

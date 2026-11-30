@@ -185,9 +185,10 @@ const resources = {
         }
       },
       "contact": {
-        "heading": "Connections",
-        "subtitle": "Addresses where you can reach me",
+        "heading": "Get in Touch",
+        "subtitle": "Feel free to reach out for projects, internships, or collaboration inquiries via any channel below.",
         "email": "E-mail",
+        "github": "GitHub",
         "linkedin": "LinkedIn",
         "instagram": "Instagram",
         "copyEmail": "Copy e-mail",
@@ -469,8 +470,9 @@ const resources = {
       },
       "contact": {
         "heading": "İletişim",
-        "subtitle": "Bana ulaşabileceğiniz adresler",
+        "subtitle": "Proje, staj veya iş birliği fırsatları için bana aşağıdaki kanallardan ulaşabilirsiniz.",
         "email": "E-posta",
+        "github": "GitHub",
         "linkedin": "LinkedIn",
         "instagram": "Instagram",
         "copyEmail": "Adresi kopyala",

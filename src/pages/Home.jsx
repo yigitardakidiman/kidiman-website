@@ -7,6 +7,7 @@ import { FaGithub } from 'react-icons/fa';
 import ProjectCard from '../components/ProjectCard';
 import SEO from '../components/SEO';
 import { getProjects } from '../data/projectsData';
+import { SOCIAL_URLS } from '../data/socials';
 
 const Lanyard = lazy(() => import('../components/Lanyard'));
 
@@ -119,7 +120,7 @@ export default function Home() {
               </a>
 
               <a
-                href="https://github.com/yigitardakidiman"
+                href={SOCIAL_URLS.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-black/50 hover:bg-white/[0.1] backdrop-blur-md border border-white/15 hover:border-white/30 text-textMain text-sm font-semibold transition-all cursor-pointer"

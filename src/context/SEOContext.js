@@ -1,4 +1,5 @@
 import { createContext } from 'react';
+import { SAME_AS_URLS } from '../data/socials';
 
 export const SITE_URL = 'https://kidiman.com';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/og-preview.png`;
@@ -45,11 +46,7 @@ export function buildSeoMetadata({
       '@type': 'EducationalOrganization',
       name: 'OSTİM Technical University',
     },
-    sameAs: [
-      'https://github.com/yigitardakidiman',
-      'https://www.linkedin.com/in/yigitardakidiman/',
-      'https://www.instagram.com/codewithkidiman/',
-    ],
+    sameAs: SAME_AS_URLS,
     knowsAbout: [
       'Software Engineering',
       'Embedded Systems',

@@ -1,11 +1,17 @@
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { Mail, Copy, Check } from 'lucide-react';
-import { FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { Mail, Copy, Check, ArrowUpRight } from 'lucide-react';
+import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
 import SEO from '../components/SEO';
+import { EMAIL_ADDRESS, SOCIAL_PROFILES } from '../data/socials';
 
-const EMAIL_ADDRESS = "yigitardakidiman@gmail.com";
+const ICON_MAP = {
+  email: Mail,
+  github: FaGithub,
+  linkedin: FaLinkedin,
+  instagram: FaInstagram,
+};
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -31,43 +37,21 @@ export default function Contact() {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
+      transition: { staggerChildren: 0.08 },
+    },
   };
 
   const item = {
-    hidden: { opacity: 0, scale: 0.95 },
-    show: { opacity: 1, scale: 1 }
+    hidden: { opacity: 0, y: 14 },
+    show: { opacity: 1, y: 0 },
   };
-
-  const contacts = [
-    {
-      title: t('contact.email'),
-      value: EMAIL_ADDRESS,
-      href: `mailto:${EMAIL_ADDRESS}`,
-      icon: <Mail size={28} />,
-      isEmail: true
-    },
-    {
-      title: t('contact.linkedin'),
-      value: "linkedin.com/in/yigitardakidiman",
-      href: "https://www.linkedin.com/in/yigitardakidiman/",
-      icon: <FaLinkedin size={28} />
-    },
-    {
-      title: t('contact.instagram'),
-      value: "@codewithkidiman",
-      href: "https://www.instagram.com/codewithkidiman/",
-      icon: <FaInstagram size={28} />
-    }
-  ];
 
   return (
     <motion.div
       variants={container}
       initial="hidden"
       animate="show"
-      className="space-y-8 py-6 max-w-5xl mx-auto px-4"
+      className="space-y-8 py-6 max-w-5xl mx-auto"
     >
       <SEO
         title={t('seo.contact.title')}
@@ -75,49 +59,71 @@ export default function Contact() {
         keywords={t('seo.contact.keywords')}
         path="contact"
       />
-      <h1 className="sr-only">{t('contact.heading')} - {t('contact.subtitle')}</h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {contacts.map((contact, index) => (
-          <motion.div key={index} variants={item} className="relative">
-            <a
-              href={contact.href}
-              target={contact.isEmail ? undefined : "_blank"}
-              rel={contact.isEmail ? undefined : "noreferrer"}
-              className="card-base flex flex-col items-center text-center gap-3 group h-full bg-[#16161a] border border-white/[0.08] hover:border-brand/40 hover:shadow-[0_8px_30px_rgba(37,99,235,0.15)] transition-all py-5 px-4 relative"
-            >
-              <div className="p-3 bg-secondary rounded-2xl text-brand group-hover:bg-brand group-hover:text-white transition-all duration-300">
-                {contact.icon}
-              </div>
-              <div className="w-full">
-                <h3 className="text-base font-bold mb-1 text-textMain">{contact.title}</h3>
-                <p className="text-xs text-textMuted break-all">{contact.value}</p>
-              </div>
-            </a>
 
-            {contact.isEmail && (
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                title={copied ? t('contact.copied') : t('contact.copyEmail')}
-                aria-label={copied ? t('contact.copied') : t('contact.copyEmail')}
-                className={`absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium border backdrop-blur-md transition-all cursor-pointer ${
-                  copied
-                    ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-                    : 'bg-white/5 hover:bg-brand/20 border-white/10 hover:border-brand/40 text-textMuted hover:text-white'
-                }`}
+      <motion.header variants={item} className="space-y-2">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-textMain tracking-tight">
+          {t('contact.heading')}
+        </h1>
+        <p className="text-sm sm:text-base text-textMuted max-w-2xl leading-relaxed">
+          {t('contact.subtitle')}
+        </p>
+      </motion.header>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {SOCIAL_PROFILES.map((contact) => {
+          const IconComponent = ICON_MAP[contact.id] || Mail;
+          return (
+            <motion.div key={contact.id} variants={item} className="relative">
+              <a
+                href={contact.href}
+                target={contact.isEmail ? undefined : '_blank'}
+                rel={contact.isEmail ? undefined : 'noopener noreferrer'}
+                className="card-base flex items-center gap-4 group h-full bg-[#16161a] border border-white/[0.08] hover:border-brand/40 hover:shadow-[0_8px_30px_rgba(37,99,235,0.15)] transition-all py-5 px-5 relative"
               >
-                {copied ? (
-                  <>
-                    <Check size={13} />
-                    <span>{t('contact.copied')}</span>
-                  </>
-                ) : (
-                  <Copy size={13} />
-                )}
-              </button>
-            )}
-          </motion.div>
-        ))}
+                <div className="p-3.5 bg-secondary rounded-2xl text-brand group-hover:bg-brand group-hover:text-white transition-all duration-300 shrink-0">
+                  <IconComponent size={26} />
+                </div>
+                <div className="min-w-0 flex-1 pr-8">
+                  <h2 className="text-base font-bold mb-0.5 text-textMain flex items-center gap-1.5">
+                    <span>{t(contact.labelKey)}</span>
+                    {!contact.isEmail && (
+                      <ArrowUpRight
+                        size={15}
+                        className="text-textMuted/60 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                      />
+                    )}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-textMuted break-all">
+                    {contact.displayValue}
+                  </p>
+                </div>
+              </a>
+
+              {contact.isEmail && (
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  title={copied ? t('contact.copied') : t('contact.copyEmail')}
+                  aria-label={copied ? t('contact.copied') : t('contact.copyEmail')}
+                  className={`absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium border backdrop-blur-md transition-all cursor-pointer ${
+                    copied
+                      ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                      : 'bg-white/5 hover:bg-brand/20 border-white/10 hover:border-brand/40 text-textMuted hover:text-white'
+                  }`}
+                >
+                  {copied ? (
+                    <>
+                      <Check size={13} />
+                      <span>{t('contact.copied')}</span>
+                    </>
+                  ) : (
+                    <Copy size={13} />
+                  )}
+                </button>
+              )}
+            </motion.div>
+          );
+        })}
       </div>
     </motion.div>
   );

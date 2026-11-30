@@ -20,8 +20,8 @@ import {
 } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
 import { blogPosts } from '../data/blogData';
+import { EMAIL_ADDRESS, SOCIAL_URLS } from '../data/socials';
 
-const EMAIL_ADDRESS = 'yigitardakidiman@gmail.com';
 const OPEN_COMMAND_PALETTE_EVENT = 'kidiman:open-command-palette';
 
 export default function CommandPalette() {
@@ -121,15 +121,15 @@ export default function CommandPalette() {
           switchLanguage();
           break;
         case 'social-github':
-          window.open('https://github.com/yigitardakidiman', '_blank', 'noopener,noreferrer');
+          window.open(SOCIAL_URLS.github, '_blank', 'noopener,noreferrer');
           closePalette();
           break;
         case 'social-linkedin':
-          window.open('https://www.linkedin.com/in/yigitardakidiman/', '_blank', 'noopener,noreferrer');
+          window.open(SOCIAL_URLS.linkedin, '_blank', 'noopener,noreferrer');
           closePalette();
           break;
         case 'social-instagram':
-          window.open('https://www.instagram.com/codewithkidiman/', '_blank', 'noopener,noreferrer');
+          window.open(SOCIAL_URLS.instagram, '_blank', 'noopener,noreferrer');
           closePalette();
           break;
         default:
