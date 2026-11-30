@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useLocation, Link } from 'react-router-dom';
 import LanguageToggle from './LanguageToggle';
 import { Menu, X, Search } from 'lucide-react';
+import { blogPosts } from '../data/blogData';
 
 function triggerCommandPalette() {
   window.dispatchEvent(new CustomEvent('kidiman:open-command-palette'));
@@ -20,7 +21,7 @@ export default function Navbar() {
     { name: t('nav.home'), path: `/${lang}` },
     { name: t('nav.about'), path: `/${lang}/about` },
     { name: t('nav.projects'), path: `/${lang}/projects` },
-    { name: t('nav.blog'), path: `/${lang}/blog` },
+    ...(blogPosts.length > 0 ? [{ name: t('nav.blog'), path: `/${lang}/blog` }] : []),
     { name: t('nav.gallery'), path: `/${lang}/gallery` },
     { name: t('nav.contact'), path: `/${lang}/contact` },
   ];

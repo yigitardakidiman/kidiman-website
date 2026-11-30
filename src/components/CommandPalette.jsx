@@ -19,6 +19,7 @@ import {
   CornerDownLeft,
 } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { blogPosts } from '../data/blogData';
 
 const EMAIL_ADDRESS = 'yigitardakidiman@gmail.com';
 const OPEN_COMMAND_PALETTE_EVENT = 'kidiman:open-command-palette';
@@ -162,13 +163,17 @@ export default function CommandPalette() {
         keywords: 'projects projeler github open source',
         icon: FolderGit2,
       },
-      {
-        id: 'nav-blog',
-        section: t('commandPalette.sections.navigation'),
-        label: t('nav.blog'),
-        keywords: 'blog yazilar makaleler posts articles stm32 freertos c web',
-        icon: BookOpen,
-      },
+      ...(blogPosts.length > 0
+        ? [
+            {
+              id: 'nav-blog',
+              section: t('commandPalette.sections.navigation'),
+              label: t('nav.blog'),
+              keywords: 'blog yazilar makaleler posts articles stm32 freertos c web',
+              icon: BookOpen,
+            },
+          ]
+        : []),
       {
         id: 'nav-gallery',
         section: t('commandPalette.sections.navigation'),
