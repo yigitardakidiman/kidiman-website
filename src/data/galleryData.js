@@ -1,5 +1,5 @@
 // Fotoğraflarınızı public/gallery/ klasörüne ekleyip
-// bu listeye dosya adını, boyutlarını ve açıklamasını (caption / alt) yazarak kolayca galeriye ekleyebilirsiniz.
+// bu listeye dosya adını, boyutlarını ve iki dilli açıklamasını (caption / alt) yazarak kolayca galeriye ekleyebilirsiniz.
 
 export const galleryData = [
   {
@@ -8,6 +8,14 @@ export const galleryData = [
     srcSet: '/gallery/1-400w.webp 400w, /gallery/1-800w.webp 800w, /gallery/1.webp 900w',
     width: 900,
     height: 1600,
+    caption: {
+      tr: 'Mindbricks Hackathon — Ekip yaka kartları',
+      en: 'Mindbricks Hackathon — Team hacker badges',
+    },
+    alt: {
+      tr: 'Mindbricks Hackathon etkinliğinde Yiğit Arda Kıdıman ve takım arkadaşlarının katılımcı yaka kartları',
+      en: 'Mindbricks Hackathon participant badges held by Yiğit Arda Kıdıman and teammates',
+    },
   },
   {
     id: 2,
@@ -15,6 +23,14 @@ export const galleryData = [
     srcSet: '/gallery/2-400w.webp 400w, /gallery/2-800w.webp 800w, /gallery/2.webp 1600w',
     width: 1600,
     height: 1200,
+    caption: {
+      tr: 'CoZone Growth Circuit — Girişimcilik ve ortak çalışma alanı',
+      en: 'CoZone Growth Circuit — Coworking and startup hub',
+    },
+    alt: {
+      tr: 'CoZone Growth Circuit ortak çalışma alanındaki duvar logosu ve oturma bölümü',
+      en: 'CoZone Growth Circuit coworking space wall signage and seating lounge',
+    },
   },
   {
     id: 3,
@@ -22,6 +38,14 @@ export const galleryData = [
     srcSet: '/gallery/3-400w.webp 400w, /gallery/3-800w.webp 800w, /gallery/3.webp 1200w',
     width: 1200,
     height: 1600,
+    caption: {
+      tr: 'TEDxOSTİMTECH — OSTİM Teknik Üniversitesi konferans sahnesi',
+      en: 'TEDxOSTİMTECH — Main stage at OSTİM Technical University',
+    },
+    alt: {
+      tr: 'OSTİM Teknik Üniversitesi konferans salonunda TEDxOSTİMTECH sahnesi ve izleyiciler',
+      en: 'TEDxOSTİMTECH stage and audience inside OSTİM Technical University auditorium',
+    },
   },
   {
     id: 4,
@@ -29,6 +53,14 @@ export const galleryData = [
     srcSet: '/gallery/4-400w.webp 400w, /gallery/4-800w.webp 800w, /gallery/4.webp 900w',
     width: 900,
     height: 1600,
+    caption: {
+      tr: 'TEDxOSTİMTECH "İnsanlığın Yeni Şifreleri" katılımcı kartı',
+      en: 'TEDxOSTİMTECH "New Codes of Humanity" attendee badge',
+    },
+    alt: {
+      tr: 'Yiğit Arda Kıdıman adına düzenlenmiş TEDxOSTİMTECH katılımcı yaka kartı',
+      en: 'TEDxOSTİMTECH attendee badge with Yiğit Arda Kıdıman written on it',
+    },
   },
   {
     id: 5,
@@ -36,6 +68,14 @@ export const galleryData = [
     srcSet: '/gallery/5-400w.webp 400w, /gallery/5-800w.webp 800w, /gallery/5.webp 1200w',
     width: 1200,
     height: 1600,
+    caption: {
+      tr: 'OSTİM Teknik Üniversitesi — Huawei Student Developers (HSD) etkinliği',
+      en: 'OSTİM Technical University — Huawei Student Developers (HSD) event',
+    },
+    alt: {
+      tr: 'Yiğit Arda Kıdıman, OSTİM Teknik Üniversitesi Huawei Student Developers afişi yanında',
+      en: 'Yiğit Arda Kıdıman standing next to the Huawei Student Developers banner at OSTİM Technical University',
+    },
   },
   {
     id: 6,
@@ -43,6 +83,14 @@ export const galleryData = [
     srcSet: '/gallery/6-400w.webp 400w, /gallery/6-800w.webp 800w, /gallery/6.webp 1200w',
     width: 1200,
     height: 1600,
+    caption: {
+      tr: 'Tarayıcı tabanlı gerçek zamanlı ASCII Kamera denemesi',
+      en: 'Real-time browser-based ASCII Camera experiment',
+    },
+    alt: {
+      tr: 'Monitör ekranında yeşil terminal karakterleriyle gerçek zamanlı görüntü oluşturan ASCII Kamera uygulaması',
+      en: 'Monitor displaying a real-time green terminal ASCII art camera feed in the browser',
+    },
   },
   {
     id: 7,
@@ -50,6 +98,14 @@ export const galleryData = [
     srcSet: '/gallery/7-400w.webp 400w, /gallery/7.webp 815w',
     width: 815,
     height: 1600,
+    caption: {
+      tr: 'Hackathon geliştirme masasında çalışma anı',
+      en: 'Focused session during a hackathon',
+    },
+    alt: {
+      tr: 'Hackathon sırasında çalışma masasında Yiğit Arda Kıdıman portresi',
+      en: 'Portrait of Yiğit Arda Kıdıman at a desk during a hackathon',
+    },
   },
   {
     id: 8,
@@ -57,5 +113,19 @@ export const galleryData = [
     srcSet: '/gallery/8-400w.webp 400w, /gallery/8-800w.webp 800w, /gallery/8.webp 1200w',
     width: 1200,
     height: 1600,
+    caption: {
+      tr: 'ODTÜ Teknokent Bilişim İnovasyon Merkezi, Ankara',
+      en: 'METU Technopolis IT Innovation Center, Ankara',
+    },
+    alt: {
+      tr: 'ODTÜ Teknokent Bilişim İnovasyon Merkezi binasının dış cephesi',
+      en: 'Exterior view of the METU Technopolis IT Innovation Center building',
+    },
   },
 ];
+
+export function resolveLocalizedField(field, lang = 'tr') {
+  if (!field) return '';
+  if (typeof field === 'string') return field;
+  return field[lang] || field.tr || field.en || '';
+}

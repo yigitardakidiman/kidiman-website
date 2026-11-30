@@ -2,15 +2,21 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { Maximize2 } from 'lucide-react';
-import { galleryData } from '../data/galleryData';
+import { galleryData, resolveLocalizedField } from '../data/galleryData';
 import LightboxModal from '../components/LightboxModal';
 import SEO from '../components/SEO';
 
-function GalleryImage({ item, index, onClick, altFallback }) {
+const LOCAL_GALLERY_FALLBACK = '/img/gallery-placeholder.svg';
+
+function GalleryImage({ item, index, onClick, altFallback, lang }) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const ref = useRef(null);
   const isPriority = index < 4;
+
+  const captionText = resolveLocalizedField(item.caption, lang) || resolveLocalizedField(item.title, lang);
+  const altText = resolveLocalizedField(item.alt, lang) || captionText || altFallback;
 
   useEffect(() => {
     const el = ref.current;
@@ -54,29 +60,34 @@ function GalleryImage({ item, index, onClick, altFallback }) {
         )}
 
         <img
-          src={isPriority || isVisible ? item.src : undefined}
-          srcSet={isPriority || isVisible ? item.srcSet : undefined}
+          src={hasError ? LOCAL_GALLERY_FALLBACK : isPriority || isVisible ? item.src : undefined}
+          srcSet={!hasError && (isPriority || isVisible) ? item.srcSet : undefined}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           width={item.width}
           height={item.height}
-          alt={item.caption || item.title || altFallback}
+          alt={altText}
           loading={isPriority ? "eager" : "lazy"}
           fetchPriority={isPriority ? "high" : "auto"}
           decoding="async"
           onLoad={() => setIsLoaded(true)}
           className="w-full h-full object-cover rounded-xl md:rounded-2xl transition-transform duration-500 group-hover:scale-105"
           onError={(e) => {
-            setIsLoaded(true);
             e.target.onerror = null;
-            e.target.src = "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80";
+            setHasError(true);
+            setIsLoaded(true);
           }}
         />
 
-        {/* Hover overlay with zoom icon */}
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-          <div className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/20 transform scale-75 group-hover:scale-100 transition-transform duration-300">
-            <Maximize2 size={18} />
+        {/* Hover overlay with zoom icon & caption */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-3 pointer-events-none">
+          <div className="self-end p-2 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/20 transform scale-75 group-hover:scale-100 transition-transform duration-300">
+            <Maximize2 size={15} />
           </div>
+          {captionText && (
+            <p className="text-[11px] sm:text-xs font-medium text-white/95 leading-snug line-clamp-2">
+              {captionText}
+            </p>
+          )}
         </div>
       </div>
     </div>
@@ -84,7 +95,8 @@ function GalleryImage({ item, index, onClick, altFallback }) {
 }
 
 export default function Gallery() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language?.startsWith('en') ? 'en' : 'tr';
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
@@ -123,6 +135,7 @@ export default function Gallery() {
             key={item.id || index}
             item={item}
             index={index}
+            lang={lang}
             altFallback={t('gallery.photoAlt', { index: index + 1 })}
             onClick={() => openLightbox(index)}
           />

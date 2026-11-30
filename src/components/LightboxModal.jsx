@@ -2,11 +2,14 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { resolveLocalizedField } from '../data/galleryData';
 
 const SWIPE_THRESHOLD_PX = 50;
+const LOCAL_GALLERY_FALLBACK = '/img/gallery-placeholder.svg';
 
 export default function LightboxModal({ isOpen, onClose, images, currentIndex, onPrev, onNext }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language?.startsWith('en') ? 'en' : 'tr';
   const touchStartXRef = useRef(null);
   const touchStartYRef = useRef(null);
 
@@ -45,7 +48,13 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
   if (!isOpen || !images || images.length === 0) return null;
 
   const currentImage = images[currentIndex] || images[0];
-  const captionText = currentImage.caption || currentImage.title;
+  const captionText =
+    resolveLocalizedField(currentImage.caption, lang) ||
+    resolveLocalizedField(currentImage.title, lang);
+  const altText =
+    resolveLocalizedField(currentImage.alt, lang) ||
+    captionText ||
+    t('gallery.photoAlt', { index: currentIndex + 1 });
 
   const handleTouchStart = (e) => {
     const touch = e.touches?.[0];
@@ -128,11 +137,11 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
           >
             <img
               src={currentImage.src}
-              alt={captionText || t('gallery.photoAlt', { index: currentIndex + 1 })}
+              alt={altText}
               className="max-h-[72vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/10"
               onError={(e) => {
                 e.target.onerror = null;
-                e.target.src = "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80";
+                e.target.src = LOCAL_GALLERY_FALLBACK;
               }}
             />
             {captionText && (
