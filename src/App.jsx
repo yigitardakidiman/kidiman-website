@@ -10,6 +10,7 @@ const LazyCommandPalette = lazy(() => import('./components/CommandPalette'));
 const LazyHome = lazy(() => import('./pages/Home'));
 const LazyAbout = lazy(() => import('./pages/About'));
 const LazyProjects = lazy(() => import('./pages/Projects'));
+const LazyProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const LazyGallery = lazy(() => import('./pages/Gallery'));
 const LazyContact = lazy(() => import('./pages/Contact'));
 const LazyBlog = lazy(() => import('./pages/Blog'));
@@ -114,6 +115,7 @@ function App({ ssrPages = null }) {
   const Home = ssrPages?.Home || LazyHome;
   const About = ssrPages?.About || LazyAbout;
   const Projects = ssrPages?.Projects || LazyProjects;
+  const ProjectDetail = ssrPages?.ProjectDetail || LazyProjectDetail;
   const Gallery = ssrPages?.Gallery || LazyGallery;
   const Contact = ssrPages?.Contact || LazyContact;
   const Blog = ssrPages?.Blog || LazyBlog;
@@ -158,6 +160,14 @@ function App({ ssrPages = null }) {
               element={
                 <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
                   <Projects />
+                </div>
+              }
+            />
+            <Route
+              path="projects/:id"
+              element={
+                <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                  <ProjectDetail />
                 </div>
               }
             />

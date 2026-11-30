@@ -113,6 +113,17 @@ const resources = {
         "simple_banking_systemDesc": "A console-based banking application built with Python using Object-Oriented Programming (OOP) principles and data structures.",
         "comingSoon": "Coming Soon...",
         "liveDemo": "Live Demo",
+        "detail": {
+          "caseStudyBtn": "Case Study",
+          "backToProjects": "Back to Projects",
+          "roleLabel": "Role",
+          "sourceCode": "Source Code",
+          "problemHeading": "Problem & Goal",
+          "solutionHeading": "Solution & Approach",
+          "architectureHeading": "System Architecture & Flow",
+          "outcomesHeading": "Key Outcomes & Learnings",
+          "moreProjects": "Explore Other Projects"
+        },
         "tags": {
           "React": "React",
           "ThreeJS": "Three.js",
@@ -412,6 +423,17 @@ const resources = {
         "simple_banking_systemDesc": "Python, Nesne Yönelimli Programlama (OOP) prensipleri ve temel veri yapıları kullanılarak geliştirilmiş konsol tabanlı bankacılık uygulaması.",
         "comingSoon": "Çok Yakında...",
         "liveDemo": "Canlı Demo",
+        "detail": {
+          "caseStudyBtn": "Detaylar",
+          "backToProjects": "Projelere Dön",
+          "roleLabel": "Rol",
+          "sourceCode": "Kaynak Kod",
+          "problemHeading": "Problem & Amaç",
+          "solutionHeading": "Çözüm & Yaklaşım",
+          "architectureHeading": "Mimari & Çalışma Akışı",
+          "outcomesHeading": "Sonuçlar & Kazanımlar",
+          "moreProjects": "Diğer Projeleri İncele"
+        },
         "tags": {
           "React": "React",
           "ThreeJS": "Three.js",

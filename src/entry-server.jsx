@@ -9,6 +9,7 @@ import { getPrerenderRoutes, generateSitemapXml } from './data/routes';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
+import ProjectDetail from './pages/ProjectDetail';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
 import Blog from './pages/Blog';
@@ -18,6 +19,7 @@ const ssrPages = {
   Home,
   About,
   Projects,
+  ProjectDetail,
   Gallery,
   Contact,
   Blog,

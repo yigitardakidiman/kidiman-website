@@ -1,4 +1,5 @@
 import { blogPosts } from './blogData.js';
+import { projectsList } from './projectsData.js';
 
 export const SITE_URL = 'https://kidiman.com';
 export const SUPPORTED_LANGS = ['tr', 'en'];
@@ -17,7 +18,8 @@ export const STANDALONE_ROUTES = [
 ];
 
 /**
- * Returns every route path to pre-render into static HTML at build time.
+ * Returns every route path to pre-render into static HTML at build time,
+ * including all localized project case-study pages (/{lang}/projects/:id).
  */
 export function getPrerenderRoutes() {
   const routes = [];
@@ -26,6 +28,9 @@ export function getPrerenderRoutes() {
     for (const entry of LOCALIZED_SUBPATHS) {
       const route = entry.path ? `/${lang}/${entry.path}` : `/${lang}`;
       routes.push(route);
+    }
+    for (const project of projectsList) {
+      routes.push(`/${lang}/projects/${project.id}`);
     }
   }
 
@@ -37,18 +42,13 @@ export function getPrerenderRoutes() {
 }
 
 /**
- * Generates XML sitemap from the route manifest.
- * Automatically includes /tr/blog and /en/blog once blogPosts contains published articles.
+ * Generates XML sitemap from the route manifest (including project case-study pages).
  */
 export function generateSitemapXml(lastmod = new Date().toISOString().slice(0, 10)) {
   const urlBlocks = [];
 
-  for (const entry of LOCALIZED_SUBPATHS) {
-    if (entry.requiresBlogPosts && blogPosts.length === 0) {
-      continue;
-    }
-
-    const suffix = entry.path ? `/${entry.path}` : '';
+  const pushLocalizedPair = (subPath, changefreq, priority) => {
+    const suffix = subPath ? `/${subPath}` : '';
     const trHref = `${SITE_URL}/tr${suffix}`;
     const enHref = `${SITE_URL}/en${suffix}`;
 
@@ -62,12 +62,27 @@ export function generateSitemapXml(lastmod = new Date().toISOString().slice(0, 1
           `    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />`,
           `    <xhtml:link rel="alternate" hreflang="x-default" href="${trHref}" />`,
           `    <lastmod>${lastmod}</lastmod>`,
-          `    <changefreq>${entry.changefreq}</changefreq>`,
-          `    <priority>${entry.priority}</priority>`,
+          `    <changefreq>${changefreq}</changefreq>`,
+          `    <priority>${priority}</priority>`,
           '  </url>',
         ].join('\n')
       );
     }
+  };
+
+  for (const entry of LOCALIZED_SUBPATHS) {
+    if (entry.requiresBlogPosts && blogPosts.length === 0) {
+      continue;
+    }
+    pushLocalizedPair(entry.path, entry.changefreq, entry.priority);
+  }
+
+  for (const project of projectsList) {
+    pushLocalizedPair(
+      `projects/${project.id}`,
+      'monthly',
+      project.featured ? '0.85' : '0.75'
+    );
   }
 
   for (const item of STANDALONE_ROUTES) {

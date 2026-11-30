@@ -103,6 +103,126 @@
   </url>
 
   <url>
+    <loc>https://kidiman.com/tr/projects/embedded-systems-lab</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/embedded-systems-lab" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/embedded-systems-lab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/embedded-systems-lab" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/en/projects/embedded-systems-lab</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/embedded-systems-lab" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/embedded-systems-lab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/embedded-systems-lab" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/tr/projects/gitfetch-generator</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/gitfetch-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/gitfetch-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/gitfetch-generator" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/en/projects/gitfetch-generator</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/gitfetch-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/gitfetch-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/gitfetch-generator" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/tr/projects/volinor</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/volinor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/volinor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/volinor" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/en/projects/volinor</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/volinor" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/volinor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/volinor" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/tr/projects/microsoft-rag</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/microsoft-rag" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/microsoft-rag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/microsoft-rag" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/en/projects/microsoft-rag</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/microsoft-rag" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/microsoft-rag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/microsoft-rag" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/tr/projects/kidimusic-generator</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/kidimusic-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/kidimusic-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/kidimusic-generator" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/en/projects/kidimusic-generator</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/kidimusic-generator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/kidimusic-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/kidimusic-generator" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/tr/projects/simple-banking-system</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/simple-banking-system" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/simple-banking-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/simple-banking-system" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://kidiman.com/en/projects/simple-banking-system</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kidiman.com/tr/projects/simple-banking-system" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kidiman.com/en/projects/simple-banking-system" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kidiman.com/tr/projects/simple-banking-system" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
     <loc>https://kidiman.com/links</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
