@@ -4,7 +4,7 @@ import { StaticRouter } from 'react-router-dom';
 import i18n from './i18n';
 import App from './App';
 import { SEOContext } from './context/SEOContext';
-import { getPrerenderRoutes } from './data/routes';
+import { getPrerenderRoutes, generateSitemapXml } from './data/routes';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -24,7 +24,7 @@ const ssrPages = {
   Links,
 };
 
-export { getPrerenderRoutes };
+export { getPrerenderRoutes, generateSitemapXml };
 
 export async function renderRoute(url) {
   const isEnglish = url === '/en' || url.startsWith('/en/');

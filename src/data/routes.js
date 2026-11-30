@@ -1,5 +1,6 @@
 import { blogPosts } from './blogData.js';
 
+export const SITE_URL = 'https://kidiman.com';
 export const SUPPORTED_LANGS = ['tr', 'en'];
 
 export const LOCALIZED_SUBPATHS = [
@@ -17,8 +18,6 @@ export const STANDALONE_ROUTES = [
 
 /**
  * Returns every route path to pre-render into static HTML at build time.
- * Note: /tr/blog and /en/blog are pre-rendered even when empty so direct links have proper metadata,
- * whereas getSitemapRoutes() excludes empty blog pages from search engine indexing until posts exist.
  */
 export function getPrerenderRoutes() {
   const routes = [];
@@ -35,4 +34,63 @@ export function getPrerenderRoutes() {
   }
 
   return routes;
+}
+
+/**
+ * Generates XML sitemap from the route manifest.
+ * Automatically includes /tr/blog and /en/blog once blogPosts contains published articles.
+ */
+export function generateSitemapXml(lastmod = new Date().toISOString().slice(0, 10)) {
+  const urlBlocks = [];
+
+  for (const entry of LOCALIZED_SUBPATHS) {
+    if (entry.requiresBlogPosts && blogPosts.length === 0) {
+      continue;
+    }
+
+    const suffix = entry.path ? `/${entry.path}` : '';
+    const trHref = `${SITE_URL}/tr${suffix}`;
+    const enHref = `${SITE_URL}/en${suffix}`;
+
+    for (const lang of SUPPORTED_LANGS) {
+      const loc = `${SITE_URL}/${lang}${suffix}`;
+      urlBlocks.push(
+        [
+          '  <url>',
+          `    <loc>${loc}</loc>`,
+          `    <xhtml:link rel="alternate" hreflang="tr" href="${trHref}" />`,
+          `    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />`,
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${trHref}" />`,
+          `    <lastmod>${lastmod}</lastmod>`,
+          `    <changefreq>${entry.changefreq}</changefreq>`,
+          `    <priority>${entry.priority}</priority>`,
+          '  </url>',
+        ].join('\n')
+      );
+    }
+  }
+
+  for (const item of STANDALONE_ROUTES) {
+    urlBlocks.push(
+      [
+        '  <url>',
+        `    <loc>${SITE_URL}${item.route}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
+        `    <changefreq>${item.changefreq}</changefreq>`,
+        `    <priority>${item.priority}</priority>`,
+        '  </url>',
+      ].join('\n')
+    );
+  }
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+    '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    '',
+    urlBlocks.join('\n\n'),
+    '',
+    '</urlset>',
+    '',
+  ].join('\n');
 }

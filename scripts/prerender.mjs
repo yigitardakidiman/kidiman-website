@@ -138,7 +138,9 @@ async function run() {
   const template = fs.readFileSync(templatePath, 'utf-8');
 
   const ssrEntryPath = path.join(ssrDir, 'entry-server.js');
-  const { renderRoute, getPrerenderRoutes } = await import(pathToFileURL(ssrEntryPath).href);
+  const { renderRoute, getPrerenderRoutes, generateSitemapXml } = await import(
+    pathToFileURL(ssrEntryPath).href
+  );
 
   const routes = getPrerenderRoutes();
 
@@ -157,8 +159,13 @@ async function run() {
   const rootHtml = injectRouteDocument(template, rootRendered);
   fs.writeFileSync(templatePath, rootHtml, 'utf-8');
 
+  // Auto-generate sitemap.xml in dist/ (and sync public/sitemap.xml)
+  const sitemapXml = generateSitemapXml();
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+  fs.writeFileSync(path.resolve(rootDir, 'public/sitemap.xml'), sitemapXml, 'utf-8');
+
   fs.rmSync(ssrDir, { recursive: true, force: true });
-  console.log(`[prerender] Pre-rendered ${routes.length} routes (+ root index.html).`);
+  console.log(`[prerender] Pre-rendered ${routes.length} routes (+ root index.html) and generated sitemap.xml.`);
 }
 
 run().catch((err) => {
