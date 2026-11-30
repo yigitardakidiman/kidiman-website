@@ -7,6 +7,9 @@ const resources = {
       "home": {
         "heading": "Hi, I'm Yiğit Arda Kıdıman",
         "subtitle": "Passionate Student and Developer...",
+        "availabilityBadge": "Open to work & project collaborations",
+        "viewResume": "View Resume",
+        "githubBtn": "GitHub",
         "exploreProjects": "Explore Projects",
         "aboutMe": "About Me",
         "viewGallery": "View Gallery",
@@ -287,6 +290,9 @@ const resources = {
       "home": {
         "heading": "Merhaba, Ben Yiğit Arda Kıdıman",
         "subtitle": "Tutkulu bir öğrenci ve geliştirici...",
+        "availabilityBadge": "İş ve proje fırsatlarına açığım",
+        "viewResume": "CV'yi Görüntüle",
+        "githubBtn": "GitHub",
         "exploreProjects": "Projeleri İncele",
         "aboutMe": "Hakkımda",
         "viewGallery": "Galeriyi Gör",
