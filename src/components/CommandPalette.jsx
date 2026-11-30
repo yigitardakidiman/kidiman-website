@@ -24,12 +24,12 @@ import { EMAIL_ADDRESS, SOCIAL_URLS } from '../data/socials';
 
 const OPEN_COMMAND_PALETTE_EVENT = 'kidiman:open-command-palette';
 
-export default function CommandPalette() {
+export default function CommandPalette({ defaultOpen = false }) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);

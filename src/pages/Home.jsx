@@ -5,11 +5,24 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Mail } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import ProjectCard from '../components/ProjectCard';
+import LanyardStaticFallback from '../components/LanyardStaticFallback';
 import SEO from '../components/SEO';
 import { getProjects } from '../data/projectsData';
 import { SOCIAL_URLS } from '../data/socials';
 
 const Lanyard = lazy(() => import('../components/Lanyard'));
+
+function shouldUseLightweightHero() {
+  if (typeof window === 'undefined') return true;
+  const isMobileViewport = window.matchMedia?.('(max-width: 767px)').matches ?? false;
+  const prefersReducedMotion =
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const saveData = Boolean(navigator.connection?.saveData);
+  const lowCores =
+    typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+
+  return isMobileViewport || prefersReducedMotion || saveData || lowCores;
+}
 
 class CanvasErrorBoundary extends Component {
   constructor(props) {
@@ -23,7 +36,7 @@ class CanvasErrorBoundary extends Component {
 
   render() {
     if (this.state.hasError) {
-      return null;
+      return this.props.fallback ?? null;
     }
     return this.props.children;
   }
@@ -31,12 +44,56 @@ class CanvasErrorBoundary extends Component {
 
 export default function Home() {
   const { t, i18n } = useTranslation();
-  const [isClient, setIsClient] = useState(false);
+  const [heroMode, setHeroMode] = useState('ssr'); // 'ssr' | 'static' | '3d-idle'
   const lang = i18n.language?.startsWith('en') ? 'en' : 'tr';
   const resumeUrl = lang === 'tr' ? '/documents/resume-tr.pdf' : '/documents/resume.pdf';
 
   useEffect(() => {
-    setIsClient(true);
+    let idleHandle = null;
+    let timeoutHandle = null;
+
+    const evaluateMode = () => {
+      if (shouldUseLightweightHero()) {
+        setHeroMode('static');
+        return;
+      }
+
+      // Defer Three.js Lanyard chunk download & WebGL initialization until browser is idle
+      if (typeof window.requestIdleCallback === 'function') {
+        idleHandle = window.requestIdleCallback(
+          () => {
+            setHeroMode('3d-idle');
+          },
+          { timeout: 1200 }
+        );
+      } else {
+        timeoutHandle = window.setTimeout(() => {
+          setHeroMode('3d-idle');
+        }, 180);
+      }
+    };
+
+    evaluateMode();
+
+    const mq = window.matchMedia?.('(max-width: 767px)');
+    const handleViewportChange = () => {
+      if (shouldUseLightweightHero()) {
+        setHeroMode('static');
+      } else {
+        setHeroMode('3d-idle');
+      }
+    };
+    mq?.addEventListener?.('change', handleViewportChange);
+
+    return () => {
+      if (idleHandle !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        window.clearTimeout(timeoutHandle);
+      }
+      mq?.removeEventListener?.('change', handleViewportChange);
+    };
   }, []);
 
   const projectsData = getProjects(t, { featuredOnly: true });
@@ -51,10 +108,10 @@ export default function Home() {
       />
       {/* 1. HERO SECTION */}
       <section className="w-full min-h-[calc(100vh-4rem)] flex items-center justify-center relative overflow-hidden">
-        {/* 3D Lanyard Component (Client-only so SSR never loads Three.js/WebGL) */}
-        <div className="absolute inset-0 w-full h-full z-0">
-          {isClient && (
-            <CanvasErrorBoundary>
+        {/* Desktop 3D Lanyard Component (loaded on idle; skipped completely on mobile/low-power) */}
+        {heroMode === '3d-idle' && (
+          <div className="hidden md:block absolute inset-0 w-full h-full z-0">
+            <CanvasErrorBoundary fallback={null}>
               <Suspense fallback={null}>
                 <Lanyard
                   anchor="left"
@@ -65,13 +122,17 @@ export default function Home() {
                 />
               </Suspense>
             </CanvasErrorBoundary>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Hero Content Grid - Aligned with max-w-6xl */}
-        <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between min-h-[calc(100vh-4rem)] pointer-events-none">
-          <div className="hidden md:block md:w-1/2 pointer-events-none" />
-          <div className="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left space-y-4 sm:space-y-6 pointer-events-none mb-auto mt-10 sm:mt-16 md:mb-0 md:mt-0">
+        <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between min-h-[calc(100vh-4rem)] py-8 md:py-0 pointer-events-none gap-6 md:gap-0">
+          {/* Left column: empty space for 3D Lanyard on desktop, static badge fallback when in static mode on desktop */}
+          <div className="hidden md:flex md:w-1/2 items-center justify-center pointer-events-none">
+            {heroMode === 'static' && <LanyardStaticFallback />}
+          </div>
+
+          <div className="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left space-y-4 sm:space-y-6 pointer-events-none">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -138,14 +199,17 @@ export default function Home() {
               </Link>
             </motion.div>
           </div>
+
+          {/* Mobile static badge fallback — zero Three.js / WebGL cost on phones */}
+          <div className="md:hidden w-full flex justify-center">
+            <LanyardStaticFallback />
+          </div>
         </div>
       </section>
 
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-
         {/* 2. PROJECTS PREVIEW SECTION */}
         <section className="space-y-8">
-          {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1">
               <h2 className="text-2xl sm:text-3xl font-bold text-textMain tracking-tight">
@@ -165,7 +229,6 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Projects Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {projectsData.map((project) => (
               <ProjectCard key={project.id} {...project} />

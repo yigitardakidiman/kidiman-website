@@ -1,12 +1,12 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useParams, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import CommandPalette from './components/CommandPalette';
 import ReactLenis from 'lenis/react';
 
+const LazyCommandPalette = lazy(() => import('./components/CommandPalette'));
 const LazyHome = lazy(() => import('./pages/Home'));
 const LazyAbout = lazy(() => import('./pages/About'));
 const LazyProjects = lazy(() => import('./pages/Projects'));
@@ -90,6 +90,27 @@ function LegacyRedirect({ to }) {
 }
 
 function App({ ssrPages = null }) {
+  const [paletteActivated, setPaletteActivated] = useState(false);
+
+  useEffect(() => {
+    if (paletteActivated) return undefined;
+
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteActivated(true);
+      }
+    };
+    const onOpenEvent = () => setPaletteActivated(true);
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('kidiman:open-command-palette', onOpenEvent);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('kidiman:open-command-palette', onOpenEvent);
+    };
+  }, [paletteActivated]);
+
   const Home = ssrPages?.Home || LazyHome;
   const About = ssrPages?.About || LazyAbout;
   const Projects = ssrPages?.Projects || LazyProjects;
@@ -100,7 +121,11 @@ function App({ ssrPages = null }) {
 
   const content = (
     <>
-      <CommandPalette />
+      {!ssrPages && paletteActivated && (
+        <Suspense fallback={null}>
+          <LazyCommandPalette defaultOpen />
+        </Suspense>
+      )}
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Standalone link-in-bio page — intentionally outside the site shell */}
