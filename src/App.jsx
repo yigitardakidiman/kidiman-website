@@ -7,17 +7,18 @@ import ScrollToTop from './components/ScrollToTop';
 import CommandPalette from './components/CommandPalette';
 import ReactLenis from 'lenis/react';
 
-const Home = lazy(() => import('./pages/Home'));
-const About = lazy(() => import('./pages/About'));
-const Projects = lazy(() => import('./pages/Projects'));
-const Gallery = lazy(() => import('./pages/Gallery'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Blog = lazy(() => import('./pages/Blog'));
-const Links = lazy(() => import('./pages/Links'));
+const LazyHome = lazy(() => import('./pages/Home'));
+const LazyAbout = lazy(() => import('./pages/About'));
+const LazyProjects = lazy(() => import('./pages/Projects'));
+const LazyGallery = lazy(() => import('./pages/Gallery'));
+const LazyContact = lazy(() => import('./pages/Contact'));
+const LazyBlog = lazy(() => import('./pages/Blog'));
+const LazyLinks = lazy(() => import('./pages/Links'));
 
 const SUPPORTED_LANGS = ['tr', 'en'];
 
 function getDefaultLang() {
+  if (typeof window === 'undefined') return 'tr';
   try {
     const saved = localStorage.getItem('i18nextLng');
     if (saved && (saved === 'tr' || saved === 'en')) return saved;
@@ -58,7 +59,6 @@ function LanguageWrapper() {
     }
   }, [lang, isSupported, i18n]);
 
-  // If the lang in URL is not supported, redirect to default lang with rest of the path
   if (!isSupported) {
     const defaultLang = getDefaultLang();
     const cleanPath = location.pathname.replace(/^\/[^/]+/, '') || '';
@@ -89,9 +89,17 @@ function LegacyRedirect({ to }) {
   return <Navigate to={`/${defaultLang}/${to}`} replace />;
 }
 
-function App() {
-  return (
-    <ReactLenis root>
+function App({ ssrPages = null }) {
+  const Home = ssrPages?.Home || LazyHome;
+  const About = ssrPages?.About || LazyAbout;
+  const Projects = ssrPages?.Projects || LazyProjects;
+  const Gallery = ssrPages?.Gallery || LazyGallery;
+  const Contact = ssrPages?.Contact || LazyContact;
+  const Blog = ssrPages?.Blog || LazyBlog;
+  const Links = ssrPages?.Links || LazyLinks;
+
+  const content = (
+    <>
       <CommandPalette />
       <Suspense fallback={<PageLoader />}>
         <Routes>
@@ -154,8 +162,14 @@ function App() {
           <Route path="*" element={<RootRedirect />} />
         </Routes>
       </Suspense>
-    </ReactLenis>
+    </>
   );
+
+  if (ssrPages) {
+    return content;
+  }
+
+  return <ReactLenis root>{content}</ReactLenis>;
 }
 
 export default App;

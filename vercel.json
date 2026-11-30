@@ -1,11 +1,12 @@
 {
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|assets/|img/|gallery/|documents/|models/|sitemap\\.xml|robots\\.txt|site\\.webmanifest).*)",
       "destination": "/index.html"
     }
   ]

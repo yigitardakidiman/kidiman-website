@@ -1,4 +1,4 @@
-import { Component, Suspense, lazy } from 'react';
+import { Component, Suspense, lazy, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
@@ -30,8 +30,13 @@ class CanvasErrorBoundary extends Component {
 
 export default function Home() {
   const { t, i18n } = useTranslation();
+  const [isClient, setIsClient] = useState(false);
   const lang = i18n.language?.startsWith('en') ? 'en' : 'tr';
   const resumeUrl = lang === 'tr' ? '/documents/resume-tr.pdf' : '/documents/resume.pdf';
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const projectsData = getProjects(t, { featuredOnly: true });
 
@@ -45,19 +50,21 @@ export default function Home() {
       />
       {/* 1. HERO SECTION */}
       <section className="w-full min-h-[calc(100vh-4rem)] flex items-center justify-center relative overflow-hidden">
-        {/* 3D Lanyard Component */}
+        {/* 3D Lanyard Component (Client-only so SSR never loads Three.js/WebGL) */}
         <div className="absolute inset-0 w-full h-full z-0">
-          <CanvasErrorBoundary>
-            <Suspense fallback={null}>
-              <Lanyard
-                anchor="left"
-                finish="glossy"
-                metal="silver"
-                size={0.56}
-                strapLength={0.48}
-              />
-            </Suspense>
-          </CanvasErrorBoundary>
+          {isClient && (
+            <CanvasErrorBoundary>
+              <Suspense fallback={null}>
+                <Lanyard
+                  anchor="left"
+                  finish="glossy"
+                  metal="silver"
+                  size={0.56}
+                  strapLength={0.48}
+                />
+              </Suspense>
+            </CanvasErrorBoundary>
+          )}
         </div>
 
         {/* Hero Content Grid - Aligned with max-w-6xl */}
