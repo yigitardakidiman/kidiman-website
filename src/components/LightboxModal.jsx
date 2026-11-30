@@ -197,17 +197,12 @@ export default function LightboxModal({ isOpen, onClose, images, currentIndex, o
             <img
               src={currentImage.src}
               alt={altText}
-              className="max-h-[72vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/10"
+              className="max-h-[78vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/10"
               onError={(e) => {
                 e.target.onerror = null;
                 e.target.src = LOCAL_GALLERY_FALLBACK;
               }}
             />
-            {captionText && (
-              <p className="mt-3 text-sm text-white/85 font-medium text-center px-4 py-1.5 rounded-full bg-black/50 border border-white/10 backdrop-blur-md">
-                {captionText}
-              </p>
-            )}
           </motion.div>
 
           {/* Next Button */}

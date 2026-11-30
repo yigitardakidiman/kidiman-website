@@ -80,16 +80,11 @@ function GalleryImage({ item, index, onClick, altFallback, lang }) {
           }}
         />
 
-        {/* Hover overlay with zoom icon & caption */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-3 pointer-events-none">
-          <div className="self-end p-2 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/20 transform scale-75 group-hover:scale-100 transition-transform duration-300">
-            <Maximize2 size={15} />
+        {/* Hover overlay with zoom icon */}
+        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+          <div className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/20 transform scale-75 group-hover:scale-100 transition-transform duration-300">
+            <Maximize2 size={18} />
           </div>
-          {captionText && (
-            <p className="text-[11px] sm:text-xs font-medium text-white/95 leading-snug line-clamp-2">
-              {captionText}
-            </p>
-          )}
         </div>
       </div>
     </button>
