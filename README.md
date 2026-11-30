@@ -20,19 +20,19 @@
 Projeleri, yetenekleri, deneyimleri ve fotoğrafları sergilemek için geliştirilmiş modern, etkileşimli ve tamamen duyarlı (responsive) bir kişisel portfolyo web sitesi. Uygulama; fizik tabanlı 3D grafikler, canlı Spotify entegrasyonu, dil bazlı dinamik rotalama ve akıcı animasyonlar gibi modern web standartlarını kullanmaktadır.
 
 ### ✨ Öne Çıkan Özellikler
-- 🚀 **Fizik Tabanlı 3D Kart (Lanyard):** Three.js, React Three Fiber ve Rapier Physics (`@react-three/rapier`) ile güçlendirilmiş, fareyle sürüklenebilen gerçekçi 3D kimlik kartı.
+- 🚀 **Fizik Tabanlı 3D Kart (Lanyard):** Saf Three.js, prosedürel dokular ve özel fizik simülasyonu ile güçlendirilmiş, fareyle sürüklenebilen gerçekçi 3D kimlik kartı (mobilde statik kart yedeği ile).
 - 🎵 **Canlı Spotify Now Playing:** Spotify Web API üzerinden o an çalan veya en son dinlenen şarkıyı, gerçek zamanlı süre sayacı ve dinamik ilerleme çubuğu ile gösteren widget.
-- 🌐 **URL Tabanlı Çift Dil Desteği (`/tr` ve `/en`):** `i18next` ve `react-router-dom` entegrasyonu ile tam SEO uyumlu, sayfa konumunu koruyan Türkçe/İngilizce rotalama.
+- 🌐 **URL Tabanlı Çift Dil Desteği (`/tr` ve `/en`):** `i18next`, `react-router-dom` ve build anı statik ön-render (SSG) entegrasyonu ile tam SEO uyumlu Türkçe/İngilizce rotalama.
 - 📜 **Akıcı Kaydırma (Smooth Scroll):** Lenis entegrasyonu ile doğal ve pürüzsüz sayfa kaydırma deneyimi.
-- ✨ **Mikro Etkileşimler & Akıcı Animasyonlar:** Framer Motion destekli sayfa geçişleri ve Lightbox modal destekli fotoğraf galerisi.
+- ✨ **Mikro Etkileşimler & Akıcı Animasyonlar:** Motion destekli sayfa geçişleri ve klavye erişilebilir Lightbox modal fotoğraf galerisi.
 - 📱 **Tam Duyarlı Tasarım (Mobile-First):** Tailwind CSS v4 ile mobil, tablet ve masaüstü ekranlar için optimize edilmiş modern karanlık tema (dark mode).
 
 ### 🛠️ Kullanılan Teknolojiler (Tech Stack)
-- **Frontend Core:** React 19, Vite, React Router v7
+- **Frontend Core:** React 19, Vite 8, React Router v7
 - **Stil & Tasarım:** Tailwind CSS v4, Vanilla CSS
-- **3D & Fizik Motoru:** Three.js, `@react-three/fiber`, `@react-three/drei`, `@react-three/rapier`, `meshline`
+- **3D & Fizik Motoru:** Three.js (`three`)
 - **Animasyonlar:** Motion (`motion/react`)
-- **Kaydırma Deneyimi:** `@studio-freight/lenis` (`lenis/react`)
+- **Kaydırma Deneyimi:** `lenis` (`lenis/react`)
 - **Çoklu Dil (i18n):** `i18next`, `react-i18next`
 - **İkonlar:** `lucide-react`, `react-icons`
 
@@ -40,8 +40,8 @@ Projeleri, yetenekleri, deneyimleri ve fotoğrafları sergilemek için geliştir
 
 1. **Repoyu bilgisayarınıza klonlayın:**
    ```bash
-   git clone https://github.com/yigitardakidiman/kidiman_website.git
-   cd kidiman_website
+   git clone https://github.com/yigitardakidiman/kidiman-website.git
+   cd kidiman-website
    ```
 
 2. **Gerekli paketleri yükleyin:**
@@ -72,19 +72,19 @@ Projeleri, yetenekleri, deneyimleri ve fotoğrafları sergilemek için geliştir
 A modern, interactive, and fully responsive personal portfolio website built to showcase projects, skills, journey, and photography. The platform leverages modern web standards including physics-based 3D graphics, live Spotify playback integration, dynamic URL-based localization, and fluid animations.
 
 ### ✨ Key Features
-- 🚀 **Physics-Based 3D Lanyard Card:** Interactive, draggable 3D identity badge powered by Three.js, React Three Fiber, and Rapier Physics (`@react-three/rapier`).
+- 🚀 **Physics-Based 3D Lanyard Card:** Interactive, draggable 3D identity badge powered by pure Three.js, procedural canvas textures, and custom physics simulation (with a lightweight static badge fallback on mobile).
 - 🎵 **Live Spotify Now Playing:** Real-time music widget showing currently playing or recently played tracks with live progress timeline and duration timers via Spotify Web API.
-- 🌐 **URL-Based Bilingual Routing (`/tr` & `/en`):** SEO-friendly, state-preserving bilingual routing built with `i18next` and `react-router-dom`.
+- 🌐 **URL-Based Bilingual Routing (`/tr` & `/en`):** SEO-friendly, pre-rendered bilingual routing built with `i18next` and `react-router-dom`.
 - 📜 **Smooth Scrolling:** Buttery-smooth, native-feeling scroll experience integrated with Lenis.
-- ✨ **Micro-Interactions & Fluid Animations:** Framer Motion page transitions and Lightbox modal photography gallery.
+- ✨ **Micro-Interactions & Fluid Animations:** Motion page transitions and accessible Lightbox modal photography gallery.
 - 📱 **Fully Responsive Layout:** Clean, dark-mode-first interface optimized across all screen sizes with Tailwind CSS v4.
 
 ### 🛠️ Tech Stack
-- **Frontend Core:** React 19, Vite, React Router v7
+- **Frontend Core:** React 19, Vite 8, React Router v7
 - **Styling:** Tailwind CSS v4, Vanilla CSS
-- **3D & Physics:** Three.js, `@react-three/fiber`, `@react-three/drei`, `@react-three/rapier`, `meshline`
+- **3D & Physics:** Three.js (`three`)
 - **Animations:** Motion (`motion/react`)
-- **Scroll Engine:** `@studio-freight/lenis` (`lenis/react`)
+- **Scroll Engine:** `lenis` (`lenis/react`)
 - **Localization (i18n):** `i18next`, `react-i18next`
 - **Icons:** `lucide-react`, `react-icons`
 
@@ -92,8 +92,8 @@ A modern, interactive, and fully responsive personal portfolio website built to 
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yigitardakidiman/kidiman_website.git
-   cd kidiman_website
+   git clone https://github.com/yigitardakidiman/kidiman-website.git
+   cd kidiman-website
    ```
 
 2. **Install dependencies:**
