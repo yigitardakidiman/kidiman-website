@@ -122,6 +122,28 @@ export const galleryData = [
       en: 'Exterior view of the METU Technopolis IT Innovation Center building',
     },
   },
+  {
+    id: 9,
+    src: '/gallery/9.webp',
+    srcSet: '/gallery/9-400w.webp 400w, /gallery/9.webp 768w',
+    width: 768,
+    height: 1024,
+    alt: {
+      tr: 'ODTÜ Teknokent Eğitim Teknolojileri Hackathonu afişi yanında Yiğit Arda Kıdıman',
+      en: 'Yiğit Arda Kıdıman standing next to the METU Technopolis Educational Technologies Hackathon banner',
+    },
+  },
+  {
+    id: 10,
+    src: '/gallery/10.webp',
+    srcSet: '/gallery/10-400w.webp 400w, /gallery/10.webp 768w',
+    width: 768,
+    height: 1024,
+    alt: {
+      tr: 'Eğitim Teknolojileri Hackathonu ODTÜ Özel Ödülü sahne töreni',
+      en: 'METU Special Award stage ceremony at the Educational Technologies Hackathon',
+    },
+  },
 ];
 
 export function resolveLocalizedField(field, lang = 'tr') {
