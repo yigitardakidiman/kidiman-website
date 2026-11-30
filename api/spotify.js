@@ -10,6 +10,11 @@ const NOW_PLAYING_ENDPOINT =
   'https://api.spotify.com/v1/me/player/currently-playing?additional_types=track,episode';
 const RECENTLY_PLAYED_ENDPOINT = 'https://api.spotify.com/v1/me/player/recently-played?limit=1';
 
+const ALLOWED_ORIGINS = new Set([
+  'https://kidiman.com',
+  'https://www.kidiman.com',
+]);
+
 // Persist cache across warm serverless invocations and Vite dev server reloads
 const cache = (globalThis.__spotifyApiCache ??= {
   accessToken: null,
@@ -22,6 +27,10 @@ const cache = (globalThis.__spotifyApiCache ??= {
 });
 
 const RESPONSE_CACHE_TTL_MS = 4000; // 4 seconds in-memory deduplication
+
+function isDevelopmentEnv() {
+  return process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
+}
 
 function getCredentials() {
   if (
@@ -40,8 +49,8 @@ function getCredentials() {
   if (client_secret === 'undefined') client_secret = undefined;
   if (refresh_token === 'undefined') refresh_token = undefined;
 
-  // Read from .env file if not already in process.env
-  if (!client_id || !client_secret || !refresh_token) {
+  // Fallback to local .env file strictly in local development
+  if ((!client_id || !client_secret || !refresh_token) && isDevelopmentEnv()) {
     try {
       const envPath = path.resolve(process.cwd(), '.env');
       if (fs.existsSync(envPath)) {
@@ -59,7 +68,7 @@ function getCredentials() {
         });
       }
     } catch (e) {
-      console.warn('Could not read .env file:', e.message);
+      console.error('[Spotify API] Could not read local .env file:', e.message);
     }
   }
 
@@ -79,7 +88,7 @@ async function getAccessToken(forceRefresh = false) {
   const { client_id, client_secret, refresh_token } = getCredentials();
 
   if (!client_id || !client_secret || !refresh_token) {
-    throw new Error('Missing Spotify credentials in environment variables or .env file');
+    throw new Error('Missing Spotify credentials in environment variables');
   }
 
   const basic = Buffer.from(`${client_id}:${client_secret}`).toString('base64');
@@ -102,7 +111,7 @@ async function getAccessToken(forceRefresh = false) {
   }
 
   const tokenData = await response.json();
-  const expiresInMs = ((tokenData.expires_in || 3600) - 60) * 1000; // 60s safety margin
+  const expiresInMs = ((tokenData.expires_in || 3600) - 60) * 1000;
 
   cache.accessToken = tokenData.access_token;
   cache.tokenExpiresAt = now + Math.max(expiresInMs, 60_000);
@@ -119,7 +128,7 @@ export async function getSpotifyData() {
   try {
     let access_token = await getAccessToken(false);
 
-    // 1. Try to get currently playing song
+    // 1. Try to get currently playing song or podcast episode
     let nowPlayingRes = await fetch(NOW_PLAYING_ENDPOINT, {
       headers: {
         Authorization: `Bearer ${access_token}`,
@@ -208,7 +217,7 @@ export async function getSpotifyData() {
       }
     } else if (nowPlayingRes.status !== 204) {
       const errorText = await nowPlayingRes.text();
-      console.warn(`[Spotify API] Currently playing returned status ${nowPlayingRes.status}:`, errorText);
+      console.error(`[Spotify API] Currently playing returned status ${nowPlayingRes.status}:`, errorText);
     }
 
     // 2. If nothing currently playing, get recently played track
@@ -223,7 +232,6 @@ export async function getSpotifyData() {
       const item = recent.items?.[0];
       const recentPlayedAtMs = item?.played_at ? Date.parse(item.played_at) : 0;
 
-      // Spotify's recently-played API excludes podcast episodes; prefer cached item if newer
       if (cache.lastPlayedItem && cache.lastPlayedAtMs > recentPlayedAtMs) {
         cache.lastData = cache.lastPlayedItem;
         cache.lastDataAt = Date.now();
@@ -249,15 +257,13 @@ export async function getSpotifyData() {
       }
     } else {
       const errorText = await recentlyPlayedRes.text();
-      console.warn(`[Spotify API] Recently played returned status ${recentlyPlayedRes.status}:`, errorText);
+      console.error(`[Spotify API] Recently played returned status ${recentlyPlayedRes.status}:`, errorText);
       if (cache.lastPlayedItem) {
         return cache.lastPlayedItem;
       }
       return {
         isPlaying: false,
         isOffline: true,
-        error: errorText,
-        message: 'Could not fetch recently played track from Spotify',
       };
     }
 
@@ -270,33 +276,45 @@ export async function getSpotifyData() {
     const fallback = {
       isPlaying: false,
       isOffline: true,
-      message: 'No track currently playing or recently played',
     };
     cache.lastData = fallback;
     cache.lastDataAt = Date.now();
     return fallback;
   } catch (error) {
+    console.error('[Spotify API] Request failed:', error);
     return (
       cache.lastData || {
         isPlaying: false,
         isOffline: true,
-        error: error.message || 'Unknown error occurred',
       }
     );
   }
 }
 
+function resolveAllowedOrigin(originHeader) {
+  if (!originHeader) return 'https://kidiman.com';
+  if (ALLOWED_ORIGINS.has(originHeader)) return originHeader;
+  if (isDevelopmentEnv() && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(originHeader)) {
+    return originHeader;
+  }
+  return 'https://kidiman.com';
+}
+
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
-  );
+  const allowedOrigin = resolveAllowedOrigin(req.headers?.origin);
+
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Accept, Content-Type');
 
   if (req.method === 'OPTIONS') {
-    res.status(200).end();
+    res.status(204).end();
+    return;
+  }
+
+  if (req.method && req.method !== 'GET') {
+    res.status(405).json({ isPlaying: false, isOffline: true });
     return;
   }
 
