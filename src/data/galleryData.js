@@ -128,6 +128,10 @@ export const galleryData = [
     srcSet: '/gallery/9-400w.webp 400w, /gallery/9.webp 768w',
     width: 768,
     height: 1024,
+    caption: {
+      tr: 'ODTÜ Teknokent — Eğitim Teknolojileri Hackathonu',
+      en: 'METU Technopolis — Educational Technologies Hackathon',
+    },
     alt: {
       tr: 'ODTÜ Teknokent Eğitim Teknolojileri Hackathonu afişi yanında Yiğit Arda Kıdıman',
       en: 'Yiğit Arda Kıdıman standing next to the METU Technopolis Educational Technologies Hackathon banner',
@@ -139,9 +143,28 @@ export const galleryData = [
     srcSet: '/gallery/10-400w.webp 400w, /gallery/10.webp 768w',
     width: 768,
     height: 1024,
+    caption: {
+      tr: 'Eğitim Teknolojileri Hackathonu — ODTÜ Özel Ödülü',
+      en: 'Educational Technologies Hackathon — METU Special Award',
+    },
     alt: {
       tr: 'Eğitim Teknolojileri Hackathonu ODTÜ Özel Ödülü sahne töreni',
       en: 'METU Special Award stage ceremony at the Educational Technologies Hackathon',
+    },
+  },
+  {
+    id: 11,
+    src: '/gallery/11.webp',
+    srcSet: '/gallery/11-400w.webp 400w, /gallery/11.webp 576w',
+    width: 576,
+    height: 1024,
+    caption: {
+      tr: 'Medipol Meditek TEKMER — Teknoloji Geliştirme Merkezi, Ankara',
+      en: 'Medipol Meditek TEKMER — Technology Development Center, Ankara',
+    },
+    alt: {
+      tr: 'Ankara Medipol Meditek TEKMER Teknoloji Geliştirme Merkezi giriş kapısı ve sonbahar ağaçları',
+      en: 'Entrance of Medipol Meditek TEKMER Technology Development Center in Ankara surrounded by autumn trees',
     },
   },
 ];
