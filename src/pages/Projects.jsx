@@ -301,7 +301,7 @@ export default function Projects() {
 
             {/* Folder Items */}
             {activeFolder === 'embedded' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {embeddedProjects.map((project) => (
                   <ProjectCard key={project.id} {...project} />
                 ))}
@@ -309,7 +309,7 @@ export default function Projects() {
             )}
 
             {activeFolder === 'software' && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {softwareProjects.map((project) => (
                   <ProjectCard key={project.id} {...project} />
                 ))}

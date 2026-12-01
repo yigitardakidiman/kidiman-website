@@ -78,7 +78,7 @@ export default function ProjectCard({
       </div>
 
       {/* Card Content */}
-      <div className="flex flex-col flex-grow p-4 sm:p-5 space-y-3">
+      <div className="flex flex-col flex-grow p-4 space-y-3">
         <div className="space-y-1.5">
           <h3 className="text-base font-bold text-textMain leading-snug">
             {detailPath ? (
@@ -121,15 +121,15 @@ export default function ProjectCard({
 
         {/* Always-accessible action bar (works on touch devices, keyboard, and desktop) */}
         {(detailPath || github || link) && (
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.06]">
+          <div className="flex items-center gap-1.5 pt-3 border-t border-white/[0.06]">
             {detailPath && (
               <Link
                 to={detailPath}
                 aria-label={`${title} — ${t('projects.detail.caseStudyBtn')}`}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand/15 hover:bg-brand border border-brand/35 hover:border-brand text-xs font-semibold text-blue-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="inline-flex items-center justify-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl bg-brand/15 hover:bg-brand border border-brand/35 hover:border-brand text-[11px] xl:text-[11.5px] font-semibold text-blue-300 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <span>{t('projects.detail.caseStudyBtn')}</span>
-                <ArrowRight size={13} />
+                <ArrowRight size={12} className="shrink-0" />
               </Link>
             )}
             {github && (
@@ -138,9 +138,9 @@ export default function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${title} — GitHub`}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 hover:border-white/25 text-xs font-semibold text-textMain transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="inline-flex items-center justify-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 hover:border-white/25 text-[11px] xl:text-[11.5px] font-semibold text-textMain transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                <FaGithub size={14} />
+                <FaGithub size={13} className="shrink-0" />
                 <span>GitHub</span>
               </a>
             )}
@@ -150,9 +150,9 @@ export default function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${title} — ${t('projects.liveDemo')}`}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 hover:border-white/25 text-xs font-semibold text-textMain transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                className="inline-flex items-center justify-center gap-1 px-2 xl:px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 hover:border-white/25 text-[11px] xl:text-[11.5px] font-semibold text-textMain transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                <ExternalLink size={14} />
+                <ExternalLink size={12} className="shrink-0" />
                 <span>{t('projects.liveDemo')}</span>
               </a>
             )}
