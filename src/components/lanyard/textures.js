@@ -179,21 +179,53 @@ export const paintDefaultFront = (canvas) => {
   ctx.fillText('ANKARA, TR', w - pad - 40, footY + 142);
 };
 
-export const paintDefaultBack = (canvas) => {
+const BACK_THEMES = {
+  dark: {
+    bg: ['#070709', '#0b0b0e', '#060608'],
+    frame: 'rgba(255, 255, 255, 0.16)',
+    heading: '#a1a1aa',
+    boxFill: 'rgba(255, 255, 255, 0.03)',
+    boxStroke: 'rgba(255, 255, 255, 0.15)',
+    label: '#71717a',
+    value: '#f4f4f5',
+    quoteFill: '#0e0e12',
+    quoteStroke: 'rgba(255, 255, 255, 0.85)',
+    quoteText: '#fafafa',
+    footer: '#d4d4d8',
+    hint: '#52525b',
+  },
+  light: {
+    bg: ['#f2f2f0', '#ebebe8', '#e4e4e1'],
+    frame: 'rgba(17, 17, 20, 0.16)',
+    heading: '#52525b',
+    boxFill: 'rgba(17, 17, 20, 0.03)',
+    boxStroke: 'rgba(17, 17, 20, 0.15)',
+    label: '#71717a',
+    value: '#111114',
+    quoteFill: '#111114',
+    quoteStroke: 'rgba(17, 17, 20, 0.9)',
+    quoteText: '#fafafa',
+    footer: '#27272a',
+    hint: '#85858e',
+  },
+};
+
+export const paintDefaultBack = (canvas, theme = 'dark') => {
+  const t = BACK_THEMES[theme] || BACK_THEMES.dark;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const w = canvas.width;
   const h = canvas.height;
 
   const bg = ctx.createLinearGradient(0, 0, 0, h);
-  bg.addColorStop(0, '#070709');
-  bg.addColorStop(0.5, '#0b0b0e');
-  bg.addColorStop(1, '#060608');
+  bg.addColorStop(0, t.bg[0]);
+  bg.addColorStop(0.5, t.bg[1]);
+  bg.addColorStop(1, t.bg[2]);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
   const pad = 46;
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+  ctx.strokeStyle = t.frame;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.roundRect(pad, pad, w - pad * 2, h - pad * 2, 36);
@@ -201,7 +233,7 @@ export const paintDefaultBack = (canvas) => {
 
   const cx = w / 2;
 
-  ctx.fillStyle = '#a1a1aa';
+  ctx.fillStyle = t.heading;
   ctx.font = '700 23px monospace, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('// DEVELOPER SPECIFICATION //', cx, 228);
@@ -210,8 +242,8 @@ export const paintDefaultBack = (canvas) => {
   const boxY = 278;
   const boxW = w - (pad + 44) * 2;
   const boxH = 440;
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+  ctx.fillStyle = t.boxFill;
+  ctx.strokeStyle = t.boxStroke;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.roundRect(boxX, boxY, boxW, boxH, 24);
@@ -230,12 +262,12 @@ export const paintDefaultBack = (canvas) => {
   specs.forEach(([label, val], i) => {
     const rowY = boxY + 66 + i * 62;
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#71717a';
+    ctx.fillStyle = t.label;
     ctx.font = '700 21px monospace, sans-serif';
     ctx.fillText(label, boxX + 36, rowY);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#f4f4f5';
+    ctx.fillStyle = t.value;
     ctx.font = '700 23px Inter, system-ui, sans-serif';
     ctx.fillText(val, boxX + boxW - 36, rowY);
   });
@@ -243,27 +275,27 @@ export const paintDefaultBack = (canvas) => {
   ctx.save();
   ctx.translate(cx, 930);
   ctx.rotate(-0.04);
-  ctx.fillStyle = '#0e0e12';
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+  ctx.fillStyle = t.quoteFill;
+  ctx.strokeStyle = t.quoteStroke;
   ctx.lineWidth = 3.5;
   ctx.beginPath();
   ctx.roundRect(-340, -64, 680, 128, 20);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#fafafa';
+  ctx.fillStyle = t.quoteText;
   ctx.font = '900 45px Inter, system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('“Bug değil, feature.”', 0, 0);
   ctx.restore();
 
-  ctx.fillStyle = '#d4d4d8';
+  ctx.fillStyle = t.footer;
   ctx.font = '700 24px monospace, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('VERIFIED DEVELOPER PASS', cx, 1210);
 
-  ctx.fillStyle = '#52525b';
+  ctx.fillStyle = t.hint;
   ctx.font = '600 19px monospace, sans-serif';
   ctx.fillText('DRAG TO SWING  •  CLICK TO FLIP', cx, 1262);
 };
@@ -372,6 +404,83 @@ export const buildWeaveTexture = () => {
   texture.needsUpdate = true;
   return texture;
 };
+
+const PORTRAIT_INK = 'rgba(17, 17, 20, ';
+
+const paintPaperBase = (ctx, w, h) => {
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#f2f2f0');
+  bg.addColorStop(1, '#e4e4e1');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+};
+
+const paintPaperGrain = (ctx, w, h, seed) => {
+  const rand = seeded(seed);
+  for (let i = 0; i < 26000; i += 1) {
+    const x = rand() * w;
+    const y = rand() * h;
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.06)';
+    ctx.fillRect(x, y, 2, 2);
+  }
+};
+
+const makeSilhouette = (photo, w, h, color) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(w);
+  canvas.height = Math.ceil(h);
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(photo, 0, 0, w, h);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, w, h);
+  return canvas;
+};
+
+// Light "ID badge" front: paper background, sticker-cut portrait anchored to the bottom edge.
+export const paintPortraitFront = (canvas, photo) => {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const w = canvas.width;
+  const h = canvas.height;
+  paintPaperBase(ctx, w, h);
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = `${PORTRAIT_INK}0.08)`;
+  ctx.font = '900 104px Inter, system-ui, -apple-system, sans-serif';
+  ctx.fillText('YK.', 64, 176);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = `${PORTRAIT_INK}0.5)`;
+  ctx.font = '600 30px "JetBrains Mono", "Fira Code", monospace, sans-serif';
+  ctx.fillText('kidiman.com', w - 64, 160);
+
+  if (photo) {
+    const drawW = w * 1.02;
+    const drawH = (photo.height / photo.width) * drawW;
+    const x = (w - drawW) / 2;
+    const y = h - drawH + 6;
+
+    const outline = makeSilhouette(photo, drawW, drawH, '#ffffff');
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+    ctx.shadowBlur = 36;
+    ctx.shadowOffsetY = 6;
+    ctx.drawImage(outline, x, y);
+    ctx.restore();
+
+    const stroke = 11;
+    for (let i = 0; i < 24; i += 1) {
+      const a = (i / 24) * Math.PI * 2;
+      ctx.drawImage(outline, x + Math.cos(a) * stroke, y + Math.sin(a) * stroke);
+    }
+    ctx.drawImage(photo, x, y, drawW, drawH);
+  }
+
+  paintPaperGrain(ctx, w, h, 7);
+};
+
 
 const drawFitted = (ctx, image, width, height, fit) => {
   const scale = (fit === 'contain' ? Math.min : Math.max)(width / image.width, height / image.height);

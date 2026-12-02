@@ -42,6 +42,8 @@ class CanvasErrorBoundary extends Component {
   }
 }
 
+const LANYARD_PHOTO = '/img/lanyard-photo.webp';
+
 export default function Home() {
   const { t, i18n } = useTranslation();
   const [heroMode, setHeroMode] = useState('ssr'); // 'ssr' | 'static' | '3d-idle'
@@ -57,6 +59,10 @@ export default function Home() {
         setHeroMode('static');
         return;
       }
+
+      // Warm the badge photo cache so the 3D card can paint it on its first frames
+      const photo = new Image();
+      photo.src = LANYARD_PHOTO;
 
       // Defer Three.js Lanyard chunk download & WebGL initialization until browser is idle
       if (typeof window.requestIdleCallback === 'function') {
@@ -114,9 +120,11 @@ export default function Home() {
             <CanvasErrorBoundary fallback={null}>
               <Suspense fallback={null}>
                 <Lanyard
+                  portraitImage={LANYARD_PHOTO}
+                  cardColor="#e9e9e6"
                   anchor="left"
-                  finish="glossy"
-                  metal="silver"
+                  finish="matte"
+                  metal="graphite"
                   size={0.56}
                   strapLength={0.48}
                 />
