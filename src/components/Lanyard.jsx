@@ -36,6 +36,7 @@ import {
   paintDefaultBack,
   paintDefaultFront,
   paintFace,
+  paintPortraitFront,
   paintStrap,
 } from './lanyard/textures';
 import {
@@ -59,6 +60,7 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 
 const Lanyard = ({
   frontImage,
+  portraitImage,
   backImage,
   imageFit = 'cover',
   cardColor = '#09090b',
@@ -88,6 +90,7 @@ const Lanyard = ({
   useIsomorphicLayoutEffect(() => {
     settingsRef.current = {
       frontImage,
+      portraitImage,
       backImage,
       imageFit: imageFit === 'contain' ? 'contain' : 'cover',
       cardColor,
@@ -145,7 +148,7 @@ const Lanyard = ({
     scene.add(keyLight, fillLight);
 
     const imageCache = new Map();
-    const images = { front: null, back: null, strap: null };
+    const images = { front: null, back: null, strap: null, portrait: null };
     const frontCanvas = document.createElement('canvas');
     const backCanvas = document.createElement('canvas');
     const strapCanvas = document.createElement('canvas');
@@ -250,8 +253,15 @@ const Lanyard = ({
         frontTexture.dispose();
         backTexture.dispose();
       }
-      paintFace(frontCanvas, images.front, color, s.imageFit, paintDefaultFront);
-      paintFace(backCanvas, images.back || images.front, color, s.imageFit, paintDefaultBack);
+      // Portrait mode paints the light badge right away (photo pops in once loaded),
+      // so the card never flashes the dark default design first.
+      if (s.portraitImage) {
+        paintPortraitFront(frontCanvas, images.portrait);
+        paintFace(backCanvas, images.back, color, s.imageFit, (c) => paintDefaultBack(c, 'light'));
+      } else {
+        paintFace(frontCanvas, images.front, color, s.imageFit, paintDefaultFront);
+        paintFace(backCanvas, images.back || images.front, color, s.imageFit, paintDefaultBack);
+      }
       frontTexture.needsUpdate = true;
       backTexture.needsUpdate = true;
       start();
@@ -324,18 +334,20 @@ const Lanyard = ({
         }
       }
 
-      const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}`;
+      const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}|${s.portraitImage}`;
       if (imageKey !== applied.imageKey) {
         const token = ++imageToken;
         Promise.all([
           loadImage(imageCache, s.frontImage),
           loadImage(imageCache, s.backImage),
           loadImage(imageCache, s.strapImage),
-        ]).then(([front, back, strap]) => {
+          loadImage(imageCache, s.portraitImage),
+        ]).then(([front, back, strap, portrait]) => {
           if (!alive || token !== imageToken) return;
           images.front = front;
           images.back = back;
           images.strap = strap;
+          images.portrait = portrait;
           paintFaces();
           repaintStrap();
         });
