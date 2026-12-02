@@ -7,8 +7,8 @@ export default function LanyardStaticFallback() {
       {/* Lanyard Strap & Metal Clamp */}
       <div className="flex flex-col items-center">
         <div className="w-5 h-10 bg-gradient-to-b from-transparent via-zinc-800/90 to-zinc-900 border-x border-white/10" />
-        <div className="w-7 h-2.5 rounded-sm bg-gradient-to-b from-zinc-300 to-zinc-500 shadow-md" />
-        <div className="w-3.5 h-3.5 -mt-0.5 rounded-full border-2 border-zinc-300 bg-primary shadow-inner" />
+        <div className="w-7 h-2.5 rounded-sm bg-gradient-to-b from-zinc-500 to-zinc-700 shadow-md" />
+        <div className="w-3.5 h-3.5 -mt-0.5 rounded-full border-2 border-zinc-500 bg-primary shadow-inner" />
       </div>
 
       {/* Light ID badge with sticker-cut portrait (mirrors the 3D Lanyard front face) */}

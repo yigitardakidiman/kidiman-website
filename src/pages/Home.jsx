@@ -124,7 +124,7 @@ export default function Home() {
                   cardColor="#e9e9e6"
                   anchor="left"
                   finish="matte"
-                  metal="silver"
+                  metal="graphite"
                   size={0.56}
                   strapLength={0.48}
                 />
