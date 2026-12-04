@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { Maximize2 } from 'lucide-react';
@@ -8,7 +8,28 @@ import SEO from '../components/SEO';
 
 const LOCAL_GALLERY_FALLBACK = '/img/gallery-placeholder.svg';
 
-function GalleryImage({ item, index, onClick, altFallback, lang }) {
+function subscribeToViewport(callback) {
+  const lgQuery = window.matchMedia('(min-width: 1024px)');
+  const smQuery = window.matchMedia('(min-width: 640px)');
+  lgQuery.addEventListener('change', callback);
+  smQuery.addEventListener('change', callback);
+  return () => {
+    lgQuery.removeEventListener('change', callback);
+    smQuery.removeEventListener('change', callback);
+  };
+}
+
+function getColumnSnapshot() {
+  if (window.innerWidth >= 1024) return 4;
+  if (window.innerWidth >= 640) return 3;
+  return 2;
+}
+
+function getServerColumnSnapshot() {
+  return 4;
+}
+
+function GalleryImage({ item, index, columnCount, onClick, altFallback, lang }) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -17,6 +38,12 @@ function GalleryImage({ item, index, onClick, altFallback, lang }) {
 
   const captionText = resolveLocalizedField(item.caption, lang) || resolveLocalizedField(item.title, lang);
   const altText = resolveLocalizedField(item.alt, lang) || captionText || altFallback;
+
+  const handleImgRef = useCallback((imgEl) => {
+    if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+      setIsLoaded(true);
+    }
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -36,17 +63,19 @@ function GalleryImage({ item, index, onClick, altFallback, lang }) {
     return () => observer.unobserve(el);
   }, []);
 
+  const colPosition = index % columnCount;
+
   return (
     <button
       type="button"
       ref={ref}
       onClick={onClick}
       aria-label={altText}
-      className="w-full block text-left break-inside-avoid relative group rounded-xl md:rounded-2xl overflow-hidden bg-[#16161a] border border-white/[0.08] hover:border-brand/40 shadow-md hover:shadow-[0_6px_24px_rgba(37,99,235,0.15)] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      className="w-full block text-left relative group rounded-xl md:rounded-2xl overflow-hidden bg-[#16161a] border border-white/[0.08] hover:border-brand/40 shadow-md hover:shadow-[0_6px_24px_rgba(37,99,235,0.15)] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       style={{
         opacity: isVisible && isLoaded ? 1 : 0,
         transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-        transition: `opacity 0.4s ease ${(index % 4) * 0.05}s, transform 0.4s ease ${(index % 4) * 0.05}s`,
+        transition: `opacity 0.4s ease ${colPosition * 0.05}s, transform 0.4s ease ${colPosition * 0.05}s`,
         willChange: 'opacity, transform',
       }}
     >
@@ -62,6 +91,7 @@ function GalleryImage({ item, index, onClick, altFallback, lang }) {
         )}
 
         <img
+          ref={handleImgRef}
           src={hasError ? LOCAL_GALLERY_FALLBACK : isPriority || isVisible ? item.src : undefined}
           srcSet={!hasError && (isPriority || isVisible) ? item.srcSet : undefined}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -96,6 +126,19 @@ export default function Gallery() {
   const lang = i18n.language?.startsWith('en') ? 'en' : 'tr';
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const columnCount = useSyncExternalStore(
+    subscribeToViewport,
+    getColumnSnapshot,
+    getServerColumnSnapshot
+  );
+
+  const columns = useMemo(() => {
+    const cols = Array.from({ length: columnCount }, () => []);
+    galleryData.forEach((item, index) => {
+      cols[index % columnCount].push({ item, index });
+    });
+    return cols;
+  }, [columnCount]);
 
   const openLightbox = (index) => {
     setSelectedImageIndex(index);
@@ -120,22 +163,27 @@ export default function Gallery() {
       />
       <h1 className="sr-only">{t('gallery.heading')} - {t('gallery.subtitle')}</h1>
 
-      {/* Masonry Grid */}
+      {/* Row-first Masonry Grid */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4"
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 items-start"
       >
-        {galleryData.map((item, index) => (
-          <GalleryImage
-            key={item.id || index}
-            item={item}
-            index={index}
-            lang={lang}
-            altFallback={t('gallery.photoAlt', { index: index + 1 })}
-            onClick={() => openLightbox(index)}
-          />
+        {columns.map((colItems, colIndex) => (
+          <div key={colIndex} className="flex flex-col gap-4">
+            {colItems.map(({ item, index }) => (
+              <GalleryImage
+                key={item.id || index}
+                item={item}
+                index={index}
+                columnCount={columnCount}
+                lang={lang}
+                altFallback={t('gallery.photoAlt', { index: index + 1 })}
+                onClick={() => openLightbox(index)}
+              />
+            ))}
+          </div>
         ))}
       </motion.div>
 
