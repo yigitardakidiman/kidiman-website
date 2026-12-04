@@ -167,6 +167,21 @@ export const galleryData = [
       en: 'Entrance of Medipol Meditek TEKMER Technology Development Center in Ankara surrounded by autumn trees',
     },
   },
+  {
+    id: 12,
+    src: '/gallery/12.webp',
+    srcSet: '/gallery/12-400w.webp 400w, /gallery/12.webp 705w',
+    width: 705,
+    height: 1024,
+    caption: {
+      tr: 'HSD Hackathon 2025 — Core Team yaka kartı',
+      en: 'HSD Hackathon 2025 — Core Team badge',
+    },
+    alt: {
+      tr: 'Yiğit Arda Kıdıman adına düzenlenmiş, üzerinde "World\'s Number [0] Programmer" çıkartması bulunan HSD Hackathon 2025 Core Team yaka kartı',
+      en: 'HSD Hackathon 2025 Core Team badge for Yiğit Arda Kıdıman featuring a "World\'s Number [0] Programmer" sticker',
+    },
+  },
 ];
 
 export function resolveLocalizedField(field, lang = 'tr') {
