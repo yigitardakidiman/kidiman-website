@@ -57,6 +57,63 @@ export const projectsList = [
     },
   },
   {
+    id: 'esp32c3-homekit-rgb',
+    titleKey: 'projects.esp32c3_homekit_rgb',
+    descriptionKey: 'projects.esp32c3_homekit_rgbDesc',
+    tagKeys: [
+      'projects.tags.ESPIDF',
+      'projects.tags.HomeKit',
+      'projects.tags.C',
+      'projects.tags.PWM',
+    ],
+    github: 'https://github.com/yigitardakidiman/esp32c3-homekit-rgb',
+    image: '/img/esp32c3-homekit-rgb.webp',
+    isOpenSource: true,
+    featured: false,
+    category: 'embedded',
+    programmingLanguage: ['C'],
+    caseStudy: {
+      role: {
+        tr: 'Gömülü Yazılım Geliştirici (ESP-IDF & IoT Firmware)',
+        en: 'Embedded Software Developer (ESP-IDF & IoT Firmware)',
+      },
+      problem: {
+        tr: 'Akıllı ev aydınlatma projelerinde Apple Home ekosistemiyle entegrasyon genellikle Homebridge, Home Assistant veya harici bir köprü (hub) cihazı gerektirir. Ayrıca standart 8-bit lineer PWM sinyalleri düşük parlaklık seviyelerinde gözle görülür titreşim (flicker) ve sert renk geçişlerine yol açar.',
+        en: 'Integrating custom DIY lighting hardware with Apple Home typically relies on external bridges like Homebridge or Home Assistant. Meanwhile, naive 8-bit linear PWM driving causes visible flicker and harsh color stepping at low brightness levels.',
+      },
+      solution: {
+        tr: 'Espressif ESP-IDF ve resmi esp-homekit-sdk kullanılarak ESP32-C3 Mini üzerinde doğrudan Wi-Fi üzerinden çalışan native HomeKit Accessory Protocol (HAP) firmware’i geliştirildi. Güç, Parlaklık, Hue ve Saturation karakteristikleri 12-bit 5 kHz LEDC PWM, Gamma 2.2 düzeltmesi ve HSV→RGB renk dönüşümü ile pürüzsüz sürüldü.',
+        en: 'Built a standalone native Apple HomeKit (HAP over Wi-Fi) firmware in C on ESP-IDF for the ESP32-C3 Mini using esp-homekit-sdk—requiring zero external bridges. Power, Brightness, Hue, and Saturation characteristics drive a 12-bit 5 kHz LEDC PWM pipeline with Gamma 2.2 correction and HSV-to-RGB color conversion.',
+      },
+      architectureSteps: {
+        tr: [
+          'Native Apple HomeKit (HAP) Lightbulb Servisi & QR Eşleştirme Akışı',
+          'HSV → RGB Dönüşümü & Gamma 2.2 Algısal Parlaklık Düzeltmesi',
+          '12-bit 5 kHz LEDC PWM Sürücüsü (Common Cathode / Anode Kconfig Desteği)',
+          'Özel 4 MB OTA + factory_nvs Partition Tablosu & GPIO 9 Reset Yönetimi',
+        ],
+        en: [
+          'Native Apple HomeKit (HAP) Lightbulb Service & QR Pairing Flow',
+          'HSV-to-RGB Color Math & Gamma 2.2 Perceptual Brightness Correction',
+          '12-bit 5 kHz LEDC PWM Driver (Common Cathode / Anode via Kconfig)',
+          'Custom 4 MB OTA + factory_nvs Partition Table & GPIO 9 Reset Handler',
+        ],
+      },
+      outcomes: {
+        tr: [
+          'Herhangi bir harici köprü veya sunucu olmadan iPhone/iPad Apple Ev uygulamasıyla doğrudan eşleşen firmware üretildi.',
+          '12-bit PWM ve Gamma 2.2 eğrisi sayesinde düşük parlaklıklarda dahi titreşimsiz ve doğal renk geçişleri elde edildi.',
+          'menuconfig (Kconfig) üzerinden pin eşleme, Common Anode tersleme ve GPIO 9 üzerinden 3 sn Wi-Fi / 10 sn fabrika sıfırlama desteği eklendi.',
+        ],
+        en: [
+          'Shipped a bridge-free firmware that pairs directly with the native Apple Home app on iPhone and iPad.',
+          'Achieved flicker-free dimming and smooth color transitions even at low brightness via 12-bit 5 kHz PWM and Gamma 2.2 correction.',
+          'Added full menuconfig (Kconfig) hardware configurability and onboard GPIO 9 button handling (3 s Wi-Fi reset, 10 s HomeKit factory reset).',
+        ],
+      },
+    },
+  },
+  {
     id: 'gitfetch-generator',
     titleKey: 'projects.gitfetch_generator',
     descriptionKey: 'projects.gitfetch_generatorDesc',

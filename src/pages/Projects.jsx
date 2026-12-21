@@ -80,8 +80,8 @@ export default function Projects() {
       color: '#52525b',
       items: [
         {
-          image: '/img/folder-bare-metal.webp',
-          title: 'Bare-Metal C & STM32',
+          image: '/img/esp32c3-homekit-rgb.webp',
+          title: 'ESP32-C3 HomeKit RGB',
         },
         {
           image: '/img/embedded-systems.webp',
