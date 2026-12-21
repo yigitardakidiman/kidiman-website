@@ -61,7 +61,6 @@ export const badgesData = [
     city: 'Ankara',
     accent: '#6d28d9',
     cardImage: cardImage('hsd-hackathon-2025', 640, 922),
-    photo: '/gallery/12.webp',
     note: {
       tr: 'Gençlik ve Spor Bakanlığı destekli hackathonda düzenleyen ekipteydim. Kartın üstündeki "World\'s Number [0] Programmer" çıkartması da cabası.',
       en: 'I was on the organizing team of this hackathon, supported by the Ministry of Youth and Sports. The "World\'s Number [0] Programmer" sticker came as a bonus.',

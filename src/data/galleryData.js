@@ -48,21 +48,6 @@ export const galleryData = [
     },
   },
   {
-    id: 4,
-    src: '/gallery/4.webp',
-    srcSet: '/gallery/4-400w.webp 400w, /gallery/4-800w.webp 800w, /gallery/4.webp 900w',
-    width: 900,
-    height: 1600,
-    caption: {
-      tr: 'TEDxOSTİMTECH "İnsanlığın Yeni Şifreleri" katılımcı kartı',
-      en: 'TEDxOSTİMTECH "New Codes of Humanity" attendee badge',
-    },
-    alt: {
-      tr: 'Yiğit Arda Kıdıman adına düzenlenmiş TEDxOSTİMTECH katılımcı yaka kartı',
-      en: 'TEDxOSTİMTECH attendee badge with Yiğit Arda Kıdıman written on it',
-    },
-  },
-  {
     id: 5,
     src: '/gallery/5.webp',
     srcSet: '/gallery/5-400w.webp 400w, /gallery/5-800w.webp 800w, /gallery/5.webp 1200w',
@@ -180,21 +165,6 @@ export const galleryData = [
     alt: {
       tr: 'Ankara Medipol Meditek TEKMER Teknoloji Geliştirme Merkezi giriş kapısı ve sonbahar ağaçları',
       en: 'Entrance of Medipol Meditek TEKMER Technology Development Center in Ankara surrounded by autumn trees',
-    },
-  },
-  {
-    id: 12,
-    src: '/gallery/12.webp',
-    srcSet: '/gallery/12-400w.webp 400w, /gallery/12.webp 705w',
-    width: 705,
-    height: 1024,
-    caption: {
-      tr: 'HSD Hackathon 2025 — Core Team yaka kartı',
-      en: 'HSD Hackathon 2025 — Core Team badge',
-    },
-    alt: {
-      tr: 'Yiğit Arda Kıdıman adına düzenlenmiş, üzerinde "World\'s Number [0] Programmer" çıkartması bulunan HSD Hackathon 2025 Core Team yaka kartı',
-      en: 'HSD Hackathon 2025 Core Team badge for Yiğit Arda Kıdıman featuring a "World\'s Number [0] Programmer" sticker',
     },
   },
 ];
