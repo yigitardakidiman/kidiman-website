@@ -20,7 +20,7 @@ export const STANDALONE_ROUTES = [
 
 /**
  * Returns every route path to pre-render into static HTML at build time,
- * including all localized project case-study pages (/{lang}/projects/:id).
+ * including project case studies (/{lang}/projects/:id) and blog posts (/{lang}/blog/:id).
  */
 export function getPrerenderRoutes() {
   const routes = [];
@@ -33,6 +33,9 @@ export function getPrerenderRoutes() {
     for (const project of projectsList) {
       routes.push(`/${lang}/projects/${project.id}`);
     }
+    for (const post of blogPosts) {
+      if (post.langs.includes(lang)) routes.push(`/${lang}/blog/${post.id}`);
+    }
   }
 
   for (const item of STANDALONE_ROUTES) {
@@ -43,26 +46,30 @@ export function getPrerenderRoutes() {
 }
 
 /**
- * Generates XML sitemap from the route manifest (including project case-study pages).
+ * Generates XML sitemap from the route manifest (including project case studies and blog posts).
  */
 export function generateSitemapXml(lastmod = new Date().toISOString().slice(0, 10)) {
   const urlBlocks = [];
 
-  const pushLocalizedPair = (subPath, changefreq, priority) => {
+  const pushLocalized = (subPath, changefreq, priority, langs = SUPPORTED_LANGS, modified = lastmod) => {
     const suffix = subPath ? `/${subPath}` : '';
     const trHref = `${SITE_URL}/tr${suffix}`;
     const enHref = `${SITE_URL}/en${suffix}`;
 
-    for (const lang of SUPPORTED_LANGS) {
+    for (const lang of langs) {
       const loc = `${SITE_URL}/${lang}${suffix}`;
       urlBlocks.push(
         [
           '  <url>',
           `    <loc>${loc}</loc>`,
-          `    <xhtml:link rel="alternate" hreflang="tr" href="${trHref}" />`,
-          `    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />`,
-          `    <xhtml:link rel="alternate" hreflang="x-default" href="${trHref}" />`,
-          `    <lastmod>${lastmod}</lastmod>`,
+          ...(langs.length > 1
+            ? [
+                `    <xhtml:link rel="alternate" hreflang="tr" href="${trHref}" />`,
+                `    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />`,
+                `    <xhtml:link rel="alternate" hreflang="x-default" href="${trHref}" />`,
+              ]
+            : []),
+          `    <lastmod>${modified}</lastmod>`,
           `    <changefreq>${changefreq}</changefreq>`,
           `    <priority>${priority}</priority>`,
           '  </url>',
@@ -75,15 +82,19 @@ export function generateSitemapXml(lastmod = new Date().toISOString().slice(0, 1
     if (entry.requiresBlogPosts && blogPosts.length === 0) {
       continue;
     }
-    pushLocalizedPair(entry.path, entry.changefreq, entry.priority);
+    pushLocalized(entry.path, entry.changefreq, entry.priority);
   }
 
   for (const project of projectsList) {
-    pushLocalizedPair(
+    pushLocalized(
       `projects/${project.id}`,
       'monthly',
       project.featured ? '0.85' : '0.75'
     );
+  }
+
+  for (const post of blogPosts) {
+    pushLocalized(`blog/${post.id}`, 'yearly', '0.7', post.langs, post.date);
   }
 
   for (const item of STANDALONE_ROUTES) {

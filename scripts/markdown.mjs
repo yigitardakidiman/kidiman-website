@@ -1,0 +1,98 @@
+// Turns the small Markdown subset used by src/content/blog into HTML at build time, so no
+// parser ships to the browser. Anything it doesn't know fails the build instead of leaking through.
+
+const escapeHtml = (s) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function inline(text) {
+  return text
+    .split(/(`[^`]+`)/)
+    .map((part) =>
+      /^`[^`]+`$/.test(part)
+        ? `<code>${escapeHtml(part.slice(1, -1))}</code>`
+        : escapeHtml(part)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+|\/[^)\s]*)\)/g, (_, label, href) =>
+              href.startsWith('/')
+                ? `<a href="${href}">${label}</a>`
+                : `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`
+            )
+    )
+    .join('');
+}
+
+const LIST = { ul: /^- (.+)$/, ol: /^\d+\. (.+)$/ };
+
+export function renderMarkdown(source, name = 'markdown') {
+  const lines = source.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) {
+      i++;
+      continue;
+    }
+
+    if (line.startsWith('```')) {
+      const start = i;
+      const code = [];
+      while (++i < lines.length && lines[i] !== '```') code.push(lines[i]);
+      if (i === lines.length) throw new Error(`${name}:${start + 1} code block is never closed`);
+      i++;
+      // Focusable so a wide block can be scrolled with the keyboard.
+      out.push(`<pre tabindex="0"><code>${escapeHtml(code.join('\n'))}</code></pre>`);
+      continue;
+    }
+
+    const heading = /^(#{2,3}) (.+)$/.exec(line);
+    if (heading) {
+      const tag = `h${heading[1].length}`;
+      out.push(`<${tag}>${inline(heading[2])}</${tag}>`);
+      i++;
+      continue;
+    }
+
+    const list = Object.keys(LIST).find((tag) => LIST[tag].test(line));
+    if (list) {
+      const items = [];
+      for (let m; i < lines.length && (m = LIST[list].exec(lines[i])); i++) {
+        items.push(`<li>${inline(m[1])}</li>`);
+      }
+      out.push(`<${list}>${items.join('')}</${list}>`);
+      continue;
+    }
+
+    if (/^(#|>|\||!\[|\s|[*+] |---)/.test(line)) {
+      throw new Error(
+        `${name}:${i + 1} unsupported Markdown: "${line.trim().slice(0, 40)}". ` +
+          'Use ##/### headings, paragraphs, flat lists, code blocks, **bold**, `code` and links; the title lives in blogData.js.'
+      );
+    }
+
+    const paragraph = [];
+    while (i < lines.length && lines[i].trim() && !/^(```|#{2,3} |- |\d+\. )/.test(lines[i])) {
+      paragraph.push(lines[i++].trim());
+    }
+    out.push(`<p>${inline(paragraph.join(' '))}</p>`);
+  }
+
+  return out.join('\n');
+}
+
+/** Lets the app `import html from './post.md'`. */
+export function markdownPlugin() {
+  return {
+    name: 'blog-markdown',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.endsWith('.md')) return null;
+      return {
+        code: `export default ${JSON.stringify(renderMarkdown(code, id.split('/').pop()))};`,
+        map: null,
+        moduleType: 'js',
+      };
+    },
+  };
+}

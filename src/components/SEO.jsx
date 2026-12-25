@@ -38,6 +38,7 @@ export default function SEO({
   path = '',
   schema = null,
   localized = true,
+  alternates = localized,
 }) {
   const { i18n } = useTranslation();
   const location = useLocation();
@@ -53,6 +54,7 @@ export default function SEO({
     path,
     schema,
     localized,
+    alternates,
     lang,
   });
 
@@ -97,7 +99,7 @@ export default function SEO({
     setMetaTag('name', 'twitter:image:alt', meta.title);
 
     setLinkTag('canonical', meta.canonicalUrl);
-    if (meta.localized) {
+    if (meta.alternates) {
       setLinkTag('alternate', meta.trUrl, 'tr');
       setLinkTag('alternate', meta.enUrl, 'en');
       setLinkTag('alternate', meta.trUrl, 'x-default');

@@ -6,26 +6,31 @@ export const blogCategories = [
 ];
 
 /**
- * Blog / Makaleler Listesi
- * İleride yeni bir yazı eklemek istediğinde bu diziye ekleyebilirsin:
- *
- * {
- *   id: 'yazi-basligi-slug',
- *   category: 'embedded' | 'systems' | 'web',
- *   level: { tr: 'Orta Seviye', en: 'Intermediate' },
- *   readTime: { tr: '5 dk okuma', en: '5 min read' },
- *   title: { tr: '...', en: '...' },
- *   summary: { tr: '...', en: '...' },
- *   tags: ['Tag1', 'Tag2'],
- *   highlightTip: { tr: '...', en: '...' },
- *   problem: { tr: '...', en: '...' },
- *   codeTitle: 'example.c',
- *   codeLang: 'c',
- *   code: `...`,
- *   takeaways: [
- *     { tr: '...', en: '...' }
- *   ]
- * }
+ * Blog yazıları, en yeni en üstte. Yeni yazı eklemek için:
+ * 1. Metni src/content/blog/<id>.<dil>.md dosyasına koy (başlık hariç, `##` ile başlar).
+ * 2. Buraya bilgilerini ekle. `langs` yalnızca metni yazılmış dilleri içerir;
+ *    title, summary ve tags her dil için doldurulur.
+ * Yazı /{dil}/blog/<id> adresinde yayınlanır.
  */
-export const blogPosts = [];
+export const blogPosts = [
+  {
+    id: 'esp32-led-yanmiyordu',
+    date: '2026-12-25',
+    category: 'embedded',
+    langs: ['tr'],
+    title: { tr: 'Kod çalışıyordu, LED yanmıyordu' },
+    summary: {
+      tr: 'ESP32 projemde kod yüklendi, program başladı ama LED yanmadı. Sorunun kodda mı devrede mi olduğunu tek bir kabloyla nasıl ayırdım?',
+    },
+    readMinutes: 3,
+    tags: { tr: ['ESP32', 'Breadboard', 'Hata ayıklama'] },
+  },
+];
 
+/** The language a post is shown in: the reader's if it exists, otherwise the one it was written in. */
+export const getPostLang = (post, lang) => (post.langs.includes(lang) ? lang : post.langs[0]);
+
+export const formatPostDate = (date, lang) =>
+  new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(date)
+  );

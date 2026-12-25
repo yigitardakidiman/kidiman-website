@@ -1,0 +1,106 @@
+/* Long-form text. Markup comes from Markdown, so it is styled by element. */
+.article-body {
+  color: #d4d4d8;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.article-body > * + * {
+  margin-top: 1.25em;
+}
+
+.article-body h2,
+.article-body h3 {
+  color: #fafafa;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.article-body h2 {
+  font-size: 1.625rem;
+  margin-top: 2em;
+}
+
+.article-body h3 {
+  font-size: 1.25rem;
+  margin-top: 1.75em;
+}
+
+.article-body h2 + *,
+.article-body h3 + * {
+  margin-top: 0.75em;
+}
+
+.article-body strong {
+  color: #fafafa;
+  font-weight: 700;
+}
+
+.article-body a {
+  color: #93b4ff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.article-body a:hover {
+  color: #fff;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.5em;
+}
+
+.article-body ul {
+  list-style: disc;
+}
+
+.article-body ol {
+  list-style: decimal;
+}
+
+.article-body li::marker {
+  color: #71717a;
+}
+
+.article-body li + li {
+  margin-top: 0.5em;
+}
+
+.article-body code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  font-size: 0.875em;
+  font-variant-ligatures: none; /* some code fonts draw != as ≠ */
+}
+
+.article-body :not(pre) > code {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.3em;
+  padding: 0.15em 0.4em;
+}
+
+.article-body pre {
+  background: #131317;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+}
+
+.article-body pre:focus-visible,
+.article-body a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .article-body pre {
+    font-size: 0.875rem;
+    padding: 0.875rem 1rem;
+  }
+}

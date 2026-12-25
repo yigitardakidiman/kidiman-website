@@ -53,7 +53,7 @@ function injectRouteDocument(template, { appHtml, seoMeta, lang }) {
     }
 
     // 3. Canonical & alternate hreflang block
-    const alternateBlock = seoMeta.localized
+    const alternateBlock = seoMeta.alternates
       ? [
           `<link rel="canonical" href="${canonicalAttr}" />`,
           `  <link rel="alternate" hreflang="tr" href="${escapeHtmlAttr(seoMeta.trUrl)}" />`,
