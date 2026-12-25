@@ -14,6 +14,7 @@ import Gallery from './pages/Gallery';
 import Badges from './pages/Badges';
 import Contact from './pages/Contact';
 import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
 import Links from './pages/Links';
 
 const ssrPages = {
@@ -25,6 +26,7 @@ const ssrPages = {
   Badges,
   Contact,
   Blog,
+  BlogPost,
   Links,
 };
 

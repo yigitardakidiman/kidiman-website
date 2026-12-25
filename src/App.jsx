@@ -16,6 +16,7 @@ const LazyGallery = lazy(() => import('./pages/Gallery'));
 const LazyBadges = lazy(() => import('./pages/Badges'));
 const LazyContact = lazy(() => import('./pages/Contact'));
 const LazyBlog = lazy(() => import('./pages/Blog'));
+const LazyBlogPost = lazy(() => import('./pages/BlogPost'));
 const LazyLinks = lazy(() => import('./pages/Links'));
 
 const SUPPORTED_LANGS = ['tr', 'en'];
@@ -122,6 +123,7 @@ function App({ ssrPages = null }) {
   const Badges = ssrPages?.Badges || LazyBadges;
   const Contact = ssrPages?.Contact || LazyContact;
   const Blog = ssrPages?.Blog || LazyBlog;
+  const BlogPost = ssrPages?.BlogPost || LazyBlogPost;
   const Links = ssrPages?.Links || LazyLinks;
 
   const content = (
@@ -181,6 +183,14 @@ function App({ ssrPages = null }) {
               element={
                 <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
                   <Blog />
+                </div>
+              }
+            />
+            <Route
+              path="blog/:id"
+              element={
+                <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                  <BlogPost />
                 </div>
               }
             />

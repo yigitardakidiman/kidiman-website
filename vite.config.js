@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import { markdownPlugin } from './scripts/markdown.mjs';
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -11,6 +12,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      markdownPlugin(),
       {
         name: 'spotify-dev-api',
         configureServer(server) {

@@ -15,6 +15,7 @@ export function buildSeoMetadata({
   path = '',
   schema = null,
   localized = true,
+  alternates = localized, // false when the page exists in only one language
   lang = 'tr',
 }) {
   const normalizedLang = lang?.startsWith('en') ? 'en' : 'tr';
@@ -99,7 +100,7 @@ export function buildSeoMetadata({
     trUrl,
     enUrl,
     fullImageUrl,
-    localized,
+    alternates,
     lang: normalizedLang,
     locale: normalizedLang === 'tr' ? 'tr_TR' : 'en_US',
     alternateLocale: normalizedLang === 'tr' ? 'en_US' : 'tr_TR',
