@@ -1,10 +1,11 @@
-import { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
+import { useState, useMemo, useCallback, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Maximize2 } from 'lucide-react';
 import { galleryData, resolveLocalizedField } from '../data/galleryData';
 import LightboxModal from '../components/LightboxModal';
 import SEO from '../components/SEO';
 import GalleryTabs from '../components/GalleryTabs';
+import Reveal from '../components/Reveal';
 
 const LOCAL_GALLERY_FALLBACK = '/img/gallery-placeholder.svg';
 
@@ -29,95 +30,66 @@ function getServerColumnSnapshot() {
   return 4;
 }
 
-function GalleryImage({ item, index, columnCount, onClick, altFallback, lang }) {
+function GalleryImage({ item, index, column, onClick, altFallback, lang }) {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const ref = useRef(null);
   const isPriority = index < 4;
 
   const captionText = resolveLocalizedField(item.caption, lang) || resolveLocalizedField(item.title, lang);
   const altText = resolveLocalizedField(item.alt, lang) || captionText || altFallback;
 
+  // Pre-rendered or cached images can finish before React listens for their load event.
   const handleImgRef = useCallback((imgEl) => {
-    if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
-      setIsLoaded(true);
-    }
+    if (imgEl?.complete && imgEl.naturalWidth > 0) setIsLoaded(true);
   }, []);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(el);
-    return () => observer.unobserve(el);
-  }, []);
-
-  const colPosition = index % columnCount;
 
   return (
-    <button
-      type="button"
-      ref={ref}
-      onClick={onClick}
-      aria-label={altText}
-      className="w-full block text-left relative group rounded-xl md:rounded-2xl overflow-hidden bg-secondary border border-white/[0.08] hover:border-brand/40 shadow-md hover:shadow-[0_6px_24px_rgba(37,99,235,0.15)] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-      style={{
-        opacity: isVisible && isLoaded ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-        transition: `opacity 0.4s ease ${colPosition * 0.05}s, transform 0.4s ease ${colPosition * 0.05}s`,
-        willChange: 'opacity, transform',
-      }}
-    >
-      <div
-        className="w-full relative overflow-hidden bg-secondary/40"
-        style={{
-          aspectRatio: item.width && item.height ? `${item.width} / ${item.height}` : undefined,
-        }}
+    <Reveal delay={column * 0.06}>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={altText}
+        className="w-full block text-left relative group rounded-xl md:rounded-2xl overflow-hidden bg-secondary border border-white/[0.08] hover:border-brand/40 shadow-md hover:shadow-[0_6px_24px_rgba(37,99,235,0.15)] transition-[border-color,box-shadow] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
-        {/* Shimmer skeleton placeholder while loading */}
-        {!isLoaded && isVisible && (
-          <div className="absolute inset-0 bg-gradient-to-r from-white/[0.03] via-white/[0.08] to-white/[0.03] animate-pulse" />
-        )}
-
-        <img
-          ref={handleImgRef}
-          src={hasError ? LOCAL_GALLERY_FALLBACK : isPriority || isVisible ? item.src : undefined}
-          srcSet={!hasError && (isPriority || isVisible) ? item.srcSet : undefined}
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          width={item.width}
-          height={item.height}
-          alt={altText}
-          loading={isPriority ? "eager" : "lazy"}
-          fetchPriority={isPriority ? "high" : "auto"}
-          decoding="async"
-          onLoad={() => setIsLoaded(true)}
-          className="w-full h-full object-cover rounded-xl md:rounded-2xl transition-transform duration-500 group-hover:scale-105"
-          onError={(e) => {
-            e.target.onerror = null;
-            setHasError(true);
-            setIsLoaded(true);
+        {/* Keeps the photo's place while it loads */}
+        <div
+          className="w-full relative overflow-hidden"
+          style={{
+            aspectRatio: item.width && item.height ? `${item.width} / ${item.height}` : undefined,
           }}
-        />
+        >
+          <img
+            ref={handleImgRef}
+            data-fade
+            src={hasError ? LOCAL_GALLERY_FALLBACK : item.src}
+            srcSet={hasError ? undefined : item.srcSet}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            width={item.width}
+            height={item.height}
+            alt={altText}
+            // Lazy images start loading well before they scroll into view.
+            loading={isPriority ? 'eager' : 'lazy'}
+            fetchPriority={isPriority ? 'high' : 'auto'}
+            decoding="async"
+            onLoad={() => setIsLoaded(true)}
+            onError={() => {
+              setHasError(true);
+              setIsLoaded(true);
+            }}
+            className={`w-full h-full object-cover rounded-xl md:rounded-2xl transition-[opacity,scale] duration-500 group-hover:scale-105 ${
+              isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
 
-        {/* Hover overlay with zoom icon */}
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-          <div className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/20 transform scale-75 group-hover:scale-100 transition-transform duration-300">
-            <Maximize2 size={18} />
+          {/* Hover overlay with zoom icon */}
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+            <div className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/20 transform scale-75 group-hover:scale-100 transition-transform duration-300">
+              <Maximize2 size={18} />
+            </div>
           </div>
         </div>
-      </div>
-    </button>
+      </button>
+    </Reveal>
   );
 }
 
@@ -134,8 +106,14 @@ export default function Gallery() {
 
   const columns = useMemo(() => {
     const cols = Array.from({ length: columnCount }, () => []);
+    const heights = cols.map(() => 0);
     galleryData.forEach((item, index) => {
-      cols[index % columnCount].push({ item, index });
+      // Row by row, except the last photo: it goes under the shortest column,
+      // so no column hangs far below the others.
+      const isLast = index === galleryData.length - 1;
+      const col = isLast ? heights.indexOf(Math.min(...heights)) : index % columnCount;
+      cols[col].push({ item, index });
+      heights[col] += item.height / item.width;
     });
     return cols;
   }, [columnCount]);
@@ -175,7 +153,7 @@ export default function Gallery() {
                 key={item.id || index}
                 item={item}
                 index={index}
-                columnCount={columnCount}
+                column={colIndex}
                 lang={lang}
                 altFallback={t('gallery.photoAlt', { index: index + 1 })}
                 onClick={() => openLightbox(index)}
