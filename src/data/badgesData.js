@@ -53,6 +53,20 @@ export const badgesData = [
     },
   },
   {
+    id: 'huawei-ict-academy-ideathon',
+    event: { tr: 'Huawei ICT Academy Ideathon', en: 'Huawei ICT Academy Ideathon' },
+    organizer: { tr: 'Huawei Student Developers', en: 'Huawei Student Developers' },
+    role: { tr: 'Organizasyon Ekibi', en: 'Organizing Team' },
+    year: null,
+    city: null,
+    accent: '#c8102e',
+    cardImage: cardImage('huawei-ideathon', 640, 869),
+    note: {
+      tr: 'Huawei ICT Academy ve Huawei Student Developers\'ın ideathonunda organizasyon ekibindeydim.',
+      en: 'I was on the organizing team of this ideathon by Huawei ICT Academy and Huawei Student Developers.',
+    },
+  },
+  {
     id: 'hsd-hackathon-2025',
     event: { tr: 'HSD Hackathon 2025', en: 'HSD Hackathon 2025' },
     organizer: { tr: 'Huawei Student Developers', en: 'Huawei Student Developers' },
