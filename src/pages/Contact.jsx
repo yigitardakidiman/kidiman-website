@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'motion/react';
 import { Mail, Copy, Check, ArrowUpRight } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import Reveal from '../components/Reveal';
 import SEO from '../components/SEO';
 import { EMAIL_ADDRESS, SOCIAL_PROFILES } from '../data/socials';
 
@@ -33,26 +33,8 @@ export default function Contact() {
     }
   };
 
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.08 },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 14 },
-    show: { opacity: 1, y: 0 },
-  };
-
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className="space-y-8 py-6 max-w-5xl mx-auto"
-    >
+    <div className="space-y-8 py-6 max-w-5xl mx-auto">
       <SEO
         title={t('seo.contact.title')}
         description={t('seo.contact.description')}
@@ -60,25 +42,25 @@ export default function Contact() {
         path="contact"
       />
 
-      <motion.header variants={item} className="space-y-2">
+      <Reveal as="header" className="space-y-2">
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-textMain tracking-tight">
           {t('contact.heading')}
         </h1>
         <p className="text-sm sm:text-base text-textMuted max-w-2xl leading-relaxed">
           {t('contact.subtitle')}
         </p>
-      </motion.header>
+      </Reveal>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        {SOCIAL_PROFILES.map((contact) => {
+        {SOCIAL_PROFILES.map((contact, index) => {
           const IconComponent = ICON_MAP[contact.id] || Mail;
           return (
-            <motion.div key={contact.id} variants={item} className="relative">
+            <Reveal key={contact.id} delay={index % 2 ? 0.08 : 0} className="relative">
               <a
                 href={contact.href}
                 target={contact.isEmail ? undefined : '_blank'}
                 rel={contact.isEmail ? undefined : 'noopener noreferrer'}
-                className="card-base flex items-center gap-4 group h-full bg-[#16161a] border border-white/[0.08] hover:border-brand/40 hover:shadow-[0_8px_30px_rgba(37,99,235,0.15)] transition-all py-5 px-5 relative"
+                className="card-base flex items-center gap-4 group h-full bg-secondary border border-white/[0.08] hover:border-brand/40 hover:shadow-[0_8px_30px_rgba(37,99,235,0.15)] transition-all py-5 px-5 relative"
               >
                 <div className="p-3.5 bg-secondary rounded-2xl text-brand group-hover:bg-brand group-hover:text-white transition-all duration-300 shrink-0">
                   <IconComponent size={26} />
@@ -121,10 +103,10 @@ export default function Contact() {
                   )}
                 </button>
               )}
-            </motion.div>
+            </Reveal>
           );
         })}
       </div>
-    </motion.div>
+    </div>
   );
 }
