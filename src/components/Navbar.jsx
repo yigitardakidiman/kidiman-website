@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useLocation, Link } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Mail, Search } from 'lucide-react';
 import LanguageToggle from './LanguageToggle';
 import { blogPosts } from '../data/blogData';
 
@@ -18,6 +18,8 @@ export default function Navbar() {
   const lang = i18n.language?.startsWith('en') ? 'en' : 'tr';
 
   const links = [
+    // Phones have no room for a fifth word, so there it is just an icon.
+    { name: t('nav.contact'), path: `/${lang}/contact`, phoneIcon: Mail },
     { name: t('nav.projects'), path: `/${lang}/projects` },
     ...(blogPosts.length > 0 ? [{ name: t('nav.blog'), path: `/${lang}/blog` }] : []),
     // The badge wall is a tab of the gallery.
@@ -41,16 +43,19 @@ export default function Navbar() {
             {links.map((link) => {
               const isActive =
                 pathname === link.path || pathname.startsWith(`${link.path}/`) || pathname === link.alsoFor;
+              const PhoneIcon = link.phoneIcon;
               return (
                 <Link
                   key={link.path}
                   to={link.path}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`py-3 text-[13px] min-[400px]:text-sm sm:text-[15px] font-medium transition-colors ${focusRing} ${
+                  aria-label={PhoneIcon ? link.name : undefined}
+                  className={`${PhoneIcon ? 'hidden min-[350px]:block' : ''} py-3 text-[13px] min-[400px]:text-sm sm:text-[15px] font-medium transition-colors ${focusRing} ${
                     isActive ? 'text-white' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
-                  {link.name}
+                  {PhoneIcon && <PhoneIcon size={17} aria-hidden="true" className="sm:hidden" />}
+                  <span className={PhoneIcon && 'hidden sm:inline'}>{link.name}</span>
                 </Link>
               );
             })}
@@ -60,7 +65,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openCommandPalette}
-              className={`hidden min-[350px]:inline-flex items-center gap-2 p-2 text-zinc-400 hover:text-white transition-colors cursor-pointer ${focusRing}`}
+              className={`hidden sm:inline-flex items-center gap-2 p-2 text-zinc-400 hover:text-white transition-colors cursor-pointer ${focusRing}`}
               aria-label={t('a11y.openCommandPalette')}
               title={t('a11y.commandPaletteShortcut')}
             >
