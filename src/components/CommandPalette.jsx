@@ -378,7 +378,7 @@ export default function CommandPalette({ defaultOpen = false }) {
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             data-lenis-prevent
-            className="w-full max-w-lg rounded-2xl bg-[#121318] border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.75)] overflow-hidden"
+            className="w-full max-w-lg rounded-2xl bg-secondary border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.75)] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"

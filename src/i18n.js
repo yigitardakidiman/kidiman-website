@@ -192,6 +192,11 @@ const resources = {
         }
       },
       "footer": {
+        "inviteTitle": "Want to get in touch?",
+        "inviteText": "If you have a question, a suggestion or a project we could build together, write to me.",
+        "pages": "Pages",
+        "links": "Links",
+        "resume": "Resume (PDF)",
         "rights": "All rights reserved."
       },
       "a11y": {
@@ -200,8 +205,6 @@ const resources = {
         "openCommandPalette": "Open command palette",
         "commandPaletteShortcut": "Command Palette (Ctrl + K)",
         "commandPalette": "Command Palette",
-        "openMenu": "Open navigation menu",
-        "closeMenu": "Close navigation menu",
         "switchLanguage": "Switch site language to Turkish",
         "lightboxDialog": "Image viewer",
         "closeLightbox": "Close image viewer",
@@ -469,6 +472,11 @@ const resources = {
         }
       },
       "footer": {
+        "inviteTitle": "Yazmak istersen buradayım",
+        "inviteText": "Bir sorun, önerin ya da birlikte yapabileceğimiz bir proje varsa bana yazabilirsin.",
+        "pages": "Sayfalar",
+        "links": "Bağlantılar",
+        "resume": "CV (PDF)",
         "rights": "Tüm hakları saklıdır."
       },
       "a11y": {
@@ -477,8 +485,6 @@ const resources = {
         "openCommandPalette": "Komut paletini aç",
         "commandPaletteShortcut": "Komut Paleti (Ctrl + K)",
         "commandPalette": "Komut Paleti",
-        "openMenu": "Gezinme menüsünü aç",
-        "closeMenu": "Gezinme menüsünü kapat",
         "switchLanguage": "Site dilini İngilizce yap",
         "lightboxDialog": "Fotoğraf görüntüleyici",
         "closeLightbox": "Fotoğraf görüntüleyiciyi kapat",

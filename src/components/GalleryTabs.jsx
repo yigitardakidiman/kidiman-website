@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import Reveal from './Reveal';
 import { Images, IdCard } from 'lucide-react';
 
 // Switch between the photo gallery and the badge wall; both live under "Galeri".
@@ -13,7 +14,7 @@ export default function GalleryTabs({ active }) {
   ];
 
   return (
-    <nav aria-label={t('gallery.tabs.label')} className="flex justify-center mt-6 mb-8">
+    <Reveal as="nav" aria-label={t('gallery.tabs.label')} className="flex justify-center mt-6 mb-8">
       <div className="inline-flex gap-1 p-1 rounded-full bg-white/[0.03] border border-white/10">
         {tabs.map(({ key, label, path, icon: Icon }) => {
           const isActive = key === active;
@@ -32,6 +33,6 @@ export default function GalleryTabs({ active }) {
           );
         })}
       </div>
-    </nav>
+    </Reveal>
   );
 }
