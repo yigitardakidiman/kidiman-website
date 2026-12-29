@@ -12,9 +12,9 @@ export default {
         archivo: ['"Archivo"', 'sans-serif'],
       },
       colors: {
-        primary: '#09090B',
+        primary: '#0E0E10',
         secondary: '#18181B',
-        card: '#27272A',
+        card: '#202024',
         textMain: '#FAFAFA',
         textMuted: '#A1A1AA',
         brand: '#2563EB',

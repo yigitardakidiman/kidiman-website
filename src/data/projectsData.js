@@ -1,3 +1,36 @@
+const LAB_ESP32 = 'https://github.com/yigitardakidiman/embedded-systems-lab/tree/main/01_ESP_WROOM_32/01_beginner';
+
+/** ESP32 laboratuvarındaki ilerleme. Ana sayfa ve proje detayı buradan okur; `href` olan adım bitmiştir. */
+export const labSteps = [
+  {
+    name: { tr: 'Buton ve LED', en: 'Button and LED' },
+    detail: {
+      tr: 'BOOT butonuna her basışta LED yanar ya da söner',
+      en: 'each press of the BOOT button toggles the LED',
+    },
+    href: `${LAB_ESP32}/01_gpio_blink_and_button`,
+  },
+  {
+    name: { tr: 'Kesme ve debounce', en: 'Interrupts and debounce' },
+    detail: { tr: 'tek butonla dört modlu LED paneli', en: 'a four-mode LED panel on one button' },
+    href: `${LAB_ESP32}/02_gpio_interrupt_debounce`,
+  },
+  {
+    name: { tr: 'Zamanlayıcı ve PWM', en: 'Hardware timer and PWM' },
+    detail: { tr: 'nefes alır gibi parlayıp sönen LED', en: 'an LED that fades in and out like breathing' },
+    href: `${LAB_ESP32}/03_gptimer_ledc_breathe`,
+  },
+  { name: { tr: 'UART konsolu ve ADC', en: 'UART console and ADC' } },
+];
+
+function describeLabSteps(lang) {
+  return labSteps.map(({ name, detail, href }) =>
+    href
+      ? `${name[lang]}: ${detail[lang]} (${lang === 'tr' ? 'bitti' : 'done'})`
+      : `${lang === 'tr' ? 'Sırada' : 'Next'}: ${name[lang]}`
+  );
+}
+
 export const projectsList = [
   {
     id: 'embedded-systems-lab',
@@ -5,53 +38,40 @@ export const projectsList = [
     descriptionKey: 'projects.embedded_systems_labDesc',
     tagKeys: [
       'projects.tags.C',
-      'projects.tags.FreeRTOS',
-      'projects.tags.BareMetal',
-      'projects.tags.FPGA',
+      'projects.tags.ESP32',
+      'projects.tags.ESPIDF',
     ],
     github: 'https://github.com/yigitardakidiman/embedded-systems-lab',
     image: '/img/embedded-systems.webp',
     isOpenSource: true,
     featured: true,
     category: 'embedded',
-    programmingLanguage: ['C', 'C++', 'Verilog'],
+    programmingLanguage: ['C'],
     caseStudy: {
       role: {
-        tr: 'Gömülü Yazılım Geliştirici (Bireysel Ar-Ge & Portföy)',
-        en: 'Embedded Software Developer (Solo R&D & Lab)',
+        tr: 'Kendi öğrenme projem',
+        en: 'My own learning project',
       },
       problem: {
-        tr: 'Mikrodenetleyici eğitim kaynakları genellikle tek bir geliştirme kartına veya hazır HAL kütüphanelerine bağımlı kalıyor. Farklı donanım mimarilerinde (ARM Cortex-M, ESP32, RISC-V, FPGA) register seviyesinden gerçek zamanlı işletim sistemine (RTOS) geçiş sürecini tek çatı altında karşılaştırmalı olarak belgeleyen uygulamalı bir mühendislik laboratuvarı oluşturmak hedeflendi.',
-        en: 'Most microcontroller learning resources rely heavily on vendor HAL abstractions or target only a single board. This project aimed to build a unified, reproducible engineering lab documenting the progression from register-level bare-metal C to real-time operating systems (FreeRTOS), Embedded Linux, and FPGA design across 11 development boards.',
+        tr: 'Gömülü sistemleri sadece okuyarak öğrenmek istemedim. Elimdeki 11 geliştirme kartının her biri için 12 projelik bir plan çıkardım. ESP32 ile başladım, o bitmeden sıradaki karta geçmiyorum.',
+        en: "I didn't want to learn embedded systems just by reading. I planned 12 projects for each of the 11 development boards I have. I started with the ESP32 and won't move to the next board until it's done.",
       },
       solution: {
-        tr: 'Her modül doğrudan datasheet ve referans kılavuzları üzerinden bellek haritaları, kesme vektörleri (NVIC), DMA kanalları ve çevre birimi protokolleri (UART, SPI, I2C, CAN) baz alınarak yapılandırıldı. FreeRTOS katmanında görev zamanlama, kuyruk/semafor senkronizasyonu ve düşük gecikmeli sürücü mimarileri uygulandı.',
-        en: 'Every module is structured directly around reference manuals—covering memory maps, interrupt controllers, DMA pipelines, and deterministic peripheral drivers (UART, SPI, I2C). On the RTOS layer, preemptive task scheduling, mutex/queue synchronization, and deterministic ISR-to-task handoffs were implemented.',
+        tr: 'Her projede önce ilgili konunun notlarına çalışıyorum, sonra devreyi kurup C ve ESP-IDF ile kodluyorum. Bağlantıları, pin seçimlerinin sebebini, karşılaştığım hataları ve çözümlerini projenin README dosyasına yazıyorum. Kodda yapay zekâdan yardım aldığım yerleri de orada belirtiyorum.',
+        en: 'For each project I study my notes on the topic, build the circuit, then code it in C with ESP-IDF. The wiring, the reasons behind the pin choices, and the bugs I hit with their fixes all go into the project README. Where I had AI help with the code, the README says so.',
       },
-      architectureSteps: {
-        tr: [
-          'Donanım & Register Katmanı (GPIO, Timer, Kesmeler, Bellek Haritası)',
-          'Deterministik Sürücü & Haberleşme Katmanı (UART, SPI, I2C, DMA)',
-          'Gerçek Zamanlı Çekirdek & Görev Yönetimi (FreeRTOS Queue / Semaphore)',
-          'Çoklu Kart Doğrulama & FPGA Sayısal Tasarım Modülleri',
-        ],
-        en: [
-          'Hardware & Register Layer (GPIO, Timers, Interrupts, Memory Map)',
-          'Deterministic Driver & Bus Layer (UART, SPI, I2C, DMA)',
-          'RTOS Kernel & Task Orchestration (FreeRTOS Queues & Semaphores)',
-          'Multi-Board Verification & FPGA Digital Logic Modules',
-        ],
-      },
+      stepsHeading: { tr: 'Projeler', en: 'Projects' },
+      architectureSteps: { tr: describeLabSteps('tr'), en: describeLabSteps('en') },
       outcomes: {
         tr: [
-          '11 farklı geliştirme kartını kapsayan modüler ve tekrar üretilebilir açık kaynak laboratuvar mimarisi kuruldu.',
-          'HAL soyutlaması olmadan doğrudan register manipülasyonu ile bellek ve CPU döngüsü verimliliği analiz edildi.',
-          'Görev öncelik terslenmesi (priority inversion) ve kesme gecikmesi senaryoları gerçek donanım üzerinde test edildi.',
+          'Planlanan 132 projenin 3\'ü bitti, üçü de ESP-WROOM-32 üzerinde.',
+          'LED yanmadığında sorunun kodda mı devrede mi olduğunu ayırmayı öğrendim.',
+          'Kesme fonksiyonunu kısa tutmayı, zamanı beklemeden ölçmeyi ve buton sıçramasını yazılımla ayıklamayı denedim.',
         ],
         en: [
-          'Established a modular, reproducible open-source embedded engineering archive spanning 11 development boards.',
-          'Benchmarked memory footprint and cycle efficiency of bare-metal register access versus HAL abstractions.',
-          'Validated FreeRTOS task scheduling, priority inversion mitigation, and interrupt latency on physical hardware.',
+          '3 of the 132 planned projects are done, all on the ESP-WROOM-32.',
+          'When an LED stayed dark, I learned how to tell whether the code or the circuit was at fault.',
+          'I practised keeping interrupt handlers short, timing without blocking, and filtering button bounce in software.',
         ],
       },
     },
@@ -109,6 +129,58 @@ export const projectsList = [
           'Shipped a bridge-free firmware that pairs directly with the native Apple Home app on iPhone and iPad.',
           'Achieved flicker-free dimming and smooth color transitions even at low brightness via 12-bit 5 kHz PWM and Gamma 2.2 correction.',
           'Added full menuconfig (Kconfig) hardware configurability and onboard GPIO 9 button handling (3 s Wi-Fi reset, 10 s HomeKit factory reset).',
+        ],
+      },
+    },
+  },
+  {
+    id: 'embedded-101',
+    titleKey: 'projects.embedded_101',
+    descriptionKey: 'projects.embedded_101Desc',
+    tagKeys: ['projects.tags.EmbeddedSystems', 'projects.tags.C'],
+    github: 'https://github.com/yigitardakidiman/embedded-systems-101',
+    image: '/img/embedded-101.webp',
+    isOpenSource: true,
+    featured: false,
+    category: 'embedded',
+    caseStudy: {
+      role: {
+        tr: 'Kendi öğrenme notlarım',
+        en: 'My own study notes',
+      },
+      problem: {
+        tr: 'Gömülü sistemlere başlarken konular dağınıktı: biraz elektronik, biraz C, biraz mikrodenetleyici. Hepsini hangi sırayla öğreneceğimi görebileceğim tek bir yer istedim.',
+        en: 'When I started with embedded systems the topics were scattered: some electronics, some C, some microcontrollers. I wanted one place that showed me what to learn and in which order.',
+      },
+      solution: {
+        tr: 'Konuları öğrenme sırasına göre 16 nota böldüm. Önce ilgili notu çalışıyorum, sonra Embedded Systems Lab\'da projesini yapıyorum, orada öğrendiğimi de nota geri yazıyorum. Çalışırken yapay zekâyı bana soru soran bir eğitmen gibi kullanıyorum.',
+        en: 'I split the topics into 16 notes in learning order. I study the note first, build the matching project in Embedded Systems Lab, then write what I learned back into the note. While studying I use AI as a tutor that asks me questions.',
+      },
+      stepsHeading: { tr: 'Konular', en: 'Topics' },
+      architectureSteps: {
+        tr: [
+          'Sayısal ve elektriksel temeller: bit ve byte, lojik kapılar, temel elektronik, sinyaller',
+          'Gömülü C ve mikrodenetleyici: C temelleri, algoritma, MCU mimarisi, pointer ve struct',
+          'Çevre birimleri: kesmeler, zamanlayıcılar, ADC, UART, I2C ve SPI',
+          'Sistem ve pratik: hata ayıklama, datasheet okuma, RTOS, motor ve güç',
+        ],
+        en: [
+          'Digital and electrical basics: bits and bytes, logic gates, basic electronics, signals',
+          'Embedded C and microcontrollers: C basics, algorithms, MCU architecture, pointers and structs',
+          'Peripherals: interrupts, timers, ADC, UART, I2C and SPI',
+          'System and practice: debugging, reading datasheets, RTOS, motors and power',
+        ],
+      },
+      outcomes: {
+        tr: [
+          '16 konunun hepsinin notu var ve herkese açık.',
+          'Her notun hangi lab projesinde uygulandığı README\'deki tabloda yazıyor.',
+          'Lab ilerledikçe notları güncelliyorum.',
+        ],
+        en: [
+          'All 16 topics have a note, and they are open to everyone.',
+          'A table in the README shows which lab project uses each note.',
+          'I keep updating the notes as the lab moves forward.',
         ],
       },
     },
@@ -232,7 +304,7 @@ export const projectsList = [
       'projects.tags.LocalAI',
     ],
     github: 'https://github.com/yigitardakidiman/microsoft-rag',
-    image: '/img/microsoft-rag.svg',
+    image: '/img/microsoft-rag.webp',
     isOpenSource: true,
     featured: false,
     category: 'ai',
@@ -405,37 +477,4 @@ export function getProjects(t, { featuredOnly = false } = {}) {
 export function getProjectById(t, id) {
   const all = getProjects(t);
   return all.find((p) => p.id === id) || null;
-}
-
-export const knowledgeBaseList = [
-  {
-    id: 'embedded-101',
-    badgeKey: 'projects.badges.educationArchive',
-    titleKey: 'projects.knowledgeBase.embedded101.title',
-    descriptionKey: 'projects.knowledgeBase.embedded101.desc',
-    modulesKey: 'projects.knowledgeBase.embedded101.modules',
-    github: 'https://github.com/yigitardakidiman/embedded-systems-101',
-  },
-  {
-    id: 'ceng215-codes',
-    badgeKey: 'projects.badges.ceng215Archive',
-    titleKey: 'projects.knowledgeBase.ceng215.title',
-    descriptionKey: 'projects.knowledgeBase.ceng215.desc',
-    modulesKey: 'projects.knowledgeBase.ceng215.modules',
-    github: 'https://github.com/yigitardakidiman/ceng215-oop-csharp',
-  },
-];
-
-export function getKnowledgeBase(t) {
-  return knowledgeBaseList.map((item) => {
-    const rawModules = t(item.modulesKey, { returnObjects: true });
-    return {
-      id: item.id,
-      badge: t(item.badgeKey),
-      title: t(item.titleKey),
-      description: t(item.descriptionKey),
-      modules: Array.isArray(rawModules) ? rawModules : [],
-      github: item.github,
-    };
-  });
 }

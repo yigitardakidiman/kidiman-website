@@ -1,6 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { motion } from 'motion/react';
-import { Globe } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 export default function LanguageToggle() {
@@ -32,16 +30,13 @@ export default function LanguageToggle() {
   };
 
   return (
-    <motion.button
+    <button
       type="button"
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
       onClick={toggleLanguage}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-brand/40 text-textMain transition-all uppercase font-mono font-medium text-[12px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      className="p-2 text-[13px] font-medium uppercase text-zinc-400 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-md"
       aria-label={t('a11y.switchLanguage')}
     >
-      <Globe size={14} className="text-brand shrink-0" />
-      <span>{newLang}</span>
-    </motion.button>
+      {newLang}
+    </button>
   );
 }

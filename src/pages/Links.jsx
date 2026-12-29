@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -13,15 +12,16 @@ import {
   Share2
 } from 'lucide-react';
 import { FaGithub, FaInstagram, FaLinkedin, FaSpotify } from 'react-icons/fa';
+import Reveal from '../components/Reveal';
 import SEO from '../components/SEO';
 import { EMAIL_ADDRESS, SOCIAL_URLS } from '../data/socials';
 
 const FEATURED_PROJECT = {
   title: 'Embedded Systems Lab',
-  description: '11 geliştirme kartı için bare-metal C, FreeRTOS ve FPGA mühendislik laboratuvarı.',
+  description: 'Gömülü sistemleri proje yaparak öğrendiğim laboratuvar. ESP32\'deki ilk 3 proje bitti.',
   href: '/tr/projects/embedded-systems-lab',
   image: '/img/embedded-systems.webp',
-  tags: ['C', 'FreeRTOS', 'FPGA']
+  tags: ['C', 'ESP32', 'ESP-IDF']
 };
 
 const PRIMARY_CHANNELS = [
@@ -120,7 +120,7 @@ function SpotifyBentoTile() {
       href={targetUrl}
       target="_blank"
       rel="noreferrer"
-      className="group flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#111114] p-4 transition-colors duration-200 hover:border-[#1DB954]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="group flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-secondary p-4 transition-colors duration-200 hover:border-[#1DB954]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       <div className="flex items-center gap-3.5">
         {loading ? (
@@ -214,7 +214,6 @@ function SpotifyBentoTile() {
 }
 
 export default function Links() {
-  const prefersReducedMotion = useReducedMotion();
   const [sharedCopied, setSharedCopied] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const shareTimerRef = useRef(null);
@@ -272,14 +271,6 @@ export default function Links() {
     }
   };
 
-  const containerMotion = prefersReducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0.92, y: 8 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
-      };
-
   return (
     <div className="relative min-h-screen bg-primary text-textMain selection:bg-brand/35 selection:text-white">
       <SEO
@@ -300,15 +291,14 @@ export default function Links() {
         }}
       />
 
-      <motion.main
-        {...containerMotion}
+      <main
         className="relative z-10 mx-auto flex min-h-screen w-full max-w-[540px] flex-col px-4 pb-10 pt-5 sm:px-5 sm:pb-14 sm:pt-8"
       >
         {/* Top Utility Bar */}
         <div className="mb-4 flex items-center justify-between gap-3">
           <Link
             to="/tr"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111114] px-3 py-1.5 text-xs font-medium text-textMuted transition-colors hover:border-white/20 hover:text-textMain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-secondary px-3 py-1.5 text-xs font-medium text-textMuted transition-colors hover:border-white/20 hover:text-textMain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <Globe2 size={14} className="text-brand" aria-hidden="true" />
             <span>kidiman.com</span>
@@ -318,7 +308,7 @@ export default function Links() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111114] px-3 text-xs font-medium text-textMuted transition-colors hover:border-white/20 hover:text-textMain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.08] bg-secondary px-3 text-xs font-medium text-textMuted transition-colors hover:border-white/20 hover:text-textMain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
               aria-label={emailCopied ? 'E-posta kopyalandı' : 'E-posta adresini kopyala'}
             >
               {emailCopied ? (
@@ -337,7 +327,7 @@ export default function Links() {
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111114] px-3 text-xs font-medium text-textMuted transition-colors hover:border-white/20 hover:text-textMain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.08] bg-secondary px-3 text-xs font-medium text-textMuted transition-colors hover:border-white/20 hover:text-textMain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand cursor-pointer"
               aria-label={sharedCopied ? 'Bağlantı kopyalandı' : 'Sayfayı paylaş'}
               title={sharedCopied ? 'Kopyalandı' : 'Paylaş'}
             >
@@ -359,7 +349,7 @@ export default function Links() {
         {/* Bento Grid */}
         <div className="flex flex-col gap-3">
           {/* 1. Editorial Identity Card */}
-          <header className="rounded-2xl border border-white/[0.09] bg-[#111114] p-4 sm:p-5">
+          <Reveal as="header" className="rounded-2xl border border-white/[0.09] bg-secondary p-4 sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-5">
               {/* Signature Matte Studio Portrait (echoes the Home 3D Lanyard card) */}
               <div className="relative mx-auto h-[184px] w-[144px] shrink-0 overflow-hidden rounded-xl bg-gradient-to-b from-[#f1f1ee] to-[#e2e2de] sm:mx-0 sm:h-auto sm:min-h-[192px] sm:w-[146px]">
@@ -373,7 +363,7 @@ export default function Links() {
                   src="/img/lanyard-photo.webp"
                   alt="Yiğit Arda Kıdıman portresi"
                   width="1100"
-                  height="1237"
+                  height="1178"
                   fetchPriority="high"
                   className="absolute bottom-0 left-1/2 h-auto w-[96%] max-w-none -translate-x-1/2 select-none [filter:drop-shadow(0_0_2px_#fff)_drop-shadow(0_6px_12px_rgba(0,0,0,0.18))]"
                 />
@@ -431,17 +421,17 @@ export default function Links() {
                 </div>
               </div>
             </div>
-          </header>
+          </Reveal>
 
           {/* 2. Primary Social Bento Row (GitHub + LinkedIn) */}
-          <section aria-label="Ana profiller" className="grid grid-cols-2 gap-3">
+          <Reveal as="section" aria-label="Ana profiller" className="grid grid-cols-2 gap-3">
             {PRIMARY_CHANNELS.map(({ id, title, handle, subtitle, href, icon: Icon }) => (
               <a
                 key={id}
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#111114] p-4 transition-colors duration-200 hover:border-brand/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="group flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-secondary p-4 transition-colors duration-200 hover:border-brand/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 <div className="flex items-start justify-between gap-2">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-textMain transition-colors group-hover:border-brand/40 group-hover:bg-brand group-hover:text-white">
@@ -463,11 +453,11 @@ export default function Links() {
                 </div>
               </a>
             ))}
-          </section>
+          </Reveal>
 
           {/* 3. Featured Project Showcase Tile */}
-          <section aria-label="Öne çıkan proje">
-            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111114]">
+          <Reveal as="section" aria-label="Öne çıkan proje">
+            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-secondary">
               <Link
                 to={FEATURED_PROJECT.href}
                 className="group relative block focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
@@ -479,7 +469,7 @@ export default function Links() {
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/55 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/55 to-transparent"
                     aria-hidden="true"
                   />
                 </div>
@@ -517,20 +507,20 @@ export default function Links() {
                 </div>
               </Link>
             </div>
-          </section>
+          </Reveal>
 
           {/* 4. Live Spotify Bento Tile */}
-          <section aria-label="Spotify durumu">
+          <Reveal as="section" aria-label="Spotify durumu">
             <SpotifyBentoTile />
-          </section>
+          </Reveal>
 
           {/* 5. Secondary Channels Row (Instagram + Direct Email with 1-tap copy) */}
-          <section aria-label="Diğer iletişim kanalları" className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <Reveal as="section" aria-label="Diğer iletişim kanalları" className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <a
               href={SOCIAL_URLS.instagram}
               target="_blank"
               rel="noreferrer"
-              className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#111114] p-3.5 transition-colors duration-200 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-secondary p-3.5 transition-colors duration-200 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-textMain transition-colors group-hover:bg-white group-hover:text-black">
                 <FaInstagram size={18} aria-hidden="true" />
@@ -546,7 +536,7 @@ export default function Links() {
               />
             </a>
 
-            <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/[0.08] bg-[#111114] p-3.5 transition-colors duration-200 hover:border-white/20">
+            <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/[0.08] bg-secondary p-3.5 transition-colors duration-200 hover:border-white/20">
               <a
                 href={SOCIAL_URLS.email}
                 className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
@@ -574,7 +564,7 @@ export default function Links() {
                 )}
               </button>
             </div>
-          </section>
+          </Reveal>
         </div>
 
         {/* Minimal Footer */}
@@ -592,7 +582,7 @@ export default function Links() {
             İletişim formu
           </Link>
         </footer>
-      </motion.main>
+      </main>
     </div>
   );
 }

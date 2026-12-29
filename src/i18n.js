@@ -6,7 +6,7 @@ const resources = {
     translation: {
       "home": {
         "heading": "Hi, I'm Yiğit Arda Kıdıman",
-        "subtitle": "Passionate Student and Developer...",
+        "subtitle": "I'm a software engineering student. I build for the web and I'm learning embedded systems.",
         "availabilityBadge": "Open to work & project collaborations",
         "viewResume": "View Resume",
         "githubBtn": "GitHub",
@@ -18,7 +18,14 @@ const resources = {
         "aboutMore": "More About Me & CV",
         "aboutTeaserBadge": "Volinor Defense • Software Developer",
         "moreTechBadge": "+12 more skills & experience →",
-        "allProjects": "View All Projects",
+        "allProjects": "All projects",
+        "embeddedHeading": "Embedded systems",
+        "embeddedText": "I'm working through 12 projects on the ESP32, one at a time. This is where I am:",
+        "stepDone": "Done",
+        "stepNext": "Next",
+        "labLink": "About the lab",
+        "blogHeading": "From the blog",
+        "allPosts": "All posts",
         "githubTeaserTitle": "Live GitHub Activity & All Repositories",
         "githubTeaserSub": "Click to view my real-time contribution heatmap and other open-source works.",
         "galleryHeading": "Gallery & Moments",
@@ -26,11 +33,7 @@ const resources = {
         "allGallery": "View Full Gallery",
         "morePhotos": "+{{count}} More Photos",
         "allContact": "Contact Details",
-        "projectsHeading": "Featured Projects",
-        "projectsSubtitle": "A selection of recent works and open source projects I've built.",
-        "contactHeading": "Let's Build Together",
-        "contactSubtitle": "Feel free to reach out for collaborations, project inquiries, or just to say hi.",
-        "contactPageBtn": "Go to Contact Page"
+        "projectsHeading": "On the web"
       },
       "nav": {
         "home": "Home",
@@ -42,23 +45,17 @@ const resources = {
         "contact": "Contact"
       },
       "blog": {
-        "badge": "Blog & Articles",
         "heading": "Blog",
-        "subtitle": "Articles, insights, and engineering notes on embedded systems, software architecture, and modern web.",
-        "searchPlaceholder": "Search articles by title or tag...",
-        "readCta": "Read Article",
+        "subtitle": "I write about where I get stuck while learning embedded systems, and how I get out of it.",
+        "readCta": "Read the post",
+        "olderPosts": "Older posts",
+        "previousPost": "Previous post",
+        "nextPost": "Next post",
+        "postNavigation": "Other posts",
         "backToBlog": "All posts",
         "readTime": "{{minutes}} min read",
         "writtenIn": { "tr": "In Turkish", "en": "In English" },
-        "noResults": "No articles found matching your criteria.",
-        "resetFilter": "Reset filters",
-        "comingSoonBadge": "Coming Soon",
-        "comingSoonTitle": "Blog Posts Coming Soon",
-        "comingSoonSubtitle": "Articles on software engineering, embedded systems, and technology are currently in the works.",
-        "exploreProjects": "Explore Projects",
-        "backHome": "Back to Home",
         "categories": {
-          "all": "All Posts",
           "embedded": "Embedded & IoT",
           "systems": "Systems & C",
           "web": "Web & 3D"
@@ -86,34 +83,25 @@ const resources = {
       },
       "about": {
         "heading": "About Me",
-        "subtitle": "Learn about my background, skills and journey.",
-        "whoAmI": "Who Am I?",
-        "whoAmIDesc": "I'm a passionate student and developer who has been interested in coding since high school. With a growing foundation in both frontend and backend technologies, I enjoy turning ideas into beautiful and functional projects.",
+        "whoAmIDesc": "I've been writing code since high school. Now I study software engineering at OSTIM Technical University and work part-time as a developer at Volinor. I mostly build for the web, but where I want to end up is embedded systems: I started by lighting an LED with an ESP32, and now I'm working through interrupts and timers.",
         "myResume": "My Resume",
-        "education": "Education",
-        "ostim": "OSTIM Technical University",
-        "softwareEng": "Software Engineering",
-        "duration": "2024 - Present",
+        "now": "Right now",
         "experience": "Experience",
-        "workPlace1": "Volinor Defense & Tech Inc.",
-        "workRole1": "Software Developer",
-        "workType1": "Part-time",
-        "workDuration1": "07/2026 - Present",
-        "workRole2": "Software Engineering Intern",
-        "workType2": "Intern",
-        "workDuration2": "06/2026 - 07/2026 | Ankara",
-        "skills": "Skills & Technologies",
-        "backend": "Backend",
-        "frontend": "Frontend",
-        "tools": "Tools & Databases",
-        "programmingLanguages": "Programming Languages"
+        "education": "Education",
+        "community": "Community",
+        "certificates": "Certificates",
+        "moreCertificates": "View other certificates",
+        "fewerCertificates": "Show fewer"
       },
       "projects": {
         "heading": "Projects",
+        "intro": "Things I've built with embedded systems and for the web.",
         "embedded_systems_lab": "Embedded Systems Lab",
-        "embedded_systems_labDesc": "Comprehensive multi-architecture embedded systems engineering lab & portfolio covering Bare-Metal, FreeRTOS, Embedded Linux, and FPGA across 11 dev boards.",
+        "embedded_systems_labDesc": "The lab where I learn embedded systems by building. The first 3 ESP32 projects are done; the plan is to work through 11 dev boards.",
         "esp32c3_homekit_rgb": "ESP32-C3 HomeKit RGB LED",
         "esp32c3_homekit_rgbDesc": "Native Apple HomeKit (HAP over Wi-Fi) RGB LED controller built on ESP-IDF for ESP32-C3 Mini with 12-bit Gamma-corrected PWM — no hub or bridge required.",
+        "embedded_101": "Embedded 101",
+        "embedded_101Desc": "The notes I keep while learning embedded systems: 16 topics in Turkish, from logic gates to RTOS. They cover the theory behind the Embedded Systems Lab projects.",
         "volinor": "Volinor Defense Website",
         "volinorDesc": "Corporate web platform built for Volinor Defense featuring React, Three.js 3D model visualization, and Django REST API integration.",
         "microsoft_rag": "Offline Local RAG Assistant",
@@ -151,9 +139,7 @@ const resources = {
           "DataStructures": "Data Structures",
           "C": "C / C++",
           "EmbeddedSystems": "Embedded Systems",
-          "FreeRTOS": "FreeRTOS",
-          "BareMetal": "Bare-Metal",
-          "FPGA": "FPGA",
+          "ESP32": "ESP32",
           "ESPIDF": "ESP-IDF",
           "HomeKit": "Apple HomeKit",
           "PWM": "LEDC PWM",
@@ -161,53 +147,16 @@ const resources = {
           "LocalAI": "Local AI"
         },
         "badges": {
-          "openSource": "Open Source",
-          "educationArchive": "Educational Archive • 12 Modules",
-          "courseArchive": "University Coursework",
-          "ceng215Archive": "University Coursework • CENG 215"
+          "openSource": "Open Source"
         },
-        "folders": {
-          "close": "Close Folder",
+        "sections": {
           "embedded": {
             "title": "Embedded Systems",
-            "desc": "Microcontroller architectures, Bare-Metal C, FreeRTOS, and hardware engineering works."
+            "desc": "Projects I build and notes I keep while learning embedded systems."
           },
           "software": {
             "title": "Web & Software",
             "desc": "Corporate platforms, end-to-end web products, and core software applications."
-          },
-          "guides": {
-            "title": "Guides & Notes",
-            "desc": "Open-source educational archives and structured lecture notes on engineering fundamentals."
-          }
-        },
-        "knowledgeBase": {
-          "heading": "Open Source Guides & Lecture Notes",
-          "subtitle": "Structured technical documentation, curriculum notes, and engineering study archives.",
-          "exploreBtn": "Read Notes",
-          "embedded101": {
-            "title": "Embedded 101: Hardware & Embedded Software Fundamentals",
-            "desc": "Step-by-step educational archive starting from electronics and logic gates to bare-metal Embedded C, microcontroller architecture, communication protocols (UART, I2C, SPI), interrupts, and datasheet analysis.",
-            "modules": [
-              "01. Bits & Logic Gates",
-              "02. Electrical Signals",
-              "03. Embedded C & Algorithms",
-              "04. MCU Architecture",
-              "05. UART • I2C • SPI",
-              "06. Pointers & Interrupts",
-              "07. Timers & Datasheet Debug"
-            ]
-          },
-          "ceng215": {
-            "title": "CENG 215: Object-Oriented Programming & Course Lab Archive",
-            "desc": "Structured collection of university coursework, laboratory implementations, and object-oriented programming (OOP) exercises developed for the CENG 215 curriculum.",
-            "modules": [
-              "01. Classes & Objects",
-              "02. Encapsulation & Abstraction",
-              "03. Inheritance & Polymorphism",
-              "04. Interfaces & Exception Handling",
-              "05. Lab & Algorithm Solutions"
-            ]
           }
         }
       },
@@ -246,6 +195,11 @@ const resources = {
         }
       },
       "footer": {
+        "inviteTitle": "Want to get in touch?",
+        "inviteText": "If you have a question, a suggestion or a project we could build together, write to me.",
+        "pages": "Pages",
+        "links": "Links",
+        "resume": "Resume (PDF)",
         "rights": "All rights reserved."
       },
       "a11y": {
@@ -254,8 +208,6 @@ const resources = {
         "openCommandPalette": "Open command palette",
         "commandPaletteShortcut": "Command Palette (Ctrl + K)",
         "commandPalette": "Command Palette",
-        "openMenu": "Open navigation menu",
-        "closeMenu": "Close navigation menu",
         "switchLanguage": "Switch site language to Turkish",
         "lightboxDialog": "Image viewer",
         "closeLightbox": "Close image viewer",
@@ -267,11 +219,7 @@ const resources = {
         "nowPlaying": "Listening on Spotify",
         "recentlyPlayed": "Recently Played on Spotify",
         "offline": "Not listening to Spotify right now",
-        "loading": "Loading...",
-        "listen": "Listen",
-        "recent": "Recent",
-        "title": "What I'm Listening To",
-        "live": "LIVE"
+        "loading": "Loading..."
       },
       "github": {
         "liveActivity": "Live GitHub Activity",
@@ -308,7 +256,7 @@ const resources = {
         "projects": {
           "title": "Projects & Open Source | Yiğit Arda Kıdıman",
           "description": "Explore featured projects, live demos, and open source contributions by Yiğit Arda Kıdıman, including Embedded Systems Lab, Volinor Defense, KıdıMusic Generator, and GitFetch.",
-          "keywords": "Yiğit Arda Kıdıman Projects, Embedded Systems, FreeRTOS, Bare-Metal, Volinor, KıdıMusic, GitFetch, Open Source, React Projects, Three.js 3D"
+          "keywords": "Yiğit Arda Kıdıman Projects, Embedded Systems, ESP32, ESP-IDF, Volinor, KıdıMusic, GitFetch, Open Source, React Projects, Three.js 3D"
         },
         "gallery": {
           "title": "Gallery & Moments | Yiğit Arda Kıdıman",
@@ -328,7 +276,7 @@ const resources = {
         "blog": {
           "title": "Blog & Articles | Yiğit Arda Kıdıman",
           "description": "Articles, insights, and engineering notes on embedded systems, software architecture, and modern web by Yiğit Arda Kıdıman.",
-          "keywords": "Yiğit Arda Kıdıman Blog, Software Engineering Blog, STM32, Embedded Systems, FreeRTOS, React, Three.js, Articles"
+          "keywords": "Yiğit Arda Kıdıman Blog, Software Engineering Blog, Embedded Systems, ESP32, React, Three.js, Articles"
         }
       }
     }
@@ -337,7 +285,7 @@ const resources = {
     translation: {
       "home": {
         "heading": "Merhaba, Ben Yiğit Arda Kıdıman",
-        "subtitle": "Tutkulu bir öğrenci ve geliştirici...",
+        "subtitle": "Yazılım mühendisliği öğrencisiyim. Web geliştiriyor, gömülü sistemler öğreniyorum.",
         "availabilityBadge": "İş ve proje fırsatlarına açığım",
         "viewResume": "CV'yi Görüntüle",
         "githubBtn": "GitHub",
@@ -349,7 +297,14 @@ const resources = {
         "aboutMore": "Hakkımda & Özgeçmişim",
         "aboutTeaserBadge": "Volinor Savunma • Software Developer",
         "moreTechBadge": "+12 yetenek, deneyim & CV →",
-        "allProjects": "Tüm Projeleri Gör",
+        "allProjects": "Tüm projeler",
+        "embeddedHeading": "Gömülü sistemler",
+        "embeddedText": "ESP32 ile 12 projelik bir listeyi sırayla yapıyorum. Şu an buradayım:",
+        "stepDone": "Bitti",
+        "stepNext": "Sırada",
+        "labLink": "Laboratuvarın detayları",
+        "blogHeading": "Blogdan",
+        "allPosts": "Tüm yazılar",
         "githubTeaserTitle": "Canlı GitHub Aktivitesi & Tüm Repolar",
         "githubTeaserSub": "Son 1 yıldaki canlı katkı haritamı (heatmap) ve diğer açık kaynak projelerimi görmek için tıklayın.",
         "galleryHeading": "Galeri & Anılar",
@@ -357,11 +312,7 @@ const resources = {
         "allGallery": "Tüm Galeriyi Gör",
         "morePhotos": "+{{count}} Fotoğraf Daha",
         "allContact": "İletişim Detayları",
-        "projectsHeading": "Öne Çıkan Projeler",
-        "projectsSubtitle": "Geliştirdiğim güncel çalışmalar ve açık kaynaklı projeler.",
-        "contactHeading": "Bana Ulaşın",
-        "contactSubtitle": "Projeleriniz, iş birliği teklifleriniz veya sorularınız için bana dilediğiniz zaman ulaşabilirsiniz.",
-        "contactPageBtn": "İletişim Sayfasına Git"
+        "projectsHeading": "Web'de yaptıklarım"
       },
       "nav": {
         "home": "Ana Sayfa",
@@ -373,23 +324,17 @@ const resources = {
         "contact": "İletişim"
       },
       "blog": {
-        "badge": "Blog & Makaleler",
         "heading": "Blog",
-        "subtitle": "Gömülü sistemler, yazılım mimarileri ve modern teknoloji üzerine yazılar, deneyimler ve rehberler.",
-        "searchPlaceholder": "Başlık veya etikete göre ara...",
-        "readCta": "Yazıyı Oku",
+        "subtitle": "Gömülü sistemleri öğrenirken nerede takıldığımı ve nasıl çözdüğümü yazıyorum.",
+        "readCta": "Yazıyı oku",
+        "olderPosts": "Önceki yazılar",
+        "previousPost": "Önceki yazı",
+        "nextPost": "Sonraki yazı",
+        "postNavigation": "Diğer yazılar",
         "backToBlog": "Tüm yazılar",
         "readTime": "{{minutes}} dk okuma",
         "writtenIn": { "tr": "Türkçe", "en": "İngilizce" },
-        "noResults": "Aramanızla eşleşen bir yazı bulunamadı.",
-        "resetFilter": "Filtreleri Sıfırla",
-        "comingSoonBadge": "Çok Yakında",
-        "comingSoonTitle": "Blog Yazıları Çok Yakında",
-        "comingSoonSubtitle": "Yazılım mühendisliği, gömülü sistemler ve teknoloji üzerine yazılar ve incelemeler çok yakında burada olacak.",
-        "exploreProjects": "Projeleri İncele",
-        "backHome": "Ana Sayfaya Dön",
         "categories": {
-          "all": "Tüm Yazılar",
           "embedded": "Gömülü Sistemler",
           "systems": "Düşük Seviye & C",
           "web": "Web & 3D"
@@ -417,34 +362,25 @@ const resources = {
       },
       "about": {
         "heading": "Hakkımda",
-        "subtitle": "Geçmişim, yeteneklerim ve yolculuğum hakkında bilgi edinin.",
-        "whoAmI": "Ben Kimim?",
-        "whoAmIDesc": "Liseden beri kodlamaya ilgi duyan tutkulu bir öğrenci ve geliştiriciyim. Hem frontend hem de backend teknolojilerinde gelişen temelimle fikirleri güzel ve işlevsel projelere dönüştürmekten keyif alıyorum.",
+        "whoAmIDesc": "Liseden beri kod yazıyorum. Şimdi OSTİM Teknik'te yazılım mühendisliği okuyor, Volinor'da yarı zamanlı yazılım geliştirici olarak çalışıyorum. Çoğunlukla web tarafındayım ama asıl gitmek istediğim yer gömülü sistemler: ESP32 ile LED yakmaktan başladım, şimdi kesmeler ve zamanlayıcılarla uğraşıyorum.",
         "myResume": "Özgeçmişim",
-        "education": "Eğitim",
-        "ostim": "OSTİM Teknik Üniversitesi",
-        "softwareEng": "Yazılım Mühendisliği",
-        "duration": "2024 - Günümüz",
+        "now": "Şu an",
         "experience": "Deneyim",
-        "workPlace1": "Volinor Savunma ve Teknoloji A.Ş.",
-        "workRole1": "Software Developer",
-        "workType1": "Yarı zamanlı",
-        "workDuration1": "Tem 2026 - Günümüz",
-        "workRole2": "Yazılım Mühendisliği Stajyeri",
-        "workType2": "Stajyer",
-        "workDuration2": "Haz 2026 - 1 ay | Ankara",
-        "skills": "Yetenekler & Teknolojiler",
-        "backend": "Arka Yüz",
-        "frontend": "Ön Yüz",
-        "tools": "Araçlar & Veritabanları",
-        "programmingLanguages": "Programlama Dilleri"
+        "education": "Eğitim",
+        "community": "Topluluk",
+        "certificates": "Sertifikalar",
+        "moreCertificates": "Diğer sertifikaları görüntüle",
+        "fewerCertificates": "Daha az göster"
       },
       "projects": {
         "heading": "Projeler",
+        "intro": "Gömülü sistemlerde ve web'de yaptığım projeler.",
         "embedded_systems_lab": "Embedded Systems Lab",
-        "embedded_systems_labDesc": "11 farklı geliştirme kartı üzerinde Bare-Metal, FreeRTOS, Gömülü Linux ve FPGA mimarilerini kapsayan kapsamlı uygulamalı gömülü sistemler laboratuvarı ve portföyü.",
+        "embedded_systems_labDesc": "Gömülü sistemleri proje yaparak öğrendiğim laboratuvar. ESP32'deki ilk 3 proje bitti, hedef 11 geliştirme kartı.",
         "esp32c3_homekit_rgb": "ESP32-C3 HomeKit RGB LED",
         "esp32c3_homekit_rgbDesc": "ESP32-C3 Mini için ESP-IDF ile geliştirilmiş, harici hub gerektirmeyen 12-bit Gamma düzeltmeli native Apple HomeKit (HAP) RGB LED kontrolcüsü.",
+        "embedded_101": "Embedded 101",
+        "embedded_101Desc": "Gömülü sistemleri öğrenirken tuttuğum notlar: lojik kapılardan RTOS'a 16 konu. Embedded Systems Lab'daki projelerin teorisi burada.",
         "volinor": "Volinor Savunma Web Sitesi",
         "volinorDesc": "Volinor Savunma ve Teknoloji için React, Three.js ve Django REST API entegrasyonuyla geliştirilmiş 3D model destekli kurumsal web platformu.",
         "microsoft_rag": "Offline Local RAG Asistanı",
@@ -482,9 +418,7 @@ const resources = {
           "DataStructures": "Veri Yapıları",
           "C": "C / C++",
           "EmbeddedSystems": "Gömülü Sistemler",
-          "FreeRTOS": "FreeRTOS",
-          "BareMetal": "Bare-Metal",
-          "FPGA": "FPGA",
+          "ESP32": "ESP32",
           "ESPIDF": "ESP-IDF",
           "HomeKit": "Apple HomeKit",
           "PWM": "LEDC PWM",
@@ -492,53 +426,16 @@ const resources = {
           "LocalAI": "Yerel Yapay Zeka"
         },
         "badges": {
-          "openSource": "Açık Kaynak",
-          "educationArchive": "Eğitim Arşivi • 12 Modül",
-          "courseArchive": "Üniversite Ders Arşivi",
-          "ceng215Archive": "Ders & Lab Arşivi • CENG 215"
+          "openSource": "Açık Kaynak"
         },
-        "folders": {
-          "close": "Klasörü Kapat",
+        "sections": {
           "embedded": {
             "title": "Gömülü Sistemler",
-            "desc": "Mikrodenetleyici mimarileri, Bare-Metal C, FreeRTOS ve donanım mühendisliği çalışmaları."
+            "desc": "Gömülü sistemleri öğrenirken yaptığım projeler ve tuttuğum notlar."
           },
           "software": {
             "title": "Web & Yazılım",
             "desc": "Kurumsal platformlar, fikirden yayına geliştirdiğim web ürünleri ve yazılım uygulamaları."
-          },
-          "guides": {
-            "title": "Rehberler & Notlar",
-            "desc": "Mühendislik ve gömülü yazılım temellerini adım adım belgeleyen açık kaynak eğitim arşivleri."
-          }
-        },
-        "knowledgeBase": {
-          "heading": "Açık Kaynak Rehberler & Ders Notları",
-          "subtitle": "Mühendislik temellerini adım adım belgelediğim yapılandırılmış teknik dokümantasyon ve ders arşivleri.",
-          "exploreBtn": "Notları İncele",
-          "embedded101": {
-            "title": "Embedded 101: Gömülü Yazılım ve Donanım Temelleri",
-            "desc": "Elektrik-elektronik ve programlama temellerinden başlayarak mikrodenetleyici mimarisi, haberleşme protokolleri (UART, I2C, SPI), kesmeler (interrupt) ve güvenli gömülü C geliştirme sürecini adım adım belgeleyen kapsamlı eğitim arşivi.",
-            "modules": [
-              "01. Bit, Byte & Lojik Kapılar",
-              "02. Elektriksel Sinyaller",
-              "03. Gömülü C & Algoritma",
-              "04. Mikrodenetleyici Mimarisi",
-              "05. UART • I2C • SPI",
-              "06. Pointer, Struct & Kesmeler",
-              "07. Timer & Datasheet Okuma"
-            ]
-          },
-          "ceng215": {
-            "title": "CENG 215: Nesneye Dayalı Programlama & Ders Kod Arşivi",
-            "desc": "CENG 215 müfredatı kapsamında geliştirilen nesne yönelimli programlama (OOP) uygulamalarını, laboratuvar çözümlerini ve algoritma örneklerini içeren akademik kod arşivi.",
-            "modules": [
-              "01. Sınıflar & Nesneler",
-              "02. Kapsülleme & Soyutlama",
-              "03. Kalıtım & Çok Biçimlilik",
-              "04. Arayüzler & Hata Yönetimi",
-              "05. Lab & Algoritma Çözümleri"
-            ]
           }
         }
       },
@@ -577,6 +474,11 @@ const resources = {
         }
       },
       "footer": {
+        "inviteTitle": "Yazmak istersen buradayım",
+        "inviteText": "Bir sorun, önerin ya da birlikte yapabileceğimiz bir proje varsa bana yazabilirsin.",
+        "pages": "Sayfalar",
+        "links": "Bağlantılar",
+        "resume": "CV (PDF)",
         "rights": "Tüm hakları saklıdır."
       },
       "a11y": {
@@ -585,8 +487,6 @@ const resources = {
         "openCommandPalette": "Komut paletini aç",
         "commandPaletteShortcut": "Komut Paleti (Ctrl + K)",
         "commandPalette": "Komut Paleti",
-        "openMenu": "Gezinme menüsünü aç",
-        "closeMenu": "Gezinme menüsünü kapat",
         "switchLanguage": "Site dilini İngilizce yap",
         "lightboxDialog": "Fotoğraf görüntüleyici",
         "closeLightbox": "Fotoğraf görüntüleyiciyi kapat",
@@ -598,11 +498,7 @@ const resources = {
         "nowPlaying": "Spotify'da Çalıyor",
         "recentlyPlayed": "Spotify'da Son Dinlenen",
         "offline": "Şu an Spotify'da bir şey dinlemiyor",
-        "loading": "Yükleniyor...",
-        "listen": "Dinle",
-        "recent": "Son",
-        "title": "Ne Dinliyorum?",
-        "live": "CANLI"
+        "loading": "Yükleniyor..."
       },
       "github": {
         "liveActivity": "Canlı GitHub Aktivitesi",
@@ -639,7 +535,7 @@ const resources = {
         "projects": {
           "title": "Projeler & Açık Kaynak | Yiğit Arda Kıdıman",
           "description": "Yiğit Arda Kıdıman tarafından geliştirilen projeler ve açık kaynaklı çalışmalar: Embedded Systems Lab, Volinor Savunma, KıdıMusic Generator, GitFetch ve daha fazlası.",
-          "keywords": "Yiğit Arda Kıdıman Projeleri, Gömülü Sistemler, Embedded Systems, FreeRTOS, Bare-Metal, Volinor, KıdıMusic, GitFetch, Açık Kaynak, React Projeleri, Three.js"
+          "keywords": "Yiğit Arda Kıdıman Projeleri, Gömülü Sistemler, Embedded Systems, ESP32, ESP-IDF, Volinor, KıdıMusic, GitFetch, Açık Kaynak, React Projeleri, Three.js"
         },
         "gallery": {
           "title": "Galeri & Anılar | Yiğit Arda Kıdıman",
@@ -659,7 +555,7 @@ const resources = {
         "blog": {
           "title": "Blog & Yazılar | Yiğit Arda Kıdıman",
           "description": "Yiğit Arda Kıdıman'ın yazılım mühendisliği, gömülü sistemler ve teknoloji üzerine yazdığı makale ve yazılar.",
-          "keywords": "Yiğit Arda Kıdıman Blog, Yazılım Blogu, Gömülü Sistemler, FreeRTOS, STM32, React, Three.js, Makaleler"
+          "keywords": "Yiğit Arda Kıdıman Blog, Yazılım Blogu, Gömülü Sistemler, ESP32, React, Three.js, Makaleler"
         }
       }
     }

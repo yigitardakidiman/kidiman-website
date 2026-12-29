@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Award, Calendar, MapPin, RotateCw, User, X } from 'lucide-react';
 import { badgesData } from '../data/badgesData';
 import { resolveLocalizedField } from '../data/galleryData';
+import Reveal from '../components/Reveal';
 import SEO from '../components/SEO';
 import GalleryTabs from '../components/GalleryTabs';
 import './Badges.css';
@@ -391,7 +392,7 @@ export default function Badges() {
 
       <div className="flex flex-col gap-6">
         {rows.map((row, rowIndex) => (
-          <section key={rowIndex} className="badge-row">
+          <Reveal as="section" key={rowIndex} className="badge-row">
             {/* rounded-[3px] also lets Snowfall pile snow on the shelf */}
             <div className="badge-shelf rounded-[3px]">
               <span className="badge-shelf-bracket" style={{ left: '6%' }} />
@@ -409,7 +410,7 @@ export default function Badges() {
                 />
               ))}
             </ul>
-          </section>
+          </Reveal>
         ))}
       </div>
 

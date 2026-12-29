@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,6 +11,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
+import Reveal from '../components/Reveal';
 import SEO from '../components/SEO';
 import { SITE_URL } from '../context/SEOContext';
 import { getProjectById, getProjects } from '../data/projectsData';
@@ -62,10 +62,8 @@ export default function ProjectDetail() {
   };
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
+    <article
+      key={project.id}
       className="space-y-10 py-6 max-w-4xl mx-auto"
     >
       <SEO
@@ -78,7 +76,7 @@ export default function ProjectDetail() {
       />
 
       {/* Back Link */}
-      <div>
+      <Reveal>
         <Link
           to={`/${lang}/projects`}
           className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-textMuted hover:text-white transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg px-1 py-0.5"
@@ -86,10 +84,10 @@ export default function ProjectDetail() {
           <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
           <span>{t('projects.detail.backToProjects')}</span>
         </Link>
-      </div>
+      </Reveal>
 
       {/* Header */}
-      <header className="space-y-5">
+      <Reveal as="header" className="space-y-5">
         <div className="flex flex-wrap items-center gap-2">
           {project.isOpenSource && (
             <span className="px-2.5 py-1 bg-teal-500/10 text-teal-400 border border-teal-500/25 text-xs font-semibold rounded-full">
@@ -151,11 +149,11 @@ export default function ProjectDetail() {
             )}
           </div>
         </div>
-      </header>
+      </Reveal>
 
       {/* Project Visual Banner */}
       {project.image && (
-        <div className="relative rounded-2xl overflow-hidden bg-[#121217] border border-white/10 shadow-2xl aspect-[16/10]">
+        <Reveal className="relative rounded-2xl overflow-hidden bg-secondary border border-white/10 shadow-2xl aspect-[16/10]">
           <img
             src={project.image}
             alt={project.title}
@@ -163,12 +161,12 @@ export default function ProjectDetail() {
             height="600"
             className="w-full h-full object-cover object-top"
           />
-        </div>
+        </Reveal>
       )}
 
       {/* Case Study Sections */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <section className="rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 p-6 space-y-3">
+        <Reveal as="section" className="rounded-2xl bg-secondary border border-white/10 p-6 space-y-3">
           <h2 className="text-lg font-bold text-textMain flex items-center gap-2">
             <Target size={19} className="text-brand shrink-0" />
             <span>{t('projects.detail.problemHeading')}</span>
@@ -176,10 +174,10 @@ export default function ProjectDetail() {
           <p className="text-sm text-zinc-300 leading-relaxed">
             {problemText}
           </p>
-        </section>
+        </Reveal>
 
         {solutionText && (
-          <section className="rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 p-6 space-y-3">
+          <Reveal as="section" delay={0.08} className="rounded-2xl bg-secondary border border-white/10 p-6 space-y-3">
             <h2 className="text-lg font-bold text-textMain flex items-center gap-2">
               <Layers size={19} className="text-brand shrink-0" />
               <span>{t('projects.detail.solutionHeading')}</span>
@@ -187,16 +185,16 @@ export default function ProjectDetail() {
             <p className="text-sm text-zinc-300 leading-relaxed">
               {solutionText}
             </p>
-          </section>
+          </Reveal>
         )}
       </div>
 
       {/* Architecture Pipeline */}
       {archSteps.length > 0 && (
-        <section className="rounded-2xl bg-[#131318] border border-white/10 p-6 space-y-4">
+        <Reveal as="section" className="rounded-2xl bg-secondary border border-white/10 p-6 space-y-4">
           <h2 className="text-lg font-bold text-textMain flex items-center gap-2">
             <Cpu size={19} className="text-brand shrink-0" />
-            <span>{t('projects.detail.architectureHeading')}</span>
+            <span>{cs.stepsHeading?.[lang] ?? t('projects.detail.architectureHeading')}</span>
           </h2>
           <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {archSteps.map((step, idx) => (
@@ -213,12 +211,12 @@ export default function ProjectDetail() {
               </li>
             ))}
           </ol>
-        </section>
+        </Reveal>
       )}
 
       {/* Key Outcomes & Learnings */}
       {outcomes.length > 0 && (
-        <section className="rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 p-6 space-y-4">
+        <Reveal as="section" className="rounded-2xl bg-secondary border border-white/10 p-6 space-y-4">
           <h2 className="text-lg font-bold text-textMain">
             {t('projects.detail.outcomesHeading')}
           </h2>
@@ -230,12 +228,12 @@ export default function ProjectDetail() {
               </li>
             ))}
           </ul>
-        </section>
+        </Reveal>
       )}
 
       {/* More Projects */}
       {otherProjects.length > 0 && (
-        <section className="pt-6 border-t border-white/10 space-y-4">
+        <Reveal as="section" className="pt-6 border-t border-white/10 space-y-4">
           <h2 className="text-base font-bold text-textMuted uppercase tracking-wider font-mono">
             {t('projects.detail.moreProjects')}
           </h2>
@@ -244,7 +242,7 @@ export default function ProjectDetail() {
               <Link
                 key={other.id}
                 to={`/${lang}/projects/${other.id}`}
-                className="group rounded-2xl bg-[#16161b] border border-white/[0.08] hover:border-brand/40 p-4 flex items-center justify-between gap-3 transition-all"
+                className="group rounded-2xl bg-secondary border border-white/[0.08] hover:border-brand/40 p-4 flex items-center justify-between gap-3 transition-all"
               >
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold text-textMain group-hover:text-brand transition-colors truncate">
@@ -261,8 +259,8 @@ export default function ProjectDetail() {
               </Link>
             ))}
           </div>
-        </section>
+        </Reveal>
       )}
-    </motion.article>
+    </article>
   );
 }

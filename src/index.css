@@ -19,13 +19,7 @@ html {
     @apply inline-flex items-center justify-center rounded-lg border-2 border-brand/50 backdrop-blur-md px-6 py-3 text-sm font-semibold text-brand hover:bg-brand hover:text-white transition-all duration-200 cursor-pointer;
   }
   .card-base {
-    @apply bg-black/40 backdrop-blur-xl rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] border border-white/10 p-6 transition-all duration-300 hover:shadow-[0_8px_32px_0_rgba(37,99,235,0.1)] hover:border-brand/30 hover:-translate-y-1;
-  }
-  .nav-link {
-    @apply text-textMuted hover:text-brand font-medium transition-colors;
-  }
-  .nav-link.active {
-    @apply text-brand font-bold;
+    @apply bg-secondary rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] border border-white/10 p-6 transition-all duration-300 hover:shadow-[0_8px_32px_0_rgba(37,99,235,0.1)] hover:border-brand/30 hover:-translate-y-1;
   }
 }
 
@@ -38,11 +32,11 @@ html {
   background: transparent;
 }
 /* The page's own scrollbar gets an opaque (page colour) track: Chrome doesn't
-   always repaint a transparent root track, so animations next to it (the snow
-   canvas) leave stale streaks in the gutter. */
+   always repaint a transparent root track, so animations next to it can
+   leave stale streaks in the gutter. */
 html::-webkit-scrollbar-track,
 html::-webkit-scrollbar-corner {
-  background: #09090b;
+  background: #0e0e10;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.15);
@@ -69,43 +63,4 @@ html::-webkit-scrollbar-corner {
 }
 .scrollbar-custom::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.4);
-}
-
-
-/* Marquee / Kayan Yazı Animasyonu */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: inline-flex;
-  white-space: nowrap;
-  animation: marquee 12s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-.mask-fade-edges {
-  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-}
-
-.animate-marquee-slow {
-  display: inline-flex;
-  width: max-content;
-  will-change: transform;
-  animation: marquee 38s linear infinite;
-}
-
-.animate-marquee-slow:hover,
-.animate-marquee-slow:focus-within,
-.marquee-wrapper:hover .animate-marquee-slow {
-  animation-play-state: paused !important;
 }

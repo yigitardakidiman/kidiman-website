@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useParams, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { MotionConfig } from 'motion/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -70,7 +71,7 @@ function LanguageWrapper() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen relative overflow-hidden bg-primary text-textMain">
+    <div className="flex flex-col min-h-screen relative overflow-x-clip bg-primary text-textMain">
       <Navbar />
       <main className="flex-grow w-full">
         <Suspense fallback={<PageLoader />}>
@@ -127,7 +128,7 @@ function App({ ssrPages = null }) {
   const Links = ssrPages?.Links || LazyLinks;
 
   const content = (
-    <>
+    <MotionConfig reducedMotion="user">
       {!ssrPages && <Snowfall />}
       {!ssrPages && paletteActivated && (
         <Suspense fallback={null}>
@@ -213,7 +214,7 @@ function App({ ssrPages = null }) {
           <Route path="*" element={<RootRedirect />} />
         </Routes>
       </Suspense>
-    </>
+    </MotionConfig>
   );
 
   if (ssrPages) {

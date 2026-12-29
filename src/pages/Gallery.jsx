@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'motion/react';
 import { Maximize2 } from 'lucide-react';
 import { galleryData, resolveLocalizedField } from '../data/galleryData';
 import LightboxModal from '../components/LightboxModal';
@@ -72,7 +71,7 @@ function GalleryImage({ item, index, columnCount, onClick, altFallback, lang }) 
       ref={ref}
       onClick={onClick}
       aria-label={altText}
-      className="w-full block text-left relative group rounded-xl md:rounded-2xl overflow-hidden bg-[#16161a] border border-white/[0.08] hover:border-brand/40 shadow-md hover:shadow-[0_6px_24px_rgba(37,99,235,0.15)] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      className="w-full block text-left relative group rounded-xl md:rounded-2xl overflow-hidden bg-secondary border border-white/[0.08] hover:border-brand/40 shadow-md hover:shadow-[0_6px_24px_rgba(37,99,235,0.15)] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       style={{
         opacity: isVisible && isLoaded ? 1 : 0,
         transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
@@ -166,10 +165,7 @@ export default function Gallery() {
       <GalleryTabs active="photos" />
 
       {/* Row-first Masonry Grid */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
+      <div
         className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 items-start"
       >
         {columns.map((colItems, colIndex) => (
@@ -187,7 +183,7 @@ export default function Gallery() {
             ))}
           </div>
         ))}
-      </motion.div>
+      </div>
 
       {/* Lightbox Modal */}
       <LightboxModal

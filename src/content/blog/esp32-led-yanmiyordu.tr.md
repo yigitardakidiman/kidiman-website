@@ -4,9 +4,7 @@ LED yanmadı.
 
 Devrenin tamamı şu:
 
-```text
-GPIO18 ──[ 220 Ω ]── LED ── GND
-```
+![ESP32'nin GPIO18 pini 220 ohm dirence, direnç LED'e, LED de GND'ye bağlı](/img/blog/led-devresi.webp "Bir pin, bir direnç, bir LED.")
 
 Bu kadar küçük bir devrede bile şüphelenecek çok yer var. Pin numarası yanlış olabilir, kod pini hiç açmıyor olabilir, LED ters takılmış ya da bozuk olabilir. Hepsine tek tek bakmadan önce tek bir soruyu cevaplamak yetiyor: sorun kodda mı, devrede mi?
 
@@ -27,17 +25,9 @@ Sen de deneyeceksen iki şeye dikkat et: kabloyu değiştirirken USB'yi çek, di
 
 Sorun breadboard'daydı. LED'in bacağını dirençle aynı satıra değil, hemen yanındakine takmışım.
 
-Breadboard'da bir satırdaki beş delik içeriden birbirine bağlı. Yan satırla ise hiçbir bağlantısı yok. İki parçanın birbirine değmesi için aynı satırda olmaları gerekiyor (satır numaraları örnek):
+Breadboard'da bir satırdaki beş delik içeriden birbirine bağlı. Yan satırla ise hiçbir bağlantısı yok. İki parçanın birbirine değmesi için aynı satırda olmaları gerekiyor:
 
-```text
-Benim yaptığım            Olması gereken
-
-     a b c d e                 a b c d e
-10   D . . . .            10   D L . . .
-11   . L . . .            11   . . . . .
-
-D: direncin bacağı   L: LED'in bacağı
-```
+![Solda LED'in bacağı direncin bir alt satırında, LED sönük. Sağda ikisi aynı satırda, LED yanıyor](/img/blog/breadboard-satirlari.webp "Siyah nokta direncin, kırmızı nokta LED'in bacağı. Aynı renkteki delikler içeriden birbirine bağlı.")
 
 Yukarıdan bakınca ikisi neredeyse yan yana duruyor. Ama arada bağlantı yok, akım geçmiyor.
 
