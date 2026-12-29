@@ -27,7 +27,7 @@ export default function LanyardStaticFallback() {
           src="/img/lanyard-photo.webp"
           alt=""
           width="1100"
-          height="1237"
+          height="1178"
           decoding="async"
           className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[102%] max-w-none h-auto [filter:drop-shadow(0_0_3px_#fff)_drop-shadow(0_0_2px_#fff)_drop-shadow(0_4px_10px_rgba(0,0,0,0.2))]"
         />

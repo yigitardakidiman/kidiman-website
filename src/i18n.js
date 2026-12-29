@@ -6,7 +6,7 @@ const resources = {
     translation: {
       "home": {
         "heading": "Hi, I'm Yiğit Arda Kıdıman",
-        "subtitle": "Passionate Student and Developer...",
+        "subtitle": "I'm a software engineering student. I build for the web and I'm learning embedded systems.",
         "availabilityBadge": "Open to work & project collaborations",
         "viewResume": "View Resume",
         "githubBtn": "GitHub",
@@ -18,7 +18,14 @@ const resources = {
         "aboutMore": "More About Me & CV",
         "aboutTeaserBadge": "Volinor Defense • Software Developer",
         "moreTechBadge": "+12 more skills & experience →",
-        "allProjects": "View All Projects",
+        "allProjects": "All projects",
+        "embeddedHeading": "Embedded systems",
+        "embeddedText": "I'm working through 12 projects on the ESP32, one at a time. This is where I am:",
+        "stepDone": "Done",
+        "stepNext": "Next",
+        "labLink": "About the lab",
+        "blogHeading": "From the blog",
+        "allPosts": "All posts",
         "githubTeaserTitle": "Live GitHub Activity & All Repositories",
         "githubTeaserSub": "Click to view my real-time contribution heatmap and other open-source works.",
         "galleryHeading": "Gallery & Moments",
@@ -26,11 +33,7 @@ const resources = {
         "allGallery": "View Full Gallery",
         "morePhotos": "+{{count}} More Photos",
         "allContact": "Contact Details",
-        "projectsHeading": "Featured Projects",
-        "projectsSubtitle": "A selection of recent works and open source projects I've built.",
-        "contactHeading": "Let's Build Together",
-        "contactSubtitle": "Feel free to reach out for collaborations, project inquiries, or just to say hi.",
-        "contactPageBtn": "Go to Contact Page"
+        "projectsHeading": "On the web"
       },
       "nav": {
         "home": "Home",
@@ -216,11 +219,7 @@ const resources = {
         "nowPlaying": "Listening on Spotify",
         "recentlyPlayed": "Recently Played on Spotify",
         "offline": "Not listening to Spotify right now",
-        "loading": "Loading...",
-        "listen": "Listen",
-        "recent": "Recent",
-        "title": "What I'm Listening To",
-        "live": "LIVE"
+        "loading": "Loading..."
       },
       "github": {
         "liveActivity": "Live GitHub Activity",
@@ -286,7 +285,7 @@ const resources = {
     translation: {
       "home": {
         "heading": "Merhaba, Ben Yiğit Arda Kıdıman",
-        "subtitle": "Tutkulu bir öğrenci ve geliştirici...",
+        "subtitle": "Yazılım mühendisliği öğrencisiyim. Web geliştiriyor, gömülü sistemler öğreniyorum.",
         "availabilityBadge": "İş ve proje fırsatlarına açığım",
         "viewResume": "CV'yi Görüntüle",
         "githubBtn": "GitHub",
@@ -298,7 +297,14 @@ const resources = {
         "aboutMore": "Hakkımda & Özgeçmişim",
         "aboutTeaserBadge": "Volinor Savunma • Software Developer",
         "moreTechBadge": "+12 yetenek, deneyim & CV →",
-        "allProjects": "Tüm Projeleri Gör",
+        "allProjects": "Tüm projeler",
+        "embeddedHeading": "Gömülü sistemler",
+        "embeddedText": "ESP32 ile 12 projelik bir listeyi sırayla yapıyorum. Şu an buradayım:",
+        "stepDone": "Bitti",
+        "stepNext": "Sırada",
+        "labLink": "Laboratuvarın detayları",
+        "blogHeading": "Blogdan",
+        "allPosts": "Tüm yazılar",
         "githubTeaserTitle": "Canlı GitHub Aktivitesi & Tüm Repolar",
         "githubTeaserSub": "Son 1 yıldaki canlı katkı haritamı (heatmap) ve diğer açık kaynak projelerimi görmek için tıklayın.",
         "galleryHeading": "Galeri & Anılar",
@@ -306,11 +312,7 @@ const resources = {
         "allGallery": "Tüm Galeriyi Gör",
         "morePhotos": "+{{count}} Fotoğraf Daha",
         "allContact": "İletişim Detayları",
-        "projectsHeading": "Öne Çıkan Projeler",
-        "projectsSubtitle": "Geliştirdiğim güncel çalışmalar ve açık kaynaklı projeler.",
-        "contactHeading": "Bana Ulaşın",
-        "contactSubtitle": "Projeleriniz, iş birliği teklifleriniz veya sorularınız için bana dilediğiniz zaman ulaşabilirsiniz.",
-        "contactPageBtn": "İletişim Sayfasına Git"
+        "projectsHeading": "Web'de yaptıklarım"
       },
       "nav": {
         "home": "Ana Sayfa",
@@ -496,11 +498,7 @@ const resources = {
         "nowPlaying": "Spotify'da Çalıyor",
         "recentlyPlayed": "Spotify'da Son Dinlenen",
         "offline": "Şu an Spotify'da bir şey dinlemiyor",
-        "loading": "Yükleniyor...",
-        "listen": "Dinle",
-        "recent": "Son",
-        "title": "Ne Dinliyorum?",
-        "live": "CANLI"
+        "loading": "Yükleniyor..."
       },
       "github": {
         "liveActivity": "Canlı GitHub Aktivitesi",

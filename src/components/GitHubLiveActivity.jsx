@@ -176,12 +176,12 @@ export default function GitHubLiveActivity() {
       case 4:
         return 'bg-[#39d353] border-white/60 hover:bg-[#56e36d] shadow-[0_0_8px_rgba(57,211,83,0.6)]';
       default:
-        return 'bg-[#161b22]/90 border-white/[0.04] hover:bg-[#21262d]';
+        return 'bg-[#141414] border-white/[0.05] hover:bg-[#242424]';
     }
   };
 
   return (
-    <div className="rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] p-3.5 sm:p-5 relative overflow-hidden bg-black/40 backdrop-blur-xl border border-white/10 mb-8">
+    <div className="rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] p-3.5 sm:p-5 relative overflow-hidden bg-black border border-white/10 mb-8">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pb-3 border-b border-white/5 text-xs">
         {/* Profile Info */}
