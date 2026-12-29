@@ -1,212 +1,163 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'motion/react';
-import { FileText, GraduationCap, Briefcase } from 'lucide-react';
-import {
-  SiReact,
-  SiNextdotjs,
-  SiThreedotjs,
-  SiTailwindcss,
-  SiHtml5,
-  SiCss,
-  SiDjango,
-  SiPython,
-  SiJavascript,
-  SiTypescript,
-  SiC,
-  SiSupabase,
-  SiGit,
-  SiGithub,
-  SiVite,
-} from 'react-icons/si';
-import { TbApi } from 'react-icons/tb';
-import { VscVscode } from 'react-icons/vsc';
+import { Link } from 'react-router-dom';
+import { FileText } from 'lucide-react';
 import SpotifyNowPlaying from '../components/SpotifyNowPlaying';
+import Reveal from '../components/Reveal';
 import SEO from '../components/SEO';
+import { certificates, club, education, experience, now } from '../data/aboutData';
 
-const skillCategories = [
-  {
-    key: 'frontend',
-    items: [
-      { name: 'React.js', icon: SiReact },
-      { name: 'Next.js', icon: SiNextdotjs },
-      { name: 'Three.js', icon: SiThreedotjs },
-      { name: 'Tailwind CSS', icon: SiTailwindcss },
-      { name: 'HTML5', icon: SiHtml5 },
-      { name: 'CSS3', icon: SiCss },
-    ],
-  },
-  {
-    key: 'backend',
-    items: [
-      { name: 'Django', icon: SiDjango },
-      { name: 'Django REST Framework', icon: SiDjango },
-      { name: 'REST API', icon: TbApi },
-    ],
-  },
-  {
-    key: 'programmingLanguages',
-    items: [
-      { name: 'Python', icon: SiPython },
-      { name: 'JavaScript', icon: SiJavascript },
-      { name: 'TypeScript', icon: SiTypescript },
-      { name: 'C', icon: SiC },
-    ],
-  },
-  {
-    key: 'tools',
-    items: [
-      { name: 'Supabase', icon: SiSupabase },
-      { name: 'Git', icon: SiGit },
-      { name: 'GitHub', icon: SiGithub },
-      { name: 'Vite', icon: SiVite },
-      { name: 'VS Code', icon: VscVscode },
-    ],
-  },
-];
+const linkStyle =
+  'underline decoration-white/25 underline-offset-4 hover:decoration-brand transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand';
+
+const FIRST_CERTIFICATES = 3;
+
+function Section({ title, children }) {
+  return (
+    <Reveal as="section">
+      <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-textMain mb-7">{title}</h2>
+      {children}
+    </Reveal>
+  );
+}
+
+// Kurum ve oradaki adımlar, en yeni üstte. Süren görevin noktası mavidir.
+function Timeline({ logo, name, steps, lang }) {
+  return (
+    <div>
+      <div className="flex items-center gap-4">
+        <img src={logo} alt="" className="w-16 h-11 object-contain shrink-0" />
+        <h3 className="text-lg sm:text-xl leading-snug font-semibold text-textMain text-balance">{name[lang]}</h3>
+      </div>
+      <ol className="mt-4">
+        {steps.map(({ title, dates, note, current }, index) => (
+          <li key={title.en} className="relative pl-20 pb-7 last:pb-0">
+            {index < steps.length - 1 && (
+              <span className="absolute left-8 -translate-x-1/2 top-[22px] bottom-0 w-px bg-white/20" aria-hidden="true" />
+            )}
+            <span
+              className={`absolute left-8 -translate-x-1/2 top-[7px] size-2.5 rounded-full ${current ? 'bg-brand' : 'bg-zinc-500'}`}
+              aria-hidden="true"
+            />
+            <div className="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+              <p className="text-zinc-200">{title[lang]}</p>
+              <p className="text-textMuted text-[15px] mt-0.5 sm:mt-0 shrink-0">{dates[lang]}</p>
+            </div>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-textMuted max-w-[52ch] text-pretty">{note[lang]}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Certificate({ id, title, issuer, date, url, className }) {
+  const image = `/img/certificates/${id}.webp`;
+
+  return (
+    <li className={className}>
+      {/* Doğrulama sayfası olmayan belgede görselin kendisi açılır. */}
+      <a
+        href={url ?? image}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4 focus-visible:ring-offset-primary"
+      >
+        <img
+          src={image}
+          alt=""
+          width="720"
+          height="508"
+          loading="lazy"
+          className="w-full h-auto rounded-lg opacity-85 group-hover:opacity-100 transition-opacity"
+        />
+        <span className="block mt-3 text-[15px] leading-snug text-textMain group-hover:underline underline-offset-4">
+          {title}
+        </span>
+        <span className="block mt-1 text-sm text-textMuted">
+          {issuer}, {date.slice(0, 4)}
+        </span>
+      </a>
+    </li>
+  );
+}
 
 export default function About() {
   const { t, i18n } = useTranslation();
-  const resumeUrl = i18n.language?.startsWith('tr') ? '/documents/resume-tr.pdf' : '/documents/resume.pdf';
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 },
-  };
+  const [showAll, setShowAll] = useState(false);
+  const lang = i18n.language?.startsWith('en') ? 'en' : 'tr';
+  const resumeUrl = lang === 'tr' ? '/documents/resume-tr.pdf' : '/documents/resume.pdf';
+  const shownCertificates = showAll ? certificates : certificates.slice(0, FIRST_CERTIFICATES);
 
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className="space-y-6 py-6"
-    >
+    <div className="max-w-3xl mx-auto py-8 sm:py-14 space-y-16 sm:space-y-20">
       <SEO
         title={t('seo.about.title')}
         description={t('seo.about.description')}
         keywords={t('seo.about.keywords')}
         path="about"
       />
-      <h1 className="sr-only">
-        {t('about.heading')} - {t('about.subtitle')}
-      </h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* 1. Ben Kimim */}
-        <motion.section variants={item} className="card-base flex flex-col h-full bg-transparent justify-between">
-          <div>
-            <h2 className="text-2xl font-bold mb-4">{t('about.whoAmI')}</h2>
-            <p className="text-textMuted leading-relaxed">
-              {t('about.whoAmIDesc')}
-            </p>
-          </div>
-          <div className="mt-6 pt-4 border-t border-secondary flex justify-center">
-            <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline flex items-center justify-center gap-2 w-full"
-            >
-              <FileText size={18} />
-              <span>{t('about.myResume')}</span>
-            </a>
-          </div>
-        </motion.section>
+      <Reveal as="header">
+        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-textMain">{t('about.heading')}</h1>
+        <p className="mt-6 text-lg text-zinc-300 leading-relaxed max-w-[62ch] text-pretty">{t('about.whoAmIDesc')}</p>
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand hover:bg-brandHover text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <FileText size={16} aria-hidden="true" />
+          {t('about.myResume')}
+        </a>
+      </Reveal>
 
-        {/* 2. Eğitim & Deneyim */}
-        <motion.section variants={item} className="card-base flex flex-col h-full bg-transparent justify-between">
-          <div className="space-y-6">
-            <div>
-              <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                <GraduationCap className="text-brand" size={22} />
-                <span>{t('about.education')}</span>
-              </h2>
-              <div className="relative border-l-2 border-brand/30 pl-5 ml-2.5 space-y-2">
-                <div className="relative">
-                  <div className="absolute w-3.5 h-3.5 bg-brand rounded-full -left-[28px] top-1 shadow-[0_0_10px_rgba(37,99,235,0.5)]" />
-                  <h3 className="text-base font-bold">{t('about.ostim')}</h3>
-                  <p className="text-brand text-sm font-medium">{t('about.softwareEng')}</p>
-                  <p className="text-xs text-textMuted">{t('about.duration')}</p>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                <Briefcase className="text-brand" size={22} />
-                <span>{t('about.experience')}</span>
-              </h2>
-              <div className="relative border-l-2 border-brand/30 pl-5 ml-2.5 space-y-5">
-                {/* 1. Software Developer (Yarı Zamanlı / Güncel) */}
-                <div className="relative">
-                  <div className="absolute w-3.5 h-3.5 bg-brand rounded-full -left-[28px] top-1 shadow-[0_0_10px_rgba(37,99,235,0.5)]" />
-                  <h3 className="text-base font-bold">{t('about.workPlace1')}</h3>
-                  <p className="text-brand text-sm font-medium">
-                    {t('about.workRole1')}{' '}
-                    <span className="text-xs text-textMuted font-normal">({t('about.workType1')})</span>
-                  </p>
-                  <p className="text-xs text-textMuted">{t('about.workDuration1')}</p>
-                </div>
-
-                {/* 2. Yazılım Mühendisliği Stajyeri */}
-                <div className="relative">
-                  <div className="absolute w-2.5 h-2.5 bg-brand/50 rounded-full -left-[26px] top-1.5" />
-                  <p className="text-textMain text-sm font-medium">
-                    {t('about.workRole2')}{' '}
-                    <span className="text-xs text-textMuted font-normal">({t('about.workType2')})</span>
-                  </p>
-                  <p className="text-xs text-textMuted">{t('about.workDuration2')}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* 3. Spotify Ne Dinliyorum */}
-        <motion.div variants={item} className="h-full">
+      <Section title={t('about.now')}>
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-12">
+          <p className="leading-relaxed text-pretty">
+            <Link to={`/${lang}/${now.to}`} className={`text-textMain ${linkStyle}`}>
+              {now.text[lang]}
+            </Link>
+          </p>
           <SpotifyNowPlaying />
-        </motion.div>
-      </div>
-
-      {/* 4. Yetenekler & Teknolojiler */}
-      <motion.section variants={item} aria-labelledby="about-skills-heading">
-        <h2 id="about-skills-heading" className="sr-only">
-          {t('about.skills')}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {skillCategories.map(({ key, items }) => (
-            <div
-              key={key}
-              className="rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 hover:border-white/20 p-5 space-y-3.5 transition-colors"
-            >
-              <h3 className="text-base font-bold text-textMain">
-                {t(`about.${key}`)}
-              </h3>
-
-              <div className="flex flex-wrap gap-2">
-                {items.map(({ name, icon: Icon }) => (
-                  <span
-                    key={name}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-white/20 text-xs sm:text-[13px] font-semibold text-textMain transition-colors"
-                  >
-                    <Icon className="text-white/90 text-sm shrink-0" />
-                    <span>{name}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
         </div>
-      </motion.section>
-    </motion.div>
+      </Section>
+
+      <Section title={t('about.experience')}>
+        <Timeline {...experience} lang={lang} />
+      </Section>
+
+      <Section title={t('about.education')}>
+        <Timeline {...education} lang={lang} />
+      </Section>
+
+      <Section title={t('about.community')}>
+        <Timeline {...club} lang={lang} />
+      </Section>
+
+      <Section title={t('about.certificates')}>
+        <ul id="certificates" className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-8">
+          {shownCertificates.map((certificate, index) => (
+            <Certificate
+              key={certificate.id}
+              {...certificate}
+              // Telefonda iki sütun var; kapalıyken üçüncü belge satırda tek kalmasın.
+              className={!showAll && index === FIRST_CERTIFICATES - 1 ? 'hidden sm:block' : undefined}
+            />
+          ))}
+        </ul>
+        {certificates.length > FIRST_CERTIFICATES && (
+          <button
+            type="button"
+            onClick={() => setShowAll((open) => !open)}
+            aria-expanded={showAll}
+            aria-controls="certificates"
+            className="mt-9 inline-flex items-center px-5 py-2.5 rounded-xl bg-brand hover:bg-brandHover text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            {showAll ? t('about.fewerCertificates') : t('about.moreCertificates')}
+          </button>
+        )}
+      </Section>
+    </div>
   );
 }
