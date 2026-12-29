@@ -246,7 +246,7 @@ function BadgeHanger({ badge, index, lang, alt, onOpen }) {
         aria-haspopup="dialog"
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
-        style={{ '--accent': badge.accent }}
+        style={{ '--accent': badge.accent, '--strap': badge.strap }}
       >
         <span className="badge-swing" ref={swingRef}>
           <LanyardStrap id={badge.id} length={56 + ((index * 3) % 4) * 8} />

@@ -3,6 +3,7 @@
 // Yeni kart eklemek için listeye bir nesne ekleyin:
 // - year: etkinlik yılı (bilinmiyorsa null bırakın; kartta gösterilmez)
 // - accent: kartın şerit rengi (hex)
+// - strap: ipin rengi accent'ten farklıysa (isteğe bağlı, hex)
 // - cardImage: kartın kırpılmış fotoğrafı, public/badges/ altında. 640 px
 //   genişlikte bir .webp ve yanında 320 px'lik bir "-320w.webp" sürümü olsun;
 //   width / height 640 px'lik dosyanın boyutlarıdır. Fotoğraf yoksa cardImage'ı
@@ -60,6 +61,7 @@ export const badgesData = [
     year: null,
     city: null,
     accent: '#c8102e',
+    strap: '#ececef',
     cardImage: cardImage('huawei-ideathon', 640, 869),
     note: {
       tr: 'Huawei ICT Academy ve Huawei Student Developers\'ın ideathonunda organizasyon ekibindeydim.',

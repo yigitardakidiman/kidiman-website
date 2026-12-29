@@ -107,10 +107,10 @@
   filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
 }
 .lanyard-strand polygon {
-  fill: var(--accent, #2563eb);
+  fill: var(--strap, var(--accent, #2563eb));
 }
 .lanyard-fold {
-  fill: color-mix(in srgb, var(--accent, #2563eb) 60%, #000);
+  fill: color-mix(in srgb, var(--strap, var(--accent, #2563eb)) 60%, #000);
 }
 
 
