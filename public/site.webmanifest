@@ -4,8 +4,8 @@
   "description": "Yiğit Arda Kıdıman - Software Developer & Engineering Student Portfolio",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0c",
-  "theme_color": "#0a0a0c",
+  "background_color": "#0e0e10",
+  "theme_color": "#0e0e10",
   "icons": [
     {
       "src": "/img/icon-192.png",
