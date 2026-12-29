@@ -58,7 +58,7 @@ export function buildSeoMetadata({
       'Python',
       'Django',
       'C',
-      'FreeRTOS',
+      'ESP32',
       'Tailwind CSS',
     ],
   };
