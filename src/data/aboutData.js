@@ -1,14 +1,5 @@
 // Hakkımda sayfasının elle güncellenen bölümleri.
 
-/** "Şu an" bölümü. `to` site içi adrestir (dil öneki olmadan). */
-export const now = {
-  text: {
-    tr: "ESP32 projelerine devam ediyorum. Sırada UART konsolu ve ADC var.",
-    en: 'Working through my ESP32 projects. Next up: UART console and ADC.',
-  },
-  to: 'projects/embedded-systems-lab',
-};
-
 /** Deneyim, eğitim ve topluluk: her kurumda adımlar en yeniden eskiye sıralanır. */
 export const experience = {
   logo: '/img/logos/volinor.webp',
