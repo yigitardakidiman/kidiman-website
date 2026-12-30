@@ -1,14 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { FileText } from 'lucide-react';
 import SpotifyNowPlaying from '../components/SpotifyNowPlaying';
 import Reveal from '../components/Reveal';
 import SEO from '../components/SEO';
-import { certificates, club, education, experience, now } from '../data/aboutData';
-
-const linkStyle =
-  'underline decoration-white/25 underline-offset-4 hover:decoration-brand transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand';
+import { certificates, club, education, experience } from '../data/aboutData';
 
 const FIRST_CERTIFICATES = 3;
 
@@ -112,16 +108,9 @@ export default function About() {
         </a>
       </Reveal>
 
-      <Section title={t('about.now')}>
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-12">
-          <p className="leading-relaxed text-pretty">
-            <Link to={`/${lang}/${now.to}`} className={`text-textMain ${linkStyle}`}>
-              {now.text[lang]}
-            </Link>
-          </p>
-          <SpotifyNowPlaying />
-        </div>
-      </Section>
+      <Reveal className="sm:max-w-sm">
+        <SpotifyNowPlaying />
+      </Reveal>
 
       <Section title={t('about.experience')}>
         <Timeline {...experience} lang={lang} />
